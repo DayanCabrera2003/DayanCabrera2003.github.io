@@ -4,21 +4,21 @@ export const CONTENT_EN: SiteContent = {
   seo: {
     title: 'Dayan Cabrera Corvo — AI & Full-Stack Engineer',
     description:
-      'Dayan Cabrera Corvo, AI and full-stack engineer in Havana, Cuba. I build AI systems that companies trust ' +
-      'with sensitive data: internal audit for banks in Chile, recruitment under GDPR in Spain. Open to remote roles.',
+      'Dayan Cabrera Corvo, AI and full-stack engineer in Asunción, Paraguay. I build AI systems that companies trust ' +
+      'with sensitive data: internal audit for banks in Chile, recruitment under GDPR in Spain. Open to remote, contract and part-time roles.',
     ogLocale: 'en_US',
   },
   nav: { work: 'Work', experience: 'Experience', contact: 'Contact', switchLang: 'Ver en español', skip: 'Skip to content' },
 
   intro: {
-    kicker: 'AI & full-stack engineer · Havana, Cuba · Remote',
+    kicker: 'AI & full-stack engineer · Asunción, Paraguay · Remote',
     headline: 'I build AI systems that companies trust with sensitive data.',
     lede:
       'Right now that means a platform that runs internal audits for banks and enterprises in Chile. ' +
       'Before that, a recruitment platform in Spain that handles candidate data under GDPR. ' +
       'I work across the whole stack, and I care most about the parts nobody demos: permissions, ' +
       'tests, and what happens when the model is wrong.',
-    availability: 'Open to remote roles with teams in Europe and Latin America.',
+    availability: 'Open to remote work with teams in Europe and the Americas: full-time, contract or part-time.',
     photoAlt: 'Portrait of Dayan Cabrera Corvo',
     cvLabel: 'Download CV (PDF)',
   },
@@ -36,7 +36,7 @@ export const CONTENT_EN: SiteContent = {
           'Internal audit is slow, document-heavy work, and auditors answer for every conclusion they sign. ' +
             'IMMUNA runs the whole cycle, from the annual plan to the final report and its follow-up, with AI ' +
             'agents doing the reading and auditors keeping the last word.',
-          'I am one of its core developers. I built the AI layer: OCR and indexing of client documents, ' +
+          'I am its lead developer. I built the AI layer: OCR and indexing of client documents, ' +
             'retrieval over pgvector, agents that can query the database but never write to it, and a verifier ' +
             'that checks every answer against the sources it cites. I also built Muna, the auditors’ copilot, ' +
             'on an MCP server with 34 tools.',
@@ -134,7 +134,7 @@ export const CONTENT_EN: SiteContent = {
   contact: {
     title: 'Contact',
     text: 'Email is the best way to reach me.',
-    location: 'Havana, Cuba · UTC−5',
+    location: 'Asunción, Paraguay · UTC−3',
     links: [
       { label: 'CV in English (PDF)', href: 'assets/Dayan_Cabrera_Corvo_CV.pdf' },
       { label: 'CV en español (PDF)', href: 'assets/Dayan_Cabrera_Corvo_CV_ES.pdf' },
