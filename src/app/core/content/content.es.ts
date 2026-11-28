@@ -4,21 +4,21 @@ export const CONTENT_ES: SiteContent = {
   seo: {
     title: 'Dayan Cabrera Corvo — Ingeniero de IA y Full-Stack',
     description:
-      'Dayan Cabrera Corvo, ingeniero de IA y full-stack en La Habana, Cuba. Construyo sistemas de IA a los que las ' +
+      'Dayan Cabrera Corvo, ingeniero de IA y full-stack en Asunción, Paraguay. Construyo sistemas de IA a los que las ' +
       'empresas confían datos sensibles: auditoría interna para bancos en Chile, reclutamiento bajo el RGPD en España.',
     ogLocale: 'es_ES',
   },
   nav: { work: 'Trabajo', experience: 'Experiencia', contact: 'Contacto', switchLang: 'View in English', skip: 'Saltar al contenido' },
 
   intro: {
-    kicker: 'Ingeniero de IA y full-stack · La Habana, Cuba · Remoto',
+    kicker: 'Ingeniero de IA y full-stack · Asunción, Paraguay · Remoto',
     headline: 'Construyo sistemas de IA a los que las empresas confían datos sensibles.',
     lede:
       'Hoy eso es una plataforma que hace auditoría interna para bancos y empresas en Chile. ' +
       'Antes, una plataforma de reclutamiento en España que maneja datos de candidatos bajo el RGPD. ' +
       'Trabajo en todo el stack, y lo que más me importa es lo que nadie enseña en una demo: los permisos, ' +
       'los tests y lo que pasa cuando el modelo se equivoca.',
-    availability: 'Abierto a puestos remotos con equipos en Europa y Latinoamérica.',
+    availability: 'Abierto a trabajo remoto con equipos en Europa y América: tiempo completo, por contrato o part-time.',
     photoAlt: 'Retrato de Dayan Cabrera Corvo',
     cvLabel: 'Descargar CV (PDF)',
   },
@@ -36,7 +36,7 @@ export const CONTENT_ES: SiteContent = {
           'La auditoría interna es un trabajo lento, lleno de documentos, y el auditor responde por cada ' +
             'conclusión que firma. IMMUNA cubre el ciclo completo, del plan anual al informe final y su ' +
             'seguimiento, con agentes de IA que hacen la lectura y auditores que tienen la última palabra.',
-          'Soy uno de sus desarrolladores principales. Construí la capa de IA: OCR e indexación de los documentos ' +
+          'Soy su desarrollador principal. Construí la capa de IA: OCR e indexación de los documentos ' +
             'del cliente, búsqueda sobre pgvector, agentes que pueden consultar la base de datos pero nunca ' +
             'escribir en ella, y un verificador que contrasta cada respuesta con las fuentes que cita. También ' +
             'construí Muna, el copiloto de los auditores, sobre un servidor MCP con 34 herramientas.',
@@ -136,7 +136,7 @@ export const CONTENT_ES: SiteContent = {
   contact: {
     title: 'Contacto',
     text: 'El correo es la mejor forma de contactarme.',
-    location: 'La Habana, Cuba · UTC−5',
+    location: 'Asunción, Paraguay · UTC−3',
     links: [
       { label: 'CV en español (PDF)', href: 'assets/Dayan_Cabrera_Corvo_CV_ES.pdf' },
       { label: 'CV in English (PDF)', href: 'assets/Dayan_Cabrera_Corvo_CV.pdf' },
