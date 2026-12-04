@@ -17,6 +17,9 @@
 
 :root { color-scheme: dark; }
 
+/* Sin esto <pre> usa la monoespaciada del navegador y la calavera se descuadra. */
+.page pre, .page code { font-family: inherit; }
+
 .page {
   margin: 0;
   min-height: 100dvh;
