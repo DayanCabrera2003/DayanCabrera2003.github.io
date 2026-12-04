@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist/portfolio/browser",
   "routes": [
-    { "src": "^/((?:[^/]+/)*[^/.]+)$", "status": 308, "headers": { "Location": "/$1/" } },
+    { "src": "^/(?!api/)((?:[^/]+/)*[^/.]+)$", "status": 308, "headers": { "Location": "/$1/" } },
     { "src": "^/portfolio(?:/(.*))?$", "status": 308, "headers": { "Location": "/$1" } },
     {
       "src": "/(.*)",
@@ -18,6 +18,7 @@
         "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
       }
     },
+    { "src": "^/api/(ask|live)$", "dest": "/api/$1" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
