@@ -26,12 +26,16 @@ export interface CaseStudy {
 }
 
 export interface MinorWork {
+  /** Id estable entre idiomas: con él se citan los fragmentos del CV en ./ask. */
+  id: string;
   title: string;
   year: string;
   text: string;
 }
 
 export interface ExperienceRow {
+  /** Id estable entre idiomas: con él se citan los fragmentos del CV en ./ask. */
+  id: string;
   period: string;
   place: string;
   role: string;
