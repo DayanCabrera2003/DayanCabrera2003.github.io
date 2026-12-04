@@ -1,6 +1,6 @@
 @let c = i18n.content();
 <h1 class="visually-hidden">Dayan Cabrera Corvo — {{ c.ide.profile.role }}</h1>
-<div class="ide" (keydown.escape)="menuOpen.set(false)">
+<div class="ide" appPaletteShortcut (keydown.escape)="menuOpen.set(false)">
   <div class="ide__top">
     <button
       type="button"
@@ -18,7 +18,8 @@
       [class.ide__explorer--open]="menuOpen()"
       [files]="workspace().files"
       (picked)="menuOpen.set(false)" />
-    <main class="editor" id="editor" tabindex="-1">
+    <app-flashlight class="ide__flashlight" />
+    <main class="editor" id="editor" tabindex="-1" appGlitch>
       @for (f of workspace().files; track f.id) {
         <app-code-view [file]="f" [symbols]="workspace().symbols" [active]="state.active() === f.id" />
       }
@@ -28,3 +29,9 @@
   <app-bottom-panel class="ide__term" />
   <app-status-bar [language]="activeFile().language" />
 </div>
+@if (palette.isOpen()) {
+  <app-command-palette />
+}
+@if (effects.sleeping()) {
+  <app-screensaver />
+}
