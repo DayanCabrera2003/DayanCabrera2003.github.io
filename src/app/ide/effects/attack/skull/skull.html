@@ -1,0 +1,26 @@
+@let text = t();
+<dialog
+  #dialog
+  class="skull"
+  [attr.aria-label]="text.dialogLabel"
+  aria-describedby="skull-summary"
+  (cancel)="onCancel($event)"
+  (click)="close()">
+  <pre class="skull__art" [class.skull__art--glitch]="glitch()" aria-hidden="true">@for (row of frame(); track $index) {<span class="skull__row">@for (piece of row; track $index) {@if (piece.eye) {<span class="skull__eye">{{ piece.text }}</span>} @else {<span>{{ piece.text }}</span>}}</span>
+}</pre>
+  <div class="skull__side">
+    <p class="skull__alert">{{ alert() }}</p>
+    <p class="skull__laugh" aria-hidden="true">{{ laugh() }}</p>
+    <div class="skull__log" aria-hidden="true">
+      @for (l of log(); track $index) {
+        <p>&gt; {{ l.label }} {{ l.dots }}@if (l.value !== null) {<span class="skull__value"> {{ l.value }}</span>}@if (l.note) {<span class="skull__note"> {{ l.note }}</span>}</p>
+      }
+      @if (done()) {
+        <p class="skull__outro skull__value">{{ variant().outro[0] }}</p>
+        <p class="skull__outro">{{ variant().outro[1] }}</p>
+      }
+    </div>
+    <p id="skull-summary" class="visually-hidden">{{ summary() }}</p>
+    <button type="button" class="skull__close">{{ text.close }}</button>
+  </div>
+</dialog>
