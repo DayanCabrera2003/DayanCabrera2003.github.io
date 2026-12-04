@@ -6,8 +6,9 @@ export const SOUND_KEY = 'portfolio.sound';
 
 export type SoundName = 'key' | 'glitch' | 'hack' | 'laugh';
 
-// Duraciones fijas de los sonidos largos, pensadas para la reacción a ataques.
-const HACK_SECONDS = 5.5;
+// Duraciones fijas de los sonidos largos de la calavera: los pitidos duran lo que tarda en
+// teclearse su registro (unos 2,5 s) y la risa entra cuando termina.
+const HACK_SECONDS = 2.6;
 const LAUGH_COUNT = 14;
 
 /**
@@ -58,6 +59,17 @@ export class SoundService {
   }
 
   /**
+   * Corta en seco todo lo que esté sonando (la calavera se cerró antes de terminar su risa).
+   * Cerrar el contexto detiene todos sus nodos; el próximo sonido crea uno nuevo.
+   */
+  stop(): void {
+    const ctx = this.ctx;
+    this.ctx = null;
+    if (!ctx) return;
+    ctx.close().catch((error: unknown) => console.warn('No se pudo cerrar el audio; se descarta igual.', error));
+  }
+
+  /**
    * El contexto se crea la primera vez que hace falta. Si el navegador lo dejó suspendido (se creó
    * sin un gesto del visitante), se reanuda: play se llama desde teclas y clics, que sí cuentan.
    */
@@ -65,7 +77,10 @@ export class SoundService {
     if (!this.browser || typeof AudioContext === 'undefined') return null;
     try {
       this.ctx ??= new AudioContext();
-      if (this.ctx.state === 'suspended') void this.ctx.resume();
+      // Si stop() cierra el contexto mientras se reanuda, resume() se rechaza: no es un error real.
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch((error: unknown) => console.warn('No se pudo reanudar el audio.', error));
+      }
       return this.ctx;
     } catch (error) {
       console.warn('No se pudo iniciar el audio; el sitio sigue sin sonido.', error);
