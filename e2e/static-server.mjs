@@ -1,6 +1,6 @@
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 
 // Servidor estático mínimo para las pruebas E2E. Sirve la carpeta del build igual que Vercel
 // en lo que importa aquí: /ruta/ responde con /ruta/index.html. No aplica las cabeceras de
@@ -25,10 +25,18 @@ const TYPES = {
 };
 
 createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+  } catch {
+    // Una URL mal codificada (por ejemplo /%E0%A4%A) no debe tumbar el servidor de pruebas.
+    res.writeHead(400).end('URL inválida');
+    return;
+  }
   let file = normalize(join(base, path));
-  // Impide salir de la carpeta del build con rutas como /../../etc/passwd.
-  if (!file.startsWith(base)) {
+  // Impide salir de la carpeta del build con rutas como /../../etc/passwd. Se compara con el
+  // separador al final para que una carpeta hermana (browser2) no pase por prefijo.
+  if (file !== base && !file.startsWith(base + sep)) {
     res.writeHead(403).end();
     return;
   }
