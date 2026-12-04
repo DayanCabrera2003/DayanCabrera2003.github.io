@@ -46,6 +46,7 @@
     "@angular/build": "^20.3.3",
     "@angular/cli": "^20.3.3",
     "@angular/compiler-cli": "^20.3.0",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^22.20.7",
