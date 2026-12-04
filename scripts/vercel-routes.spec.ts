@@ -19,7 +19,8 @@ interface Result {
 
 const config = JSON.parse(readFileSync('vercel.json', 'utf8')) as { routes: Route[] };
 
-// Archivos que existen en la salida del build; alcanza con los que usan las pruebas.
+// Archivos que existen en la salida del build; alcanza con los que usan las pruebas. Las funciones
+// de api/ no están aquí: solo se llega a ellas por su regla explícita.
 const FILES = new Set(['/index.html', '/es/index.html', '/assets/Dayan_Cabrera_Corvo_CV.pdf']);
 
 /**
@@ -55,12 +56,11 @@ function resolve(path: string): Result {
     const location = routeHeaders['Location'];
     delete routeHeaders['Location'];
     Object.assign(headers, routeHeaders);
-    if (location !== undefined) {
-      const target = location.replace(/\$(\d)/g, (_, n: string) => match[Number(n)] ?? '');
-      return { status: route.status!, location: target, headers };
-    }
+    // $1, $2... se reemplazan por los grupos capturados, en la redirección y en el destino.
+    const fill = (template: string) => template.replace(/\$(\d)/g, (_, n: string) => match[Number(n)] ?? '');
+    if (location !== undefined) return { status: route.status!, location: fill(location), headers };
     if (route.continue) continue;
-    return { status: route.status ?? 200, file: route.dest, headers };
+    return { status: route.status ?? 200, file: route.dest && fill(route.dest), headers };
   }
   return { status: 404, headers };
 }
@@ -97,5 +97,20 @@ describe('reglas de vercel.json', () => {
       expect(headers['Strict-Transport-Security']).toBeDefined();
       expect(headers['X-Frame-Options']).toBe('DENY');
     }
+  });
+
+  it('lleva /api/ask y /api/live a sus funciones sin agregar la barra final', () => {
+    expect(resolve('/api/ask')).toMatchObject({ status: 200, file: '/api/ask' });
+    expect(resolve('/api/live')).toMatchObject({ status: 200, file: '/api/live' });
+  });
+
+  it('las funciones también llevan las cabeceras de seguridad', () => {
+    expect(resolve('/api/ask').headers['X-Content-Type-Options']).toBe('nosniff');
+  });
+
+  it('cualquier otra ruta bajo /api es 404, no la portada ni otra función', () => {
+    expect(resolve('/api/ask/')).toMatchObject({ status: 404 });
+    expect(resolve('/api/config')).toMatchObject({ status: 404 });
+    expect(resolve('/api/')).toMatchObject({ status: 404 });
   });
 });

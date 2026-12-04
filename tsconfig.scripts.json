@@ -8,6 +8,8 @@
     "scripts/**/*.ts",
     "e2e/**/*.ts",
     "legacy-redirect/**/*.ts",
+    "server/**/*.spec.ts",
+    "server/testing/**/*.ts",
     "vitest.config.ts",
     "playwright.config.ts"
   ]

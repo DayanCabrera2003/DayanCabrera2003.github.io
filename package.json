@@ -10,6 +10,7 @@
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
     "test:node": "vitest run",
     "typecheck:scripts": "tsc -p tsconfig.scripts.json",
+    "typecheck:api": "tsc -p api/tsconfig.json --noEmit",
     "e2e": "playwright test"
   },
   "engines": {

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"]
+  },
+  "include": [
+    "./**/*.ts",
+    "../server/**/*.ts",
+    "../src/app/core/ask/**/*.ts",
+    "../src/app/core/config/**/*.ts",
+    "../src/app/core/content/**/*.ts",
+    "../src/app/core/live/**/*.ts",
+    "../src/app/core/security/**/*.ts"
+  ],
+  "exclude": ["../**/*.spec.ts", "../server/testing/**"]
+}
