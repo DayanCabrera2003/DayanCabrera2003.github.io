@@ -1,6 +1,7 @@
 import { SiteContent } from './content.types';
 import { TERMINAL_ES } from './terminal-text.es';
 import { EFFECTS_ES } from './effects-text.es';
+import { ATTACK_ES } from './attack-text.es';
 
 export const CONTENT_ES: SiteContent = {
   seo: {
@@ -187,4 +188,5 @@ export const CONTENT_ES: SiteContent = {
 
   terminal: TERMINAL_ES,
   effects: EFFECTS_ES,
+  attack: ATTACK_ES,
 };
