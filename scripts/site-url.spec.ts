@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { SITE_URL } from '../src/app/core/config/site';
 
 // Archivos estáticos que escriben el dominio a mano porque no pueden importar SITE_URL.
-const STATIC_FILES = ['src/index.html', 'src/sitemap.xml', 'src/robots.txt'];
+const STATIC_FILES = ['src/index.html', 'src/sitemap.xml', 'src/robots.txt', 'legacy-redirect/index.html'];
 const OLD_DOMAIN = 'dayancabrera2003.github.io';
 
 describe('dominio del sitio', () => {
