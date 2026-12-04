@@ -25,7 +25,7 @@ npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP
 ## Despliegue
 
 Vercel construye y publica cada push a `main` según `vercel.json`. El CI de GitHub
-(`.github/workflows/ci.yml`) corre las pruebas, `npm audit` y gitleaks, pero no despliega.
+(`.github/workflows/ci.yml`) corre las pruebas, `npm audit`, el build, las pruebas E2E y gitleaks, pero no despliega.
 
 ### Seguridad
 
@@ -46,7 +46,7 @@ Vercel construye y publica cada push a `main` según `vercel.json`. El CI de Git
 
 ### Dependencias fijadas con `overrides`
 
-`npm audit --audit-level=high` corre en el CI y tiene que salir en 0. JSON no admite comentarios,
+`npm audit --audit-level=high` corre en el CI y no admite vulnerabilidades altas ni críticas. JSON no admite comentarios,
 así que el motivo de cada entrada de `overrides` en `package.json` está aquí:
 
 - **`tar` 8.1.2:** corrige avisos de symlinks y de cabeceras PAX en `pacote`, que usa el Angular CLI.
