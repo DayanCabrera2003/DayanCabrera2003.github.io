@@ -22,11 +22,12 @@
         (click)="i18n.remember(l)">{{ l | uppercase }}</a>
     }
   </nav>
+  <!-- Sin aria-label: el nombre accesible tiene que contener el texto visible (WCAG 2.5.3) y el
+       texto ya dice "sonido: on/off". -->
   <button
     type="button"
     class="status__btn status__sound"
     [attr.aria-pressed]="effects.soundOn()"
-    [attr.aria-label]="fx.sound.label"
     (click)="effects.toggleSound()">{{ effects.soundOn() ? fx.sound.on : fx.sound.off }}</button>
   <button
     type="button"
