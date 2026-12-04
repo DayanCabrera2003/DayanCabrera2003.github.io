@@ -6,7 +6,8 @@ const META = `<meta http-equiv="Content-Security-Policy" content="${POLICY}">`;
 
 describe('injectCspMeta', () => {
   it('inserta la meta justo después del charset, antes de cualquier script o estilo', () => {
-    const html = '<html><head><meta charset="utf-8"><style>a{}</style><script>x()</script></head></html>';
+    const html =
+      '<html><head><meta charset="utf-8"><style>a{}</style><script>x()</script></head></html>';
     const out = injectCspMeta(html, POLICY);
     expect(out).toContain(`<meta charset="utf-8">${META}`);
     expect(out.indexOf(META)).toBeLessThan(out.indexOf('<style>'));

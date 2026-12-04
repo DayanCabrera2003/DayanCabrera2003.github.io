@@ -11,10 +11,19 @@ describe('applyCspToDir', () => {
   beforeEach(async () => {
     dir = await mkdtemp(join(tmpdir(), 'csp-'));
     await mkdir(join(dir, 'es'));
-    await writeFile(join(dir, 'index.html'), '<head><meta charset="utf-8"><script>en()</script></head>');
-    await writeFile(join(dir, 'es', 'index.html'), '<head><meta charset="utf-8"><script>es()</script></head>');
+    await writeFile(
+      join(dir, 'index.html'),
+      '<head><meta charset="utf-8"><script>en()</script></head>',
+    );
+    await writeFile(
+      join(dir, 'es', 'index.html'),
+      '<head><meta charset="utf-8"><script>es()</script></head>',
+    );
     await writeFile(join(dir, 'main.js'), 'no se toca');
-    await writeFile(join(dir, 'google0123abcd.html'), 'google-site-verification: google0123abcd.html');
+    await writeFile(
+      join(dir, 'google0123abcd.html'),
+      'google-site-verification: google0123abcd.html',
+    );
   });
 
   afterEach(() => rm(dir, { recursive: true, force: true }));

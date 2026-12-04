@@ -20,7 +20,9 @@ describe('buildPolicy', () => {
 
   it('exige Trusted Types con la política de Angular', () => {
     const policy = buildPolicy([]);
-    expect(directive(policy, 'require-trusted-types-for')).toBe("require-trusted-types-for 'script'");
+    expect(directive(policy, 'require-trusted-types-for')).toBe(
+      "require-trusted-types-for 'script'",
+    );
     expect(directive(policy, 'trusted-types')).toBe('trusted-types angular');
   });
 

@@ -3,7 +3,8 @@ import { inlineEventHandlers } from './inline-handlers';
 
 describe('inlineEventHandlers', () => {
   it('detecta onload en un link', () => {
-    const html = '<head><link rel="stylesheet" href="a.css" media="print" onload="this.media=\'all\'"></head>';
+    const html =
+      '<head><link rel="stylesheet" href="a.css" media="print" onload="this.media=\'all\'"></head>';
     expect(inlineEventHandlers(html)).toEqual(['onload']);
   });
 

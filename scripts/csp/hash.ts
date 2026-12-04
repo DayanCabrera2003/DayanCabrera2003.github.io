@@ -8,6 +8,8 @@ import { createHash } from 'node:crypto';
  * el navegador calcule su propio hash; sin esto, un build con CRLF produciría un hash que no coincide.
  */
 export function cspHash(content: string): string {
-  const digest = createHash('sha256').update(content.replace(/\r\n?/g, '\n'), 'utf8').digest('base64');
+  const digest = createHash('sha256')
+    .update(content.replace(/\r\n?/g, '\n'), 'utf8')
+    .digest('base64');
   return `'sha256-${digest}'`;
 }
