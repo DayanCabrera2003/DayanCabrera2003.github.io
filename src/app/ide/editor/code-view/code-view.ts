@@ -2,6 +2,7 @@ import { Component, ElementRef, afterRenderEffect, computed, inject, input } fro
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { CodeFile, LiveKey, Token, fileSlug } from '../../code-model/tokens';
 import { SymbolInfo } from '../../code-model/workspace';
+import { COFFEE_START } from '../../live/coffee';
 import { LiveValuesService } from '../../live/live-values.service';
 import { EditorStateService } from '../editor-state.service';
 
@@ -51,6 +52,7 @@ export class CodeViewComponent {
 
   protected liveText(key: LiveKey): string {
     if (key === 'localTime') return `'${this.live.time()}'`;
+    if (key === 'coffee') return String(COFFEE_START);
     const status = this.i18n.content().ide.status;
     return `'${this.live.asleep() ? status.asleep : status.online}'`;
   }

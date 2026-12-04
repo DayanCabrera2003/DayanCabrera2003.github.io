@@ -4,8 +4,8 @@
  */
 export type TokenKind = 'keyword' | 'name' | 'string' | 'comment' | 'number' | 'punct' | 'accent';
 
-/** Valores que se calculan en el navegador después de hidratar. */
-export type LiveKey = 'localTime' | 'status';
+/** Valores que se calculan en el navegador después de hidratar. coffee lo edita el cursor fantasma. */
+export type LiveKey = 'localTime' | 'status' | 'coffee';
 
 export interface Token {
   kind: TokenKind;
