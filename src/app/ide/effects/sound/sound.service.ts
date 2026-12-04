@@ -10,6 +10,7 @@ export type SoundName = 'key' | 'glitch' | 'hack' | 'laugh';
 // teclearse su registro (unos 2,5 s) y la risa entra cuando termina.
 const HACK_SECONDS = 2.6;
 const LAUGH_COUNT = 14;
+const LOOKAHEAD_SECONDS = 0.05;
 
 /**
  * Sonido del sitio. Apagado por defecto: solo suena si el visitante lo activa, y esa elección se
@@ -51,11 +52,21 @@ export class SoundService {
     if (!this.enabled()) return;
     const ctx = this.context();
     if (!ctx) return;
-    const now = ctx.currentTime;
-    if (name === 'key') keyClick(ctx, now);
-    else if (name === 'glitch') glitchSound(ctx, now);
-    else if (name === 'hack') hackSound(ctx, now, HACK_SECONDS);
-    else laughSound(ctx, now, LAUGH_COUNT);
+    const schedule = () => {
+      // Se programa un poco en el futuro: con la latencia de audio de Linux, un sonido de pocos
+      // milisegundos programado en currentTime ya pasó cuando el motor lo procesa y no suena.
+      const at = ctx.currentTime + LOOKAHEAD_SECONDS;
+      if (name === 'key') keyClick(ctx, at);
+      else if (name === 'glitch') glitchSound(ctx, at);
+      else if (name === 'hack') hackSound(ctx, at, HACK_SECONDS);
+      else laughSound(ctx, at, LAUGH_COUNT);
+    };
+    // Un contexto suspendido no avanza: se programa cuando termina de reanudarse.
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(schedule, (error: unknown) => console.warn('No se pudo reanudar el audio.', error));
+    } else {
+      schedule();
+    }
   }
 
   /**
