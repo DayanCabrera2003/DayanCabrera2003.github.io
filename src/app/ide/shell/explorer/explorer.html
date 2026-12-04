@@ -12,4 +12,12 @@
       </li>
     }
   </ul>
+  @if (nest.found().length) {
+    <p class="explorer__folder">~/.nest</p>
+    <ul class="explorer__list explorer__list--nest">
+      @for (id of nest.found(); track id) {
+        <li class="explorer__shiny">{{ id }}.shiny</li>
+      }
+    </ul>
+  }
 </nav>

@@ -18,3 +18,7 @@
 }
 
 .explorer__file--active { color: var(--fg); background: #0c0c0c; }
+
+// Carpeta de los objetos brillantes que el visitante encontró con los comandos escondidos.
+.explorer__folder { padding: 10px 14px 2px; color: var(--dim); }
+.explorer__shiny { padding: 1px 14px 1px 26px; color: var(--red); }
