@@ -1,6 +1,15 @@
 // Tipos de <script> que el navegador ejecuta. Los demás (JSON, JSON-LD) son datos:
-// la CSP no los evalúa y no necesitan hash.
-const EXECUTABLE_TYPES = new Set(['', 'text/javascript', 'application/javascript', 'module']);
+// la CSP no los evalúa y no necesitan hash. Se incluyen también los tipos JavaScript heredados
+// porque el navegador los ejecuta: omitir uno dejaría ese script sin hash y bloqueado por la CSP.
+const EXECUTABLE_TYPES = new Set([
+  '',
+  'text/javascript',
+  'application/javascript',
+  'text/ecmascript',
+  'application/ecmascript',
+  'text/jscript',
+  'module',
+]);
 
 // Se usa una expresión regular y no un parser HTML porque la entrada es siempre el HTML que
 // genera Angular, conocido y sin scripts anidados. Así el build no suma una dependencia.

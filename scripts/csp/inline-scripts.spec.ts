@@ -28,4 +28,13 @@ describe('executableInlineScripts', () => {
     const html = '<script data-src="x.js" data-type="application/json">a()</script>';
     expect(executableInlineScripts(html)).toEqual(['a()']);
   });
+
+  it('trata como ejecutables los tipos JavaScript heredados', () => {
+    const html = [
+      '<script type="text/ecmascript">a()</script>',
+      '<script type="application/ecmascript">b()</script>',
+      '<script type="text/jscript">c()</script>',
+    ].join('');
+    expect(executableInlineScripts(html)).toEqual(['a()', 'b()', 'c()']);
+  });
 });
