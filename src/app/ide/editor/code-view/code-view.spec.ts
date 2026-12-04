@@ -34,6 +34,18 @@ describe('CodeViewComponent', () => {
     expect(state.flash()?.line).toBe(ws.symbols['IMMUNA'].line);
   });
 
+  it('el clic en una referencia deja el cursor en la línea destino y no en la de origen', () => {
+    const state = TestBed.inject(EditorStateService);
+    el().querySelector<HTMLButtonElement>('button.tk--ref')!.click();
+    expect(state.cursor().line).toBe(ws.symbols['IMMUNA'].line + 1);
+  });
+
+  it('el clic en una línea mueve el cursor a esa línea', () => {
+    const state = TestBed.inject(EditorStateService);
+    el().querySelectorAll<HTMLElement>('.line')[2].click();
+    expect(state.cursor().line).toBe(3);
+  });
+
   it('muestra la tarjeta del símbolo al enfocar la referencia', () => {
     const state = TestBed.inject(EditorStateService);
     el().querySelector<HTMLButtonElement>('button.tk--ref')!.dispatchEvent(new FocusEvent('focus'));
