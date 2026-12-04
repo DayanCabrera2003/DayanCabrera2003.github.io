@@ -57,7 +57,7 @@ están en `src/app/core/content/terminal-text.{es,en}.ts`.
 La cara de `./whoami` está en `src/app/ide/ascii/face.data.ts`: arte ASCII generado una vez desde
 `src/assets/dayan-240.webp` y validado renderizado con la fuente propia. El navegador solo la anima.
 
-Lo que el sitio guarda en el navegador (todo en `localStorage`, nada sale de él):
+Lo que el sitio guarda en `localStorage` (nada sale del navegador):
 
 | Clave | Qué | Cuándo |
 |---|---|---|
@@ -67,6 +67,9 @@ Lo que el sitio guarda en el navegador (todo en `localStorage`, nada sale de él
 | `portfolio.crow` | última visita, último archivo, intentos | solo si el visitante acepta |
 
 `./forget` borra el nido y la memoria del cuervo.
+
+En `sessionStorage` solo quedan marcas de la visita en curso, que se borran al cerrar la pestaña:
+`portfolio.typed` (ya se vio el tecleo) y `portfolio.crow.asked` (ya se hizo la pregunta del cuervo).
 
 ### Efectos
 
