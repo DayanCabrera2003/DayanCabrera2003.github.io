@@ -98,10 +98,70 @@ El tecleo anota en `sessionStorage` (`portfolio.typed`) que ya se vio, para no r
 recargar; se borra al cerrar la pestaña. El arte del cuervo (`crow-art.ts`) se validó renderizado
 con la fuente propia, igual que la cara.
 
+### `./ask` y `/api`
+
+`./ask <pregunta>` responde sobre el CV con modelos gratuitos de OpenRouter. Hay dos funciones de
+Vercel: `api/ask.ts` y `api/live.ts`. Son solo puntos de entrada; la lógica y sus pruebas están en
+`server/` (Vercel convierte en función cada archivo de `api/`). Compilan con `api/tsconfig.json`
+como CommonJS y comparten con la app lo que está en `src/app/core/` (contenido, contrato,
+`cv-context` y patrones de inyección). `server/config.ts` es el único archivo que lee variables
+de entorno.
+
+Cómo se responde una pregunta, en orden (corta en el primer fallo):
+
+1. Interruptor: `ASK_ENABLED`, la clave `<entorno>:ask:off` en Redis, y que existan la clave de
+   OpenRouter y Redis. Si no, "mantenimiento".
+2. Transporte: POST, `application/json`, cuerpo de hasta 2 KB y `Origin` del propio sitio. Si no,
+   una calavera en texto plano.
+3. Esquema: `{ pregunta, idioma }`, pregunta de 1 a 300 caracteres.
+4. Límites de la IP: 3 por día, 20 s entre preguntas y una en curso. La IP no se guarda: se
+   cifra (HMAC-SHA256) con una sal aleatoria que cambia cada día y vive solo en Redis.
+5. Patrones de inyección (`src/app/core/security/injection-patterns.ts`).
+6. Tope global: 15 preguntas por día entre todos (día de Asunción).
+7. **Huginn** (`server/ask/huginn.ts`) redacta: prueba la cadena de modelos con 8 s por modelo,
+   3 intentos y 20 s en total. El mensaje de sistema se arma con `cv-context`, los fragmentos del
+   CV que salen del mismo contenido del sitio.
+8. **Muninn** (`server/ask/muninn.ts`) verifica: JSON estricto, citas que existen, cifras que
+   están en el CV y un filtro de salida (sin enlaces ni HTML). Si algo falla, "eso no está en mi CV".
+
+Si todos los modelos fallan, la pregunta no se cuenta. Si Redis no responde, se rechaza todo
+(falla cerrado). Los registros llevan tipo de resultado, modelo, latencia y 8 caracteres del hash
+de la IP; nunca la pregunta ni la IP.
+
+`/api/live` devuelve el último push público (`{ repo, fecha }`, sin mensajes de commit) para
+`last_push` en `dayan.ts`, con 10 minutos de caché en la CDN. Si falla, el editor muestra `null`.
+
 ## Despliegue
 
 Vercel construye y publica cada push a `main` según `vercel.json`. El CI de GitHub
 (`.github/workflows/ci.yml`) corre las pruebas, `npm audit`, el build, las pruebas E2E y gitleaks, pero no despliega.
+
+### Variables de entorno
+
+Están documentadas en `.env.example` y se cargan en Vercel (Project Settings → Environment
+Variables), nunca en el repositorio. En local no hacen falta: las pruebas usan un Redis en
+memoria y modelos falsos, y el CI no tiene secretos.
+
+| Variable | Dónde | Para qué |
+|---|---|---|
+| `OPENROUTER_API_KEY` | Production, sensible | Clave dedicada con límite de crédito bajo |
+| `ASK_ENABLED` | opcional | `false` apaga `./ask` (necesita Redeploy) |
+| `ASK_MODELS` | opcional | Cadena de modelos separada por comas |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Production y Preview | Upstash Redis (los crea la integración) |
+| `GITHUB_TOKEN` | opcional | Token sin permisos para `/api/live` |
+
+Production y Preview comparten la base de Redis, pero cada entorno usa su propio prefijo de
+claves (`production:`, `preview:`): una vista previa no gasta la cuota real, y como no tiene la
+clave de OpenRouter, ahí `./ask` responde "mantenimiento".
+
+### Apagar `./ask`
+
+- **Al instante, sin desplegar:** en la consola de Upstash (Data Browser o CLI),
+  `SET production:ask:off 1`. Para volver a encenderlo, `DEL production:ask:off`.
+- **Por variable:** `ASK_ENABLED=false` en Vercel y Redeploy (Vercel lee las variables al
+  desplegar).
+
+Los topes (15 por día, 3 por IP) están en `server/ask/limits.ts`; cambiarlos es un commit.
 
 ### Seguridad
 
@@ -120,6 +180,9 @@ Vercel construye y publica cada push a `main` según `vercel.json`. El CI de Git
 - **Fuentes solo del propio dominio** (`font-src 'self'`): la fuente es JetBrains Mono (OFL),
   autoalojada en `public/fonts/` con el nombre de familia `PortMono`.
 - Cabeceras: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
+- **`/api/ask` y `/api/live`** solo aceptan lo que manda la propia página (método, tipo, tamaño y
+  origen); al resto le responden texto plano. La respuesta del modelo se pinta siempre como texto.
+  `connect-src 'self'` ya cubre los `fetch` al mismo dominio.
 
 ### Dependencias fijadas con `overrides`
 
