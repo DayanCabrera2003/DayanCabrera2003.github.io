@@ -23,4 +23,9 @@ describe('executableInlineScripts', () => {
   it('conserva saltos de línea y espacios del contenido', () => {
     expect(executableInlineScripts('<script>\n  x();\n</script>')).toEqual(['\n  x();\n']);
   });
+
+  it('no confunde atributos data-src o data-type con src o type', () => {
+    const html = '<script data-src="x.js" data-type="application/json">a()</script>';
+    expect(executableInlineScripts(html)).toEqual(['a()']);
+  });
 });

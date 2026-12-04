@@ -5,8 +5,9 @@ const EXECUTABLE_TYPES = new Set(['', 'text/javascript', 'application/javascript
 // Se usa una expresión regular y no un parser HTML porque la entrada es siempre el HTML que
 // genera Angular, conocido y sin scripts anidados. Así el build no suma una dependencia.
 const SCRIPT_RE = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
-const TYPE_RE = /\btype\s*=\s*["']?([^"'\s>]+)/i;
-const SRC_RE = /\bsrc\s*=/i;
+// Se exige un espacio antes del nombre para que data-type o data-src no cuenten como type o src.
+const TYPE_RE = /\stype\s*=\s*["']?([^"'\s>]+)/i;
+const SRC_RE = /\ssrc\s*=/i;
 
 /**
  * Contenido de cada script en línea que el navegador ejecutaría.
