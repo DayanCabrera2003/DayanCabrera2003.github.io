@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { buildPolicy } from './csp-policy';
 import { cspHash } from './hash';
+import { inlineEventHandlers } from './inline-handlers';
 import { executableInlineScripts } from './inline-scripts';
 import { injectCspMeta } from './inject';
 
@@ -38,6 +39,15 @@ export async function applyCspToDir(dir: string): Promise<string[]> {
   const pages: string[] = [];
   for (const file of await htmlFiles(dir)) {
     const html = await readFile(file, 'utf8');
+    // Un hash no puede autorizar un manejador en línea (onload, onclick...): la política lo bloquearía
+    // en el navegador sin avisar. Por ejemplo, inlineCritical de Angular agrega
+    // onload="this.media='all'" a los <link> de estilos. Es mejor fallar aquí que desplegar roto.
+    const handlers = inlineEventHandlers(html);
+    if (handlers.length > 0) {
+      throw new Error(
+        `${file} tiene manejadores de eventos en línea que la CSP bloquearía: ${handlers.join(', ')}.`,
+      );
+    }
     const hashes = executableInlineScripts(html).map(cspHash);
     await writeFile(file, injectCspMeta(html, buildPolicy(hashes)));
     pages.push(file);

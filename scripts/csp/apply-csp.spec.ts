@@ -48,6 +48,14 @@ describe('applyCspToDir', () => {
     await expect(applyCspToDir(dir)).rejects.toThrow(/head/);
   });
 
+  it('falla, nombrando archivo y manejador, si una página tiene un manejador de evento en línea', async () => {
+    await writeFile(
+      join(dir, 'es', 'index.html'),
+      '<head><meta charset="utf-8"></head><body><button onclick="x()">a</button></body>',
+    );
+    await expect(applyCspToDir(dir)).rejects.toThrow(/es.index\.html.*onclick/);
+  });
+
   it('falla si la carpeta no tiene ningún HTML', async () => {
     const empty = await mkdtemp(join(tmpdir(), 'csp-empty-'));
     try {
