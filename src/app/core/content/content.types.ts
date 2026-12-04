@@ -83,10 +83,45 @@ export interface TerminalText {
   whoami: { loading: string; rows: Array<[string, string]> };
   workTip: string;
   cv: { href: string; downloading: string; done: string };
-  status: { dayan: string; online: string; asleep: string; ask: string; askSoon: string; site: string; siteValue: string };
+  status: {
+    dayan: string;
+    online: string;
+    asleep: string;
+    ask: string;
+    /** {left} y {total}: preguntas que quedan hoy entre todos y el tope del día. */
+    askOpen: string;
+    askClosed: string;
+    askMaintenance: string;
+    askUnknown: string;
+    site: string;
+    siteValue: string;
+  };
   privacy: string[];
   forget: string;
-  ask: { usage: string; soon: string };
+  ask: {
+    usage: string;
+    /** Nombres de las dos etapas, el texto de cada una y el mito en una línea para el hover. */
+    huginn: string;
+    huginnHint: string;
+    drafting: string;
+    muninn: string;
+    muninnHint: string;
+    /** {n}: cantidad de citas, todas verificadas. */
+    verified: string;
+    rejectedCitation: string;
+    rejectedInjection: string;
+    sources: string;
+    /** {n}: preguntas que le quedan hoy al visitante. */
+    remaining: string;
+    notInCv: string;
+    injection: string;
+    limit: string;
+    wait: string;
+    closed: string;
+    maintenance: string;
+    asleep: string;
+    network: string;
+  };
   crow: { question: string; accepted: string; declined: string; welcomeBack: string; attempts: string };
   hidden: {
     sudoPassword: string;

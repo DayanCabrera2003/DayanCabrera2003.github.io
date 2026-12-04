@@ -1,3 +1,4 @@
+import { AskResponse, AskStatus } from '../../core/ask/ask-contract';
 import { Lang, SiteContent } from '../../core/content/content.types';
 import { FileId } from '../code-model/tokens';
 import { TermLineInput } from './term-line';
@@ -24,6 +25,10 @@ export interface CommandContext {
   liveTime(): string;
   asleep(): boolean;
   fileIds(): FileId[];
+  /** Pregunta a /api/ask en el idioma de la página. null si no hubo conexión. */
+  ask(question: string): Promise<AskResponse | null>;
+  /** Estado de ./ask para ./status. null si no hubo conexión. */
+  askStatus(): Promise<AskStatus | null>;
 }
 
 export interface Command {

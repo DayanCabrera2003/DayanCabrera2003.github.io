@@ -1,3 +1,4 @@
+import { AskResponse, AskStatus } from '../../../core/ask/ask-contract';
 import { CONTENT_ES } from '../../../core/content/content.es';
 import { CommandContext } from '../command';
 import { findCommand } from '../parser';
@@ -5,7 +6,13 @@ import { TermLineInput } from '../term-line';
 import { shortHash } from './git-log';
 import { COMMANDS, SHINIES } from './registry';
 
-function fakeContext() {
+/** Respuestas que da el /api/ask falso del contexto; cada prueba puede cambiarlas. */
+interface FakeApi {
+  answer: AskResponse | null;
+  status: AskStatus | null;
+}
+
+function fakeContext(api: FakeApi = { answer: null, status: null }) {
   const printed: TermLineInput[] = [];
   const calls: string[] = [];
   const ctx: CommandContext = {
@@ -24,13 +31,18 @@ function fakeContext() {
     liveTime: () => '12:34:56',
     asleep: () => false,
     fileIds: () => ['dayan.ts', 'work.ts', 'experience.ts', 'principles.md', 'contact.json'],
+    ask: async (q) => {
+      calls.push(`ask ${q}`);
+      return api.answer;
+    },
+    askStatus: async () => api.status,
   };
   const text = () => printed.map((l) => (l.kind === 'text' ? l.segs.map((s) => s.text).join('') : l.kind)).join('\n');
   return { ctx, printed, calls, text };
 }
 
-async function run(input: string) {
-  const f = fakeContext();
+async function run(input: string, api?: FakeApi) {
+  const f = fakeContext(api);
   const match = findCommand(input, COMMANDS)!;
   expect(match).withContext(input).not.toBeNull();
   await match.command.run(f.ctx, match.args);
@@ -95,5 +107,56 @@ describe('comandos', () => {
     const { text } = await run('ls -a ~/.nest');
     expect(text()).toContain('git-log.shiny');
     expect(text()).toContain('1/12 objetos brillantes');
+  });
+});
+
+describe('./ask y ./status', () => {
+  const answer: AskResponse = { tipo: 'respuesta', respuesta: 'Dayan lidera IMMUNA.', citas: ['work.immuna', 'experience.asai'], restantes: 2 };
+
+  it('./ask sin pregunta muestra el uso y no llama a la API', async () => {
+    const { calls, text } = await run('./ask');
+    expect(text()).toContain('uso: ./ask <pregunta>');
+    expect(calls.some((c) => c.startsWith('ask'))).toBeFalse();
+  });
+
+  it('./ask muestra huginn, muninn con las citas verificadas, la respuesta y lo que queda', async () => {
+    const { calls, text } = await run('./ask ¿qué hizo en IMMUNA?', { answer, status: null });
+    expect(calls).toContain('ask ¿qué hizo en IMMUNA?');
+    expect(text()).toContain('huginn › redactando…');
+    expect(text()).toContain('muninn › 2/2 citas verificadas');
+    expect(text()).toContain('Dayan lidera IMMUNA.');
+    expect(text()).toContain('te quedan 2 preguntas hoy');
+  });
+
+  it('cada cita lleva a su línea del editor y los cuervos explican su mito al pasar el mouse', async () => {
+    const { printed } = await run('./ask ¿qué hizo en IMMUNA?', { answer, status: null });
+    const segs = printed.flatMap((l) => (l.kind === 'text' ? l.segs : []));
+    expect(segs.find((s) => s.text === '[work.immuna]')?.goto?.file).toBe('work.ts');
+    expect(segs.find((s) => s.text === '[experience.asai]')?.goto?.file).toBe('experience.ts');
+    expect(segs.find((s) => s.text === 'huginn')?.hint).toContain('Odín');
+  });
+
+  it('cada motivo sin respuesta tiene su mensaje', async () => {
+    const cases: Array<[AskResponse | null, string]> = [
+      [{ tipo: 'injection' }, 'muninn › rechazada: eso no era una pregunta'],
+      [{ tipo: 'sin-respuesta' }, 'eso no está en mi CV.'],
+      [{ tipo: 'limite' }, 'llegaste al límite de hoy'],
+      [{ tipo: 'espera' }, 'una pregunta a la vez'],
+      [{ tipo: 'cerrado' }, './ask cerrado hasta mañana'],
+      [{ tipo: 'mantenimiento' }, './ask en mantenimiento'],
+      [{ tipo: 'error' }, 'los modelos están dormidos'],
+      [null, 'no hay conexión con /api/ask'],
+    ];
+    for (const [result, expected] of cases) {
+      const { text } = await run('./ask hola', { answer: result, status: null });
+      expect(text()).withContext(String(result?.tipo)).toContain(expected);
+    }
+  });
+
+  it('./status muestra las preguntas disponibles hoy o el estado del servicio', async () => {
+    expect((await run('./status', { answer: null, status: { estado: 'abierto', usadas: 8, tope: 15 } })).text()).toContain('7/15 preguntas disponibles hoy');
+    expect((await run('./status', { answer: null, status: { estado: 'cerrado', usadas: 15, tope: 15 } })).text()).toContain('cerrado hasta mañana');
+    expect((await run('./status', { answer: null, status: { estado: 'mantenimiento', usadas: 0, tope: 15 } })).text()).toContain('en mantenimiento');
+    expect((await run('./status')).text()).toContain('sin datos');
   });
 });

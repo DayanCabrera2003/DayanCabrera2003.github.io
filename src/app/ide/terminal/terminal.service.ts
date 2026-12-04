@@ -4,6 +4,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { FileId } from '../code-model/tokens';
 import { EditorStateService } from '../editor/editor-state.service';
 import { LiveValuesService } from '../live/live-values.service';
+import { AskClientService } from './ask/ask-client.service';
 import { CommandContext } from './command';
 import { COMMANDS, SHINIES } from './commands/registry';
 import { CrowMemoryService } from './crow-memory.service';
@@ -35,6 +36,7 @@ export class TerminalService {
   private readonly nest = inject(NestService);
   private readonly crow = inject(CrowMemoryService);
   private readonly actions = inject(TerminalActionsService);
+  private readonly askClient = inject(AskClientService);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly lines = signal<TermLine[]>([]);
@@ -174,6 +176,8 @@ export class TerminalService {
       liveTime: () => this.live.time(),
       asleep: () => this.live.asleep(),
       fileIds: () => FILE_IDS,
+      ask: (question) => this.askClient.ask({ pregunta: question, idioma: this.i18n.lang() }),
+      askStatus: () => this.askClient.status(),
     };
   }
 
