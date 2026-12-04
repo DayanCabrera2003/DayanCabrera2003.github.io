@@ -45,7 +45,11 @@ describe('applyCspToDir', () => {
 
   it('falla si la carpeta no tiene ningún HTML', async () => {
     const empty = await mkdtemp(join(tmpdir(), 'csp-empty-'));
-    await expect(applyCspToDir(empty)).rejects.toThrow(/ningún HTML/);
-    await rm(empty, { recursive: true, force: true });
+    try {
+      await expect(applyCspToDir(empty)).rejects.toThrow(/ningún HTML/);
+    } finally {
+      // Se limpia aunque la aserción falle para no dejar carpetas temporales sueltas.
+      await rm(empty, { recursive: true, force: true });
+    }
   });
 });
