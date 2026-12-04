@@ -1,6 +1,7 @@
 import { Component, ElementRef, afterNextRender, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { FacePlayerComponent } from '../../ascii/face-player/face-player';
+import { EffectsService } from '../../effects/effects.service';
 import { suggest } from '../autocomplete';
 import { COMMANDS } from '../commands/registry';
 import { MAX_INPUT } from '../parser';
@@ -21,6 +22,7 @@ const CHIPS = ['./whoami', './work', './contact', './cv', './help'];
 export class TerminalPanelComponent {
   protected readonly term = inject(TerminalService);
   protected readonly i18n = inject(I18nService);
+  private readonly effects = inject(EffectsService);
   protected readonly chips = CHIPS;
   protected readonly maxInput = MAX_INPUT;
   protected readonly value = signal('');
@@ -45,6 +47,8 @@ export class TerminalPanelComponent {
   }
 
   protected onInput(event: Event): void {
+    // Cada tecla llega al cuervo (gira la cabeza) y, si el visitante lo activó, suena.
+    this.effects.terminalKey();
     this.value.set((event.target as HTMLInputElement).value);
     this.selected.set(0);
   }
