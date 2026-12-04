@@ -10,6 +10,8 @@ export interface Seg {
   href?: string;
   /** Abre un archivo del editor en una línea (base 0). */
   goto?: { file: FileId; line: number };
+  /** Texto del hover (title), por ejemplo el mito de Huginn y Muninn. */
+  hint?: string;
 }
 
 /**
