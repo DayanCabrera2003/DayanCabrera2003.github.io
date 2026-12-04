@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { json } from './json';
 import { readLimited } from './read-body';
 import { isJson, isSameOrigin } from './request-checks';
+import { skullText } from '../../src/app/core/security/skull-art';
 import { skull } from './skull';
 
 const req = (headers: Record<string, string>, body?: string) =>
@@ -56,6 +57,9 @@ describe('respuestas', () => {
     const response = skull(403);
     expect(response.status).toBe(403);
     expect(response.headers.get('content-type')).toContain('text/plain');
-    expect(await response.text()).toContain('./contact');
+    const text = await response.text();
+    expect(text).toContain('./contact');
+    // La misma calavera de la terminal, no una copia aparte.
+    expect(text).toContain(skullText());
   });
 });
