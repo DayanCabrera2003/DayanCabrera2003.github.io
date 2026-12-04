@@ -1,0 +1,15 @@
+.hover {
+  position: absolute;
+  z-index: 5;
+  max-width: 380px;
+  padding: 8px 10px;
+  background: var(--bg-raised);
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 8px 30px #000;
+  color: #bbb;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.hover__title { color: var(--white); margin-bottom: 4px; }
+.hover__hint { color: var(--dim); margin-top: 6px; font-size: 11px; }
