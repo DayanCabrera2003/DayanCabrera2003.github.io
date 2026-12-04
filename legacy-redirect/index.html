@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dayan Cabrera Corvo</title>
+  <meta name="robots" content="noindex">
+  <!--
+    El sitio se mudó a Vercel. Esta página se publica en GitHub Pages como index.html y como
+    404.html, así que atiende cualquier ruta del dominio viejo y la manda a la misma ruta en el
+    dominio nuevo. Los CVs ya enviados apuntan a /portfolio/..., por eso se quita ese prefijo.
+    La canónica le indica a Google cuál es el sitio vigente; el meta refresh cubre a quien no
+    tenga JavaScript, aunque solo puede llevarlo a la portada.
+  -->
+  <link rel="canonical" href="https://dayancabrera.vercel.app/">
+  <meta http-equiv="refresh" content="0; url=https://dayancabrera.vercel.app/">
+  <script>
+    (function (loc) {
+      var SITE = 'https://dayancabrera.vercel.app';
+      var path = loc.pathname.replace(/^\/portfolio(?=\/|$)/, '') || '/';
+      loc.replace(SITE + path + loc.search + loc.hash);
+    })(location);
+  </script>
+</head>
+<body>
+  <p><a href="https://dayancabrera.vercel.app/">dayancabrera.vercel.app</a></p>
+</body>
+</html>

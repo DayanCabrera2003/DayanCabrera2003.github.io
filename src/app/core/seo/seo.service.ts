@@ -1,10 +1,9 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { SITE_URL } from '../config/site';
 import { Lang, SiteContent } from '../content/content.types';
 
-export const SITE_URL = 'https://dayancabrera2003.github.io';
-
-/** URL absoluta de cada idioma, con barra final porque así la sirve GitHub Pages. */
+/** URL absoluta de cada idioma, con barra final: vercel.json fuerza la barra final en todas las rutas. */
 export const LANG_URL: Record<Lang, string> = { en: `${SITE_URL}/`, es: `${SITE_URL}/es/` };
 
 /**
