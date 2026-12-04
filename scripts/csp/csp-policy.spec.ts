@@ -38,4 +38,12 @@ describe('buildPolicy', () => {
     expect(directive(policy, 'base-uri')).toBe("base-uri 'self'");
     expect(directive(policy, 'object-src')).toBe("object-src 'none'");
   });
+
+  it('sirve fuentes y estilos solo desde el propio dominio', () => {
+    const policy = buildPolicy([]);
+    expect(directive(policy, 'font-src')).toBe("font-src 'self'");
+    expect(directive(policy, 'style-src')).toBe("style-src 'self' 'unsafe-inline'");
+    expect(policy).not.toContain('googleapis');
+    expect(policy).not.toContain('gstatic');
+  });
 });
