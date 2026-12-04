@@ -41,7 +41,10 @@
               "src/styles.scss"
             ],
             "server": "src/main.server.ts",
-            "outputMode": "static"
+            "outputMode": "static",
+            "define": {
+              "process.env.NODE_ENV": "'production'"
+            }
           },
           "configurations": {
             "production": {
@@ -69,6 +72,9 @@
               }
             },
             "development": {
+              "define": {
+                "process.env.NODE_ENV": "'development'"
+              },
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
