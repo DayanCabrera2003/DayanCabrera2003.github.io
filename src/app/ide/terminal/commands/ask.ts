@@ -1,3 +1,4 @@
+import { shortPayload } from '../../../core/security/attack-patterns';
 import { Command } from '../command';
 import { askOutput, stage } from '../ask/ask-output';
 import { say } from '../term-line';
@@ -16,5 +17,7 @@ export const askCommand: Command = {
     await ctx.print([stage(t.huginn, t.huginnHint, t.drafting)]);
     const result = await ctx.ask(args);
     await ctx.print(askOutput(result, ctx.content), 40);
+    // El servidor (por patrón o por el propio modelo) vio una inyección: calavera, como en la terminal.
+    if (result?.tipo === 'injection') await ctx.attack({ kind: 'injection', payload: shortPayload(args) });
   },
 };
