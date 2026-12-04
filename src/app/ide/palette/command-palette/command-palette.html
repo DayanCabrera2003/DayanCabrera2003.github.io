@@ -1,0 +1,36 @@
+@let p = i18n.content().effects.palette;
+<dialog #dialog class="palette" [attr.aria-label]="p.label" (cancel)="onCancel($event)" (click)="onDialogClick($event)">
+  <div class="palette__box">
+    <input
+      #input
+      class="palette__input"
+      type="text"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      role="combobox"
+      aria-autocomplete="list"
+      aria-controls="palette-list"
+      aria-expanded="true"
+      [attr.aria-activedescendant]="activeId()"
+      [attr.aria-label]="p.label"
+      [placeholder]="p.placeholder"
+      (input)="onInput($event)"
+      (keydown)="onKey($event)" />
+    <ul id="palette-list" class="palette__list" role="listbox" [attr.aria-label]="p.label">
+      @for (item of results(); track item.id; let i = $index) {
+        <li
+          role="option"
+          class="palette__opt"
+          [id]="optionId(item)"
+          [class.palette__opt--on]="i === selected()"
+          [attr.aria-selected]="i === selected()"
+          [attr.aria-disabled]="palette.canRun(item) ? null : 'true'"
+          (mousedown)="$event.preventDefault()"
+          (click)="pick(item)">{{ item.label }}<span>{{ item.detail }}</span></li>
+      } @empty {
+        <li class="palette__empty" role="presentation">{{ p.empty }}</li>
+      }
+    </ul>
+  </div>
+</dialog>
