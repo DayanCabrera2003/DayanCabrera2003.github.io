@@ -14,6 +14,13 @@ for (const path of ['/', '/es/']) {
       if (message.type() === 'error') violations.push(message.text());
     });
 
+    // El servidor de pruebas no tiene /api: sin esto, el 404 de /api/live sale como error de
+    // consola y se confunde con una violación. ./ask responde algo fijo para probar su salida.
+    await page.route('**/api/live', (route) => route.fulfill({ json: { repo: 'portfolio', fecha: '2026-12-04T10:00:00Z' } }));
+    await page.route('**/api/ask', (route) =>
+      route.fulfill({ json: { tipo: 'respuesta', respuesta: 'Dayan lidera IMMUNA.', citas: ['work.immuna'], restantes: 2 } }),
+    );
+
     // Reloj simulado para poder adelantar el tiempo hasta el salvapantallas.
     await page.clock.install();
     await page.goto(path);
@@ -29,6 +36,11 @@ for (const path of ['/', '/es/']) {
     await page.locator('#term-input').fill('./whoami');
     await page.locator('#term-input').press('Enter');
     await expect(page.locator('.face')).toBeVisible();
+    // ./ask hace fetch a /api/ask (connect-src 'self') y pinta citas y hover nuevos.
+    await expect(page.locator('.term')).toHaveAttribute('aria-busy', 'false');
+    await page.locator('#term-input').fill('./ask hola');
+    await page.locator('#term-input').press('Enter');
+    await expect(page.locator('.term__goto', { hasText: '[work.immuna]' })).toBeVisible();
     // Los overlays de los efectos insertan sus estilos al aparecer: paleta, problemas y salvapantallas.
     await page.keyboard.press('Control+k');
     await expect(page.getByRole('dialog')).toBeVisible();

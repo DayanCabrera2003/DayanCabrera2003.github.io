@@ -25,7 +25,7 @@
                   rel="noopener noreferrer">{{ s.text }}</a>} @else if (s.goto) {<button
                   type="button"
                   [class]="'term__goto tone--' + s.tone"
-                  (click)="follow(s); $event.stopPropagation()">{{ s.text }}</button>} @else {<span [class]="'tone--' + s.tone">{{ s.text }}</span>}}</p>
+                  (click)="follow(s); $event.stopPropagation()">{{ s.text }}</button>} @else {<span [class]="'tone--' + s.tone" [attr.title]="s.hint ?? null">{{ s.text }}</span>}}</p>
           }
         }
       }

@@ -18,6 +18,8 @@ describe('TerminalService', () => {
   beforeEach(() => {
     [NEST_KEY, CROW_KEY].forEach((k) => localStorage.removeItem(k));
     sessionStorage.removeItem(ASKED_KEY);
+    // ./status pregunta el estado a /api/ask: ninguna prueba sale a la red.
+    spyOn(window, 'fetch').and.resolveTo(new Response('{}', { status: 502 }));
     // Los efectos del navegador se sustituyen: las pruebas no deben descargar ni navegar.
     actions = jasmine.createSpyObj<TerminalActionsService>('TerminalActionsService', ['download', 'openMail']);
     TestBed.configureTestingModule({ providers: [{ provide: TerminalActionsService, useValue: actions }] });

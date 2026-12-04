@@ -92,26 +92,31 @@ export const CONTENT_ES: SiteContent = {
     alsoTitle: 'Además',
     also: [
       {
+        id: 'app-generator',
         title: 'Generador de apps con IA',
         year: '2026',
         text: 'Convierte un prompt o una URL en una app React editable, con vista previa en el navegador y cambios por conversación.',
       },
       {
+        id: 'perspectiva',
         title: 'PerspectiVa',
         year: '2025',
         text: 'Backend de un comparador de noticias español: más de 10.000 artículos de 8 medios, agrupados por noticia, mostrando qué omite cada medio.',
       },
       {
+        id: 'sici',
         title: 'SICI',
         year: '2026',
         text: 'Digitaliza la historia de atención prenatal de los consultorios del médico de familia en Cuba. Único desarrollador.',
       },
       {
+        id: 'claude-code-plugin',
         title: 'Plugin para Claude Code',
         year: '2026',
         text: 'Seis skills que enseñan a los desarrolladores nuevos los estándares de un equipo, de la revisión de arquitectura a escribir los tests primero.',
       },
       {
+        id: 'hulk',
         title: 'Compilador HULK',
         year: '2024',
         text: 'Un compilador para un lenguaje orientado a objetos, escrito desde cero en Rust.',
@@ -131,11 +136,11 @@ export const CONTENT_ES: SiteContent = {
   experience: {
     title: 'Experiencia',
     rows: [
-      { period: '2026 – actualidad', place: 'ASAI (Chile)', role: 'Ingeniero de Software, Full-Stack e IA' },
-      { period: '2026', place: 'Evercreate', role: 'Desarrollador Líder' },
-      { period: '2025 – 2026', place: 'OK Action', role: 'Desarrollador Full-Stack' },
-      { period: '2025 – 2026', place: 'PerspectiVa', role: 'Desarrollador Backend' },
-      { period: '2022 – 2026', place: 'Universidad de La Habana', role: 'Licenciatura en Ciencia de la Computación' },
+      { id: 'asai', period: '2026 – actualidad', place: 'ASAI (Chile)', role: 'Ingeniero de Software, Full-Stack e IA' },
+      { id: 'evercreate', period: '2026', place: 'Evercreate', role: 'Desarrollador Líder' },
+      { id: 'okaction', period: '2025 – 2026', place: 'OK Action', role: 'Desarrollador Full-Stack' },
+      { id: 'perspectiva', period: '2025 – 2026', place: 'PerspectiVa', role: 'Desarrollador Backend' },
+      { id: 'havana', period: '2022 – 2026', place: 'Universidad de La Habana', role: 'Licenciatura en Ciencia de la Computación' },
     ],
     languagesTitle: 'Idiomas',
     languages: 'Español, nativo. Inglés, B2 de nivel profesional.',
@@ -169,6 +174,7 @@ export const CONTENT_ES: SiteContent = {
       openTo: 'remoto · Europa + América',
       nowComment: 'auditoría interna · bancos · Chile',
       liveComment: 'en vivo',
+      pushComment: 'último push público',
     },
     status: { online: 'online', asleep: 'durmiendo (probablemente)' },
     explorer: 'EXPLORADOR',

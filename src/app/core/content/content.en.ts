@@ -90,26 +90,31 @@ export const CONTENT_EN: SiteContent = {
     alsoTitle: 'Also',
     also: [
       {
+        id: 'app-generator',
         title: 'AI app generator',
         year: '2026',
         text: 'Turns a prompt or a URL into an editable React app, with a live preview in the browser and changes made by conversation.',
       },
       {
+        id: 'perspectiva',
         title: 'PerspectiVa',
         year: '2025',
         text: 'Backend for a Spanish news comparator: 10,000+ articles from 8 outlets, grouped by story, showing what each outlet leaves out.',
       },
       {
+        id: 'sici',
         title: 'SICI',
         year: '2026',
         text: 'Digitizes the prenatal care record used in Cuban family-medicine clinics. Sole developer.',
       },
       {
+        id: 'claude-code-plugin',
         title: 'Claude Code plugin',
         year: '2026',
         text: 'Six skills that teach new developers a team’s engineering standards, from architecture review to writing tests first.',
       },
       {
+        id: 'hulk',
         title: 'HULK compiler',
         year: '2024',
         text: 'A compiler for an object-oriented language, written from scratch in Rust.',
@@ -129,11 +134,11 @@ export const CONTENT_EN: SiteContent = {
   experience: {
     title: 'Experience',
     rows: [
-      { period: '2026 – present', place: 'ASAI (Chile)', role: 'Software Engineer, Full-Stack & AI' },
-      { period: '2026', place: 'Evercreate', role: 'Lead Developer' },
-      { period: '2025 – 2026', place: 'OK Action', role: 'Full-Stack Developer' },
-      { period: '2025 – 2026', place: 'PerspectiVa', role: 'Backend Developer' },
-      { period: '2022 – 2026', place: 'University of Havana', role: 'B.Sc. in Computer Science' },
+      { id: 'asai', period: '2026 – present', place: 'ASAI (Chile)', role: 'Software Engineer, Full-Stack & AI' },
+      { id: 'evercreate', period: '2026', place: 'Evercreate', role: 'Lead Developer' },
+      { id: 'okaction', period: '2025 – 2026', place: 'OK Action', role: 'Full-Stack Developer' },
+      { id: 'perspectiva', period: '2025 – 2026', place: 'PerspectiVa', role: 'Backend Developer' },
+      { id: 'havana', period: '2022 – 2026', place: 'University of Havana', role: 'B.Sc. in Computer Science' },
     ],
     languagesTitle: 'Languages',
     languages: 'Spanish, native. English, B2 working proficiency.',
@@ -167,6 +172,7 @@ export const CONTENT_EN: SiteContent = {
       openTo: 'remote · Europe + Americas',
       nowComment: 'internal audit · banks · Chile',
       liveComment: 'live',
+      pushComment: 'last public push',
     },
     status: { online: 'online', asleep: 'asleep (probably)' },
     explorer: 'EXPLORER',

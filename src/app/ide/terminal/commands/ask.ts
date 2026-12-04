@@ -1,12 +1,20 @@
 import { Command } from '../command';
+import { askOutput, stage } from '../ask/ask-output';
 import { say } from '../term-line';
 
-/** Hasta que exista la función del servidor, ./ask solo explica que llega pronto. */
+/**
+ * ./ask: pregunta sobre Dayan a la IA de /api/ask. Huginn redacta en el servidor y Muninn
+ * verifica las citas antes de que la respuesta llegue aquí. Mientras espera, la terminal queda
+ * ocupada y lo que se escriba entra en la cola, como con cualquier otro comando.
+ */
 export const askCommand: Command = {
   name: './ask',
   takesArgs: true,
-  run: (ctx, args) => {
+  run: async (ctx, args) => {
     const t = ctx.content.terminal.ask;
-    return ctx.print([say(args ? t.soon : t.usage, 'dim')]);
+    if (!args) return ctx.print([say(t.usage, 'dim')]);
+    await ctx.print([stage(t.huginn, t.huginnHint, t.drafting)]);
+    const result = await ctx.ask(args);
+    await ctx.print(askOutput(result, ctx.content), 40);
   },
 };
