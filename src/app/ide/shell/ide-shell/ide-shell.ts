@@ -17,6 +17,7 @@ import { BottomPanelComponent } from '../bottom-panel/bottom-panel';
 import { ExplorerComponent } from '../explorer/explorer';
 import { StatusBarComponent } from '../status-bar/status-bar';
 import { TabBarComponent } from '../tab-bar/tab-bar';
+import { SkullComponent } from '../../effects/attack/skull/skull';
 
 /**
  * Layout del IDE: pestañas arriba, explorador y editor al medio, terminal y barra de estado abajo.
@@ -37,6 +38,7 @@ import { TabBarComponent } from '../tab-bar/tab-bar';
     GlitchDirective,
     ScreensaverComponent,
     CommandPaletteComponent,
+    SkullComponent,
     PaletteShortcutDirective,
   ],
   templateUrl: './ide-shell.html',

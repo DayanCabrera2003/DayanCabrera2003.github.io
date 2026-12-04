@@ -1,6 +1,6 @@
 @let c = i18n.content();
 <h1 class="visually-hidden">Dayan Cabrera Corvo — {{ c.ide.profile.role }}</h1>
-<div class="ide" appPaletteShortcut (keydown.escape)="menuOpen.set(false)">
+<div class="ide" [class.ide--shake]="effects.shaking()" appPaletteShortcut (keydown.escape)="menuOpen.set(false)">
   <div class="ide__top">
     <button
       type="button"
@@ -34,4 +34,7 @@
 }
 @if (effects.sleeping()) {
   <app-screensaver />
+}
+@if (effects.attackShow(); as show) {
+  <app-skull [show]="show" />
 }
