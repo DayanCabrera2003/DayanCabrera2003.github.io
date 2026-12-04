@@ -60,6 +60,6 @@
   },
   "overrides": {
     "tar": "8.1.2",
-    "vitest": "5.1.2"
+    "vitest": "$vitest"
   }
 }
