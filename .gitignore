@@ -62,10 +62,17 @@ Thumbs.db
 # Browser cache
 .cache/
 
-# Environment files (uncomment if needed)
-# .env
-# .env.local
-# .env.*.local
+# Archivos de entorno: nunca se suben. .env.example sí, porque documenta las variables.
+.env
+.env.*
+!.env.example
+
+# Vínculo local con el proyecto de Vercel (lo crea la CLI de Vercel)
+.vercel
+
+# Resultados de Playwright
+/test-results/
+/playwright-report/
 
 # Log files
 *.log
