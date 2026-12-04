@@ -17,7 +17,7 @@ npm run test:ci      # Angular (Karma y Jasmine, en Chrome sin interfaz)
                      # con Chromium en vez de Chrome: CHROME_BIN=/usr/bin/chromium-browser npm run test:ci
 npm run test:node    # scripts de build y redirección (Vitest)
 npm run build        # build de producción con CSP aplicada
-npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP
+npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP y accesibilidad con axe
 ```
 
 `npm run typecheck:scripts` revisa los tipos del código que no compila Angular.
@@ -97,6 +97,30 @@ problemas y el salvapantallas para comprobarlo.
 El tecleo anota en `sessionStorage` (`portfolio.typed`) que ya se vio, para no repetirlo al
 recargar; se borra al cerrar la pestaña. El arte del cuervo (`crow-art.ts`) se validó renderizado
 con la fuente propia, igual que la cara.
+
+### Reacciones a ataques
+
+Es teatro, no seguridad: la protección real es la CSP, Trusted Types, que nada se evalúe y los
+límites de `/api/ask`. `src/app/core/security/attack-patterns.ts` busca la sintaxis de un payload
+(`<script`, `on…=`, `javascript:`, `' OR 1=1`, `UNION SELECT`, `../../`, `{{7*7}}` e inyección de
+prompt), nunca el tema: una pregunta sobre XSS no dispara nada. Los mismos patrones usa
+`/api/ask`.
+
+| Dónde | Qué pasa |
+|---|---|
+| Terminal | Calavera; la línea no se ejecuta ni se envía. Queda `// … Fue solo un efecto` |
+| URL (`?q=<script>`) | Calavera al hidratar; el payload se quita de la barra con `replaceState` |
+| `/api/ask` responde `injection` | Rechazo de Muninn y después la calavera |
+| Ataques repetidos | Ojo rojo; 3 cuervos al segundo, 5 al tercero |
+| F12, Ctrl+Shift+I, Ctrl+U | Un aviso en la terminal por visita, sin bloquear la tecla |
+| Consola | La calavera y una pista |
+| `/.env`, `/wp-admin`, `/.git/*`… | `public/trap.html` con 404 y `noindex` |
+| `curl` a `/api` | La calavera en texto plano |
+| `curl` a `/` | `curl.txt`, una tarjeta generada en el build desde el contenido |
+
+Nunca se muestra ni se guarda la IP. El único dato que queda es el contador de intentos de
+`portfolio.crow`, y solo si el visitante aceptó la memoria del cuervo. Con movimiento reducido no
+hay temblor, ni animación, ni cuervos nuevos: solo cambia el color del ojo.
 
 ### `./ask` y `/api`
 
