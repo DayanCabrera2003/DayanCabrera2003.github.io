@@ -47,6 +47,18 @@ for (const path of ['/', '/es/']) {
     await page.keyboard.press('Escape');
     await page.locator('#bottom-tab-problems').click();
     await expect(page.locator('#bottom-problems')).toBeVisible();
+    // La calavera: diálogo, arte animado y registro tecleado también tienen que pasar la CSP.
+    // La terminal quedó oculta tras la pestaña de problemas: se vuelve a ella antes de escribir.
+    await page.locator('#bottom-tab-terminal').click();
+    await expect(page.locator('.term')).toHaveAttribute('aria-busy', 'false');
+    await page.locator('#term-input').fill('<script>alert(1)</script>');
+    await page.locator('#term-input').press('Enter');
+    await page.clock.fastForward(1_000);
+    await expect(page.locator('dialog.skull')).toBeVisible();
+    await page.clock.fastForward(4_000);
+    await expect(page.locator('.skull__outro').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog.skull')).toHaveCount(0);
     await page.clock.fastForward(31_000);
     await expect(page.locator('.saver')).toBeVisible();
     await page.mouse.move(20, 20);

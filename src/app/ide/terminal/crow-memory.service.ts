@@ -51,6 +51,16 @@ export class CrowMemoryService {
     this.save();
   }
 
+  /**
+   * Suma un intento de ataque, solo si el visitante aceptó que se le recuerde: sin consentimiento
+   * no se guarda ni esto. Es lo que el cuervo menciona en la próxima visita.
+   */
+  recordAttempt(): void {
+    if (!this.current) return;
+    this.current = { ...this.current, attempts: this.current.attempts + 1 };
+    this.save();
+  }
+
   /** Actualiza el último archivo, solo si el visitante aceptó. */
   track(file: FileId): void {
     if (!this.current) return;

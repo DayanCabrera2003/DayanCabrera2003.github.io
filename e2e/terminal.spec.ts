@@ -38,9 +38,17 @@ test('./work abre la definición en el editor', async ({ page }) => {
 
 test('lo escrito se muestra como texto, nunca como HTML', async ({ page }) => {
   await openHydrated(page);
+  await run(page, '<b>hola</b>');
+  await expect(page.locator('.term__out')).toContainText('command not found: <b>hola</b>');
+  // El prompt lleva su propio <b>~</b>: solo importa que el texto escrito no cree ninguno.
+  await expect(page.locator('.term__out .tone--white b')).toHaveCount(0);
+});
+
+test('un payload recibe la calavera y tampoco se interpreta', async ({ page }) => {
+  await openHydrated(page);
   await run(page, '<img src=x onerror="document.title=\'pwned\'">');
-  await expect(page.locator('.term__out')).toContainText('command not found');
-  await expect(page.locator('.term__out img')).toHaveCount(0);
+  await expect(page.locator('dialog.skull')).toContainText('<img src=x onerror="document.title=\'pwned\'">');
+  await expect(page.locator('img')).toHaveCount(0);
   expect(await page.title()).not.toBe('pwned');
 });
 

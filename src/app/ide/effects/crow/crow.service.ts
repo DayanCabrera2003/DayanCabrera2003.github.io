@@ -12,6 +12,15 @@ const LOOK_MS = 1500;
 export type Flock = 1 | 3 | 5;
 
 /**
+ * Bandada para el número de ataques de la visita: el primero solo enciende el ojo, el segundo trae
+ * tres cuervos y del tercero en adelante cinco. Así el límite de intentos se ve sin decirlo.
+ */
+export function flockFor(attempt: number): Flock {
+  if (attempt >= 3) return 5;
+  return attempt === 2 ? 3 : 1;
+}
+
+/**
  * Estado del cuervo de la barra de estado. Con movimiento reducido no parpadea ni gira la cabeza:
  * queda un cuadro fijo y solo puede cambiar el color del ojo.
  */
@@ -47,6 +56,20 @@ export class CrowService {
     this.pose.set('look');
     clearTimeout(this.lookTimer);
     this.lookTimer = setTimeout(() => this.pose.set('rest'), LOOK_MS);
+  }
+
+  /**
+   * Un ataque: ojo rojo y, si se repiten, más cuervos. Con movimiento reducido solo cambia el
+   * color: no aparecen cuervos nuevos. Recibe el número de ataques de la visita.
+   */
+  raise(attempt: number): void {
+    this.alarm.set(true);
+    if (!this.motion.reduced()) this.flock.set(flockFor(attempt));
+  }
+
+  /** Se cerró la calavera: el ojo vuelve a su color. La bandada se queda hasta recargar. */
+  calm(): void {
+    this.alarm.set(false);
   }
 
   stop(): void {

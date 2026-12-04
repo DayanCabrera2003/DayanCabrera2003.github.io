@@ -75,3 +75,16 @@
 @media (prefers-reduced-motion: reduce) {
   .ide__explorer, .ide__explorer--open { transition: none; }
 }
+
+// Temblor leve cuando aparece la calavera: cinco sacudidas de 2 px, medio segundo en total.
+.ide--shake { animation: shake 0.1s linear 5; }
+
+@keyframes shake {
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ide--shake { animation: none; }
+}

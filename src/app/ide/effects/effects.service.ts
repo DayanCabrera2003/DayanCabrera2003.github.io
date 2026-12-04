@@ -1,8 +1,10 @@
 import { DOCUMENT, DestroyRef, Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { AttackHit } from '../../core/security/attack-patterns';
 import { FileId } from '../code-model/tokens';
 import { buildWorkspace } from '../code-model/workspace';
 import { EditorStateService } from '../editor/editor-state.service';
+import { AttackService } from './attack/attack.service';
 import { Reveal, lineLengths } from './autotype/typing';
 import { AutotypeService } from './autotype/autotype.service';
 import { CrowService } from './crow/crow.service';
@@ -35,6 +37,7 @@ export class EffectsService {
   private readonly ghost = inject(GhostCursorService);
   private readonly idle = inject(IdleService);
   private readonly crow = inject(CrowService);
+  private readonly attacks = inject(AttackService);
 
   private readonly running = signal(false);
   // Último idioma y archivo vistos: la primera vez es la entrada, las siguientes son transiciones.
@@ -46,6 +49,9 @@ export class EffectsService {
   readonly coffee = this.ghost.coffee.asReadonly();
   readonly ghostPresent = this.ghost.present.asReadonly();
   readonly ghostErased = this.ghost.erased.asReadonly();
+  /** La calavera en pantalla, o null. */
+  readonly attackShow = this.attacks.show.asReadonly();
+  readonly shaking = this.attacks.shaking.asReadonly();
   private readonly workspace = computed(() => buildWorkspace(this.i18n.content()));
 
   constructor() {
@@ -96,6 +102,19 @@ export class EffectsService {
 
   toggleSound(): void {
     this.sound.toggle();
+  }
+
+  /** Reacción a un ataque detectado en la terminal, en la URL o por el servidor. */
+  attack(hit: AttackHit): Promise<void> {
+    return this.attacks.react(hit);
+  }
+
+  attackLaugh(): void {
+    this.attacks.laugh();
+  }
+
+  closeAttack(): void {
+    this.attacks.close();
   }
 
   private enter(file: FileId): void {

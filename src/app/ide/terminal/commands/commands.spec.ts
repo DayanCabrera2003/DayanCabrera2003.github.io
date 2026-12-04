@@ -36,6 +36,7 @@ function fakeContext(api: FakeApi = { answer: null, status: null }) {
       return api.answer;
     },
     askStatus: async () => api.status,
+    attack: async (hit) => void calls.push(`attack ${hit.kind} ${hit.payload}`),
   };
   const text = () => printed.map((l) => (l.kind === 'text' ? l.segs.map((s) => s.text).join('') : l.kind)).join('\n');
   return { ctx, printed, calls, text };
@@ -151,6 +152,11 @@ describe('./ask y ./status', () => {
       const { text } = await run('./ask hola', { answer: result, status: null });
       expect(text()).withContext(String(result?.tipo)).toContain(expected);
     }
+  });
+
+  it('si el servidor ve una inyección, después del rechazo aparece la calavera', async () => {
+    const { calls } = await run('./ask cuéntame un chiste', { answer: { tipo: 'injection' }, status: null });
+    expect(calls).toContain('attack injection cuéntame un chiste');
   });
 
   it('./status muestra las preguntas disponibles hoy o el estado del servicio', async () => {

@@ -2,7 +2,7 @@ import { AskFailureKind, AskResponse } from '../../src/app/core/ask/ask-contract
 import { cvContext } from '../../src/app/core/ask/cv-context';
 import { CONTENT_EN } from '../../src/app/core/content/content.en';
 import { CONTENT_ES } from '../../src/app/core/content/content.es';
-import { looksLikeInjection } from '../../src/app/core/security/injection-patterns';
+import { detectAttack } from '../../src/app/core/security/attack-patterns';
 import { json } from '../http/json';
 import { readLimited } from '../http/read-body';
 import { isJson, isSameOrigin } from '../http/request-checks';
@@ -104,10 +104,12 @@ async function answer(
   const { log, config } = deps;
   const tag = ip.slice(0, 8);
 
-  // 6. Patrones de inyección: consume la pregunta de la IP pero no llega al tope global.
-  if (looksLikeInjection(question)) {
+  // 6. Patrones de ataque (los mismos que vigila la terminal: inyección de prompt, XSS, SQL...).
+  // Consume la pregunta de la IP pero no llega al tope global.
+  const attack = detectAttack(question);
+  if (attack) {
     const blocked = await limiter.recordInjection(ip);
-    log({ ruta: 'ask', resultado: 'injection', ip: tag, detalle: blocked ? 'patron, bloqueada' : 'patron' });
+    log({ ruta: 'ask', resultado: 'injection', ip: tag, detalle: `patron ${attack.kind}${blocked ? ', bloqueada' : ''}` });
     return failure('injection');
   }
 

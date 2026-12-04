@@ -1,0 +1,76 @@
+/* Estilos de las páginas estáticas sueltas (404 y trampa). No usan los estilos de Angular: se
+   sirven sin la aplicación y tienen que verse bien solas, con la misma fuente y la misma paleta. */
+
+@font-face {
+  font-family: 'PortMono';
+  src: url('/fonts/port-mono-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'PortMono';
+  src: url('/fonts/port-mono-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+:root { color-scheme: dark; }
+
+.page {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #000;
+  color: #b5b5b5;
+  font: 13px/1.5 'PortMono', monospace;
+}
+
+.page__box {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 24px;
+}
+
+.page__text { max-width: 520px; }
+.page__alert { margin: 0 0 12px; color: #ff2a4d; letter-spacing: 0.2em; font-size: 12px; }
+.page__req { color: #e8e8e8; }
+.page__req code { color: #fff; }
+.page__log { margin: 12px 0; white-space: pre-wrap; }
+.page__log b { color: #fff; font-weight: 400; }
+.page__links a { color: #fff; }
+.page__links a:hover, .page__links a:focus-visible { color: #ff2a4d; }
+
+/* La calavera: dos cuadros apilados en la misma celda. Se alternan cada 190 ms con un desfase de
+   medio ciclo, así la boca abre y cierra sin JavaScript. */
+.trap__skull { display: grid; }
+.trap__frame {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 15px;
+  letter-spacing: 0;
+  color: #ff2a4d;
+  text-shadow: 0 0 10px rgb(255 42 77 / 55%);
+  animation: jaw 0.38s steps(1) infinite;
+}
+.trap__frame--open { animation-delay: -0.19s; }
+.trap__eye { color: #fff; text-shadow: 0 0 12px #fff; }
+
+@keyframes jaw {
+  0% { visibility: visible; }
+  50% { visibility: hidden; }
+}
+
+@media (max-width: 720px) {
+  .page__box { flex-direction: column; gap: 16px; }
+  .trap__frame { font-size: 8px; line-height: 9px; }
+}
+
+/* Movimiento reducido: la boca queda cerrada y quieta. */
+@media (prefers-reduced-motion: reduce) {
+  .trap__frame { animation: none; }
+  .trap__frame--open { visibility: hidden; }
+}

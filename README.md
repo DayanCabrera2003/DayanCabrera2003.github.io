@@ -17,7 +17,7 @@ npm run test:ci      # Angular (Karma y Jasmine, en Chrome sin interfaz)
                      # con Chromium en vez de Chrome: CHROME_BIN=/usr/bin/chromium-browser npm run test:ci
 npm run test:node    # scripts de build y redirección (Vitest)
 npm run build        # build de producción con CSP aplicada
-npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP
+npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP y accesibilidad con axe
 ```
 
 `npm run typecheck:scripts` revisa los tipos del código que no compila Angular.
@@ -98,6 +98,30 @@ El tecleo anota en `sessionStorage` (`portfolio.typed`) que ya se vio, para no r
 recargar; se borra al cerrar la pestaña. El arte del cuervo (`crow-art.ts`) se validó renderizado
 con la fuente propia, igual que la cara.
 
+### Reacciones a ataques
+
+Es teatro, no seguridad: la protección real es la CSP, Trusted Types, que nada se evalúe y los
+límites de `/api/ask`. `src/app/core/security/attack-patterns.ts` busca la sintaxis de un payload
+(`<script`, `on…=`, `javascript:`, `' OR 1=1`, `UNION SELECT`, `../../`, `{{7*7}}` e inyección de
+prompt), nunca el tema: una pregunta sobre XSS no dispara nada. Los mismos patrones usa
+`/api/ask`.
+
+| Dónde | Qué pasa |
+|---|---|
+| Terminal | Calavera; la línea no se ejecuta ni se envía. Queda `// … Fue solo un efecto` |
+| URL (`?q=<script>`) | Calavera al hidratar; el payload se quita de la barra con `replaceState` |
+| `/api/ask` responde `injection` | Rechazo de Muninn y después la calavera |
+| Ataques repetidos | Ojo rojo; 3 cuervos al segundo, 5 al tercero |
+| F12, Ctrl+Shift+I, Ctrl+U | Un aviso en la terminal por visita, sin bloquear la tecla |
+| Consola | La calavera y una pista |
+| `/.env`, `/wp-admin`, `/.git/*`… | `public/trap.html` con 404 y `noindex` |
+| `curl` a `/api` | La calavera en texto plano |
+| `curl` a `/` | `curl.txt`, una tarjeta generada en el build desde el contenido |
+
+Nunca se muestra ni se guarda la IP. El único dato que queda es el contador de intentos de
+`portfolio.crow`, y solo si el visitante aceptó la memoria del cuervo. Con movimiento reducido no
+hay temblor, ni animación, ni cuervos nuevos: solo cambia el color del ojo.
+
 ### `./ask` y `/api`
 
 `./ask <pregunta>` responde sobre el CV con modelos gratuitos de OpenRouter. Hay dos funciones de
@@ -127,6 +151,11 @@ Cómo se responde una pregunta, en orden (corta en el primer fallo):
 Si todos los modelos fallan, la pregunta no se cuenta. Si Redis no responde, se rechaza todo
 (falla cerrado). Los registros llevan tipo de resultado, modelo, latencia y 8 caracteres del hash
 de la IP; nunca la pregunta ni la IP.
+
+No hay verificación anti-bots en el navegador (se probó Vercel BotID y se descartó): su script
+ofuscado asigna `innerHTML` sin política y Trusted Types lo bloquea, lo que rompía `./ask`.
+Abrir una política `default` para él habría debilitado la CSP, así que la defensa contra abuso son
+los límites por IP y el tope global.
 
 `/api/live` devuelve el último push público (`{ repo, fecha }`, sin mensajes de commit) para
 `last_push` en `dayan.ts`, con 10 minutos de caché en la CDN. Si falla, el editor muestra `null`.

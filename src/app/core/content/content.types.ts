@@ -3,6 +3,8 @@
 // las secciones son listas (casos, experiencia) y así cada idioma se edita como un
 // documento completo, sin perder la correspondencia entre ambos.
 
+import { AttackKind } from '../security/attack-patterns';
+
 export type Lang = 'en' | 'es';
 
 export interface Link {
@@ -180,6 +182,37 @@ export interface EffectsText {
   };
 }
 
+/** Una de las versiones del registro de la calavera para un tipo de ataque. */
+export interface AttackVariant {
+  /** Comprobaciones que se teclean después de la del payload: [qué se revisa, resultado]. */
+  checks: Array<[string, string]>;
+  /** Cierre: la primera línea en blanco, la segunda en gris. */
+  outro: [string, string];
+}
+
+/**
+ * Textos de la reacción a ataques: la calavera, el aviso de DevTools y el mensaje de consola.
+ * Varias versiones por tipo de ataque para que quien insiste no lea siempre lo mismo.
+ */
+export interface AttackText {
+  dialogLabel: string;
+  /** Cartel parpadeante; {kind} es el nombre del ataque. */
+  alert: string;
+  analyzing: string;
+  classic: string;
+  /** Sílaba de la risa: se repite un número variable de veces. */
+  laugh: string;
+  close: string;
+  names: Record<AttackKind, string>;
+  variants: Record<AttackKind, AttackVariant[]>;
+  /** Línea que queda en la terminal; {kind} es el nombre del ataque. */
+  after: string;
+  /** Aviso breve en la terminal al pulsar F12, Ctrl+Shift+I o Ctrl+U. */
+  devtools: string;
+  /** Mensaje para quien abre la consola del navegador, debajo de la calavera. */
+  console: string[];
+}
+
 export interface SiteContent {
   /** Título y descripción de la página para buscadores y redes sociales. */
   seo: { title: string; description: string; ogLocale: string };
@@ -210,4 +243,5 @@ export interface SiteContent {
   ide: IdeText;
   terminal: TerminalText;
   effects: EffectsText;
+  attack: AttackText;
 }

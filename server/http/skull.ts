@@ -1,15 +1,13 @@
-// Calavera para quien llama a /api desde fuera de la interfaz (curl, scripts, escáneres). Es
-// texto plano a propósito: no hay nada que renderizar ni que ejecutar, y quien usa curl la lee
-// tal cual en su terminal.
+import { skullText } from '../../src/app/core/security/skull-art';
+
+// Calavera para quien llama a /api desde fuera de la interfaz (curl, scripts, escáneres): la misma
+// de la terminal. Es texto plano a propósito: no hay nada que renderizar ni que ejecutar, y quien
+// usa curl la lee tal cual en su terminal.
 const SKULL = [
-  '      _____',
-  '     /     \\',
-  '    | () () |',
-  '     \\  ^  /',
-  '      |||||',
+  skullText(),
   '',
   'Esta API solo responde a la terminal de la página. / This API only talks to the page terminal.',
-  'Si te gusta romper sistemas, hablemos: ./contact',
+  'Si te gusta romper sistemas, hablemos: ./contact / If you enjoy breaking systems: ./contact',
   '',
 ].join('\n');
 

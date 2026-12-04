@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>404 · aquí no hay nada / nothing here</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página trampa: la reciben los escáneres que prueban /.env, /wp-admin y compañía. Se sirve
+       con 404 y no se indexa. Es estática: sin JavaScript en línea, la CSP la cubre igual que al sitio. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/static-page.css">
+  <script src="/page-path.js" defer></script>
+</head>
+<body class="page">
+  <main class="page__box page__box--trap">
+    <div class="trap__skull" aria-hidden="true">
+<pre class="trap__frame trap__frame--closed">         _,.-------.,_
+     ,;~'             '~;,
+   ,;                     ;,
+  ;                         ;
+ ,'                         ',
+,;                           ;,
+; ;      .           .      ; ;
+| ;   ______       ______   ; |
+|  `/~"     ~" . "~     "~\'  |
+|  ~  ,-~~~^~, | ,~^~~~-,  ~  |
+ |   |   <span class="trap__eye">**</span>   }:{   <span class="trap__eye">**</span>   |   |
+ |   l       / | \       !   |
+ .~  (__,.--" .^. "--.,__)  ~.
+ |     ---;' / | \ `;---     |
+  \__.       \/^\/       .__/
+   V| \                 / |V
+    | |T~\___!___!___/~T| |
+    | |`IIII_I_I_I_IIII'| |
+    |  \,III I I I III,/  |
+     \    `~~~~~~~~~'    /
+       \   .       .   /
+         \.    ^    ./
+           ^~~~^~~~^
+
+
+</pre>
+<pre class="trap__frame trap__frame--open">         _,.-------.,_
+     ,;~'             '~;,
+   ,;                     ;,
+  ;                         ;
+ ,'                         ',
+,;                           ;,
+; ;      .           .      ; ;
+| ;   ______       ______   ; |
+|  `/~"     ~" . "~     "~\'  |
+|  ~  ,-~~~^~, | ,~^~~~-,  ~  |
+ |   |   <span class="trap__eye">@@</span>   }:{   <span class="trap__eye">@@</span>   |   |
+ |   l       / | \       !   |
+ .~  (__,.--" .^. "--.,__)  ~.
+ |     ---;' / | \ `;---     |
+  \__.       \/^\/       .__/
+   V| \                 / |V
+    | |T~\___!___!___/~T| |
+    | |                 | |
+    | |                 | |
+    | |                 | |
+    | |`IIII_I_I_I_IIII'| |
+    |  \,III I I I III,/  |
+     \    `~~~~~~~~~'    /
+       \   .       .   /
+         \.    ^    ./
+           ^~~~^~~~^</pre>
+    </div>
+    <div class="page__text">
+      <p class="page__alert">▲ ESCÁNER DETECTADO · SCANNER DETECTED ▲</p>
+      <p class="page__req">GET <code data-path>/…</code> → 404</p>
+      <pre class="page__log">&gt; buscando secretos ........ <b>no hay: las claves viven en Vercel, no en archivos</b>
+&gt; wp-admin ........ <b>esto es Angular prerenderizado. Ni WordPress ni PHP</b>
+&gt; tu IP ........ <b>no la guardo. No me hace falta</b>
+&gt; herramientas disponibles para ti ........ <b>0</b></pre>
+      <pre class="page__log" lang="en">&gt; looking for secrets ........ <b>none: keys live in Vercel, not in files</b>
+&gt; wp-admin ........ <b>this is prerendered Angular. No WordPress, no PHP</b>
+&gt; your IP ........ <b>not stored. I do not need it</b>
+&gt; tools available to you ........ <b>0</b></pre>
+      <p>Si te gusta romper sistemas, hablemos: yo me dedico a que no se rompan.</p>
+      <p lang="en">If you enjoy breaking systems, let us talk: keeping them unbroken is my job.</p>
+      <p class="page__links"><a href="/es/">volver al sitio</a> · <a href="/" lang="en">back to the site</a></p>
+    </div>
+  </main>
+</body>
+</html>

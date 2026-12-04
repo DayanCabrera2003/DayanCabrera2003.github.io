@@ -1,5 +1,6 @@
 import { AskResponse, AskStatus } from '../../core/ask/ask-contract';
 import { Lang, SiteContent } from '../../core/content/content.types';
+import { AttackHit } from '../../core/security/attack-patterns';
 import { FileId } from '../code-model/tokens';
 import { TermLineInput } from './term-line';
 
@@ -29,6 +30,8 @@ export interface CommandContext {
   ask(question: string): Promise<AskResponse | null>;
   /** Estado de ./ask para ./status. null si no hubo conexión. */
   askStatus(): Promise<AskStatus | null>;
+  /** Muestra la calavera; termina cuando ya está en pantalla. */
+  attack(hit: AttackHit): Promise<void>;
 }
 
 export interface Command {

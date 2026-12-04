@@ -26,4 +26,22 @@ describe('SoundService', () => {
     TestBed.inject(SoundService).play('key');
     expect(spy).not.toHaveBeenCalled();
   });
+
+  it('stop corta lo que suena cerrando el contexto, y el próximo sonido crea otro', () => {
+    const sound = TestBed.inject(SoundService);
+    // El espía de close va primero: al espiar el constructor, window.AudioContext deja de ser la clase.
+    const close = spyOn(AudioContext.prototype, 'close').and.callThrough();
+    const created = spyOn(window, 'AudioContext').and.callThrough();
+    sound.toggle();
+    sound.play('hack');
+    sound.stop();
+    expect(close).toHaveBeenCalledTimes(1);
+    sound.play('key');
+    expect(created).toHaveBeenCalledTimes(2);
+    sound.stop();
+  });
+
+  it('stop sin nada sonando no hace nada', () => {
+    expect(() => TestBed.inject(SoundService).stop()).not.toThrow();
+  });
 });

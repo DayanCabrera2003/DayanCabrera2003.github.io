@@ -39,4 +39,20 @@ describe('CrowMemoryService', () => {
     expect(localStorage.getItem(CROW_KEY)).toBeNull();
     expect(crow.shouldAsk()).toBeFalse();
   });
+
+  it('cuenta los intentos de ataque solo con consentimiento', () => {
+    const crow = TestBed.inject(CrowMemoryService);
+    crow.recordAttempt();
+    expect(localStorage.getItem(CROW_KEY)).toBeNull();
+    crow.accept('dayan.ts');
+    crow.recordAttempt();
+    crow.recordAttempt();
+    expect(JSON.parse(localStorage.getItem(CROW_KEY)!).attempts).toBe(2);
+  });
+
+  it('suma a los intentos de la visita anterior', () => {
+    localStorage.setItem(CROW_KEY, JSON.stringify({ lastVisit: '2026-12-01T10:00:00Z', lastFile: 'work.ts', attempts: 2 }));
+    TestBed.inject(CrowMemoryService).recordAttempt();
+    expect(JSON.parse(localStorage.getItem(CROW_KEY)!).attempts).toBe(3);
+  });
 });

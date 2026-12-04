@@ -1,6 +1,6 @@
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { MotionService } from '../motion.service';
-import { CrowService } from './crow.service';
+import { CrowService, flockFor } from './crow.service';
 
 describe('CrowService', () => {
   let crow: CrowService;
@@ -38,4 +38,25 @@ describe('CrowService', () => {
     expect(crow.blinking()).toBeFalse();
     crow.stop();
   }));
+
+  it('los cuervos acuden en grupo: 1, 3 y 5', () => {
+    expect([1, 2, 3, 7].map(flockFor)).toEqual([1, 3, 5, 5]);
+  });
+
+  it('ante un ataque el ojo se pone rojo y llegan más cuervos; al cerrar, el ojo se calma', () => {
+    motion.reduced.set(false);
+    crow.raise(2);
+    expect(crow.alarm()).toBeTrue();
+    expect(crow.flock()).toBe(3);
+    crow.calm();
+    expect(crow.alarm()).toBeFalse();
+    expect(crow.flock()).toBe(3);
+  });
+
+  it('con movimiento reducido solo cambia el color del ojo', () => {
+    motion.reduced.set(true);
+    crow.raise(3);
+    expect(crow.alarm()).toBeTrue();
+    expect(crow.flock()).toBe(1);
+  });
 });
