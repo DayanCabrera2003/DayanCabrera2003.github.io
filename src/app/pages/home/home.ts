@@ -3,26 +3,13 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Lang } from '../../core/content/content.types';
 import { I18nService, LANG_PATH } from '../../core/i18n/i18n.service';
 import { SeoService } from '../../core/seo/seo.service';
-import { SiteHeaderComponent } from '../../core/components/site-header/site-header';
-import { IntroComponent } from '../../sections/intro/intro';
-import { WorkComponent } from '../../sections/work/work';
-import { PrinciplesComponent } from '../../sections/principles/principles';
-import { ExperienceComponent } from '../../sections/experience/experience';
-import { ContactComponent } from '../../sections/contact/contact';
+import { IdeShellComponent } from '../../ide/shell/ide-shell/ide-shell';
 
 /** Página única del sitio; el idioma llega en los datos de la ruta (/ o /es). */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    RouterLink,
-    SiteHeaderComponent,
-    IntroComponent,
-    WorkComponent,
-    PrinciplesComponent,
-    ExperienceComponent,
-    ContactComponent,
-  ],
+  imports: [RouterLink, IdeShellComponent],
   templateUrl: './home.html',
 })
 export class HomeComponent implements OnInit {
