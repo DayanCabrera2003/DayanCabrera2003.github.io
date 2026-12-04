@@ -1,59 +1,68 @@
-# Portfolio
+# Portafolio de Dayan Cabrera Corvo
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+Sitio personal en Angular 20, prerenderizado como HTML estático en inglés (`/`) y español (`/es/`)
+y desplegado en Vercel.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desarrollo
 
 ```bash
-ng generate component component-name
+npm ci
+npm start            # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Pruebas
 
 ```bash
-ng generate --help
+npm run test:ci      # Angular (Karma y Jasmine, en Chrome sin interfaz)
+                     # con Chromium en vez de Chrome: CHROME_BIN=/usr/bin/chromium-browser npm run test:ci
+npm run test:node    # scripts de build y redirección (Vitest)
+npm run build        # build de producción con CSP aplicada
+npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP
 ```
 
-## Building
+`npm run typecheck:scripts` revisa los tipos del código que no compila Angular.
 
-To build the project run:
+## Despliegue
 
-```bash
-ng build
-```
+Vercel construye y publica cada push a `main` según `vercel.json`. El CI de GitHub
+(`.github/workflows/ci.yml`) corre las pruebas, `npm audit` y gitleaks, pero no despliega.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Seguridad
 
-## Running unit tests
+- **CSP en dos partes.** El sitio es estático, así que no hay nonce por petición. Después de
+  `ng build`, `scripts/csp-hashes.ts` inserta en cada HTML una `<meta>` CSP con el hash SHA-256
+  de cada script en línea de ese archivo (Angular genera el contrato de reproducción de eventos
+  y el script de arranque de la hidratación). Lo que una `<meta>` no admite, como
+  `frame-ancestors`, va como cabecera en `vercel.json`.
+- **Sin CSS crítico en línea** (`inlineCritical: false` en `angular.json`): agrega un manejador
+  `onload` en línea que no se puede autorizar con hashes.
+- **Estilos con `'unsafe-inline'`.** Angular inserta estilos al crear componentes en el navegador;
+  con hashes quedarían bloqueados. Los scripts nunca llevan `'unsafe-inline'` ni `'unsafe-eval'`.
+- **Trusted Types** con la política `angular`.
+- **`base-uri 'self'`** y no `'none'`: el HTML usa `<base href="/">` con rutas relativas, y sin
+  ese `<base>` la versión `/es/` no encontraría sus scripts ni sus imágenes.
+- **Google Fonts** está permitido en la CSP solo mientras el diseño use Inter y Source Serif 4.
+- Cabeceras: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Dependencias fijadas con `overrides`
 
-```bash
-ng test
-```
+`npm audit --audit-level=high` corre en el CI y tiene que salir en 0. JSON no admite comentarios,
+así que el motivo de cada entrada de `overrides` en `package.json` está aquí:
 
-## Running end-to-end tests
+- **`tar` 8.1.2:** corrige avisos de symlinks y de cabeceras PAX en `pacote`, que usa el Angular CLI.
+- **`vitest` 5.1.2:** la 3.x depende de un `tinypool` vulnerable, y `@angular/build` solo declara
+  un peer opcional sobre `^3` que Angular no usa, porque las pruebas de Angular corren en Karma.
 
-For end-to-end (e2e) testing, run:
+### Enlaces viejos
 
-```bash
-ng e2e
-```
+- `vercel.json` redirige `/portfolio/*` a la misma ruta sin el prefijo (308): hay CVs enviados
+  con esos enlaces. `trailingSlash: true` mantiene las URLs con barra final que ya conoce Google.
+- `dayancabrera2003.github.io` publica solo `legacy-redirect/index.html` (como portada y como
+  404), que manda cada ruta a la misma ruta del dominio nuevo. Se publica a mano con el workflow
+  `pages-redirect.yml`.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Dominio
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El dominio está en `src/app/core/config/site.ts`. Los archivos estáticos que no pueden importarlo
+(`src/index.html`, `src/sitemap.xml`, `src/robots.txt`, `legacy-redirect/index.html`) los vigila
+`scripts/site-url.spec.ts`: si cambia el dominio, hay que actualizarlos todos.
