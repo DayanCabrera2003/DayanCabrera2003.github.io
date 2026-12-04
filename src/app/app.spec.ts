@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { Title } from '@angular/platform-browser';
 import { routes } from './app.routes';
+import { LANG_URL } from './core/seo/seo.service';
 
 describe('Portafolio', () => {
   beforeEach(() => {
@@ -25,9 +26,7 @@ describe('Portafolio', () => {
     expect(el.querySelector('.intro__headline')?.textContent).toContain('Construyo sistemas de IA');
     expect(el.querySelector('#work .section__label')?.textContent).toContain('Trabajo seleccionado');
     expect(TestBed.inject(Title).getTitle()).toContain('Ingeniero de IA');
-    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://dayancabrera2003.github.io/es/',
-    );
+    expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(LANG_URL.es);
   });
 
   it('muestra los tres casos y la experiencia', async () => {
