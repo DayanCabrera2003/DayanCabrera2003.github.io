@@ -103,6 +103,8 @@ test.describe('con movimiento reducido', () => {
     await expect(skull.locator('.skull__outro')).toHaveCount(2);
     await expect(page.locator('.ide')).not.toHaveClass(/ide--shake/);
     await page.keyboard.press('Escape');
+    // Sin esperar a que el diálogo desaparezca, el segundo comando se escribiría con la página aún inerte.
+    await expect(skull).toHaveCount(0);
     await run(page, '<script>');
     await expect(skull).toBeVisible();
     await expect(page.locator('app-status-crow .crow')).toHaveCount(1);
