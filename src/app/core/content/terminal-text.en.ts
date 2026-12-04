@@ -64,8 +64,9 @@ export const TERMINAL_EN: TerminalText = {
     '  sound       only if you turn it on',
     '  the nest    the easter eggs you find',
     '  memory      date, last file and attempts, only if you say yes',
-    'nothing leaves your browser: no cookies, no analytics, no IP.',
+    'none of this leaves your browser: no cookies of my own, no analytics, no IP.',
     './ask sends your question to free models on OpenRouter, which may log it: do not include personal data.',
+    '  before sending it, Vercel\'s anti-bot check (BotID) runs a script in your browser.',
     '  the server only counts questions, with a hash of your IP that changes every day. The question is not stored.',
     './forget erases all of it.',
   ],
@@ -90,6 +91,7 @@ export const TERMINAL_EN: TerminalText = {
     maintenance: './ask is under maintenance',
     asleep: 'the models are asleep. email me, I do answer. (this question was not counted)',
     network: 'cannot reach /api/ask. try again in a while.',
+    bot: 'could not verify you are human. reload the page; if it keeps happening, ./contact',
   },
   crow: {
     question: 'want me to remember you next time? (y/n)',

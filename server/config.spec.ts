@@ -10,6 +10,7 @@ describe('readConfig', () => {
       redis: null,
       keyPrefix: 'development',
       githubToken: null,
+      botId: true,
     });
   });
 
@@ -31,6 +32,12 @@ describe('readConfig', () => {
     expect(readConfig({ ASK_ENABLED: 'false' }).askEnabled).toBe(false);
     expect(readConfig({ ASK_ENABLED: 'FALSE' }).askEnabled).toBe(false);
     expect(readConfig({ ASK_ENABLED: 'true' }).askEnabled).toBe(true);
+  });
+
+  it('ASK_BOTID=false apaga la verificación anti-bots; sin la variable queda encendida', () => {
+    expect(readConfig({ ASK_BOTID: 'false' }).botId).toBe(false);
+    expect(readConfig({ ASK_BOTID: 'true' }).botId).toBe(true);
+    expect(readConfig({}).botId).toBe(true);
   });
 
   it('una variable vacía cuenta como ausente', () => {

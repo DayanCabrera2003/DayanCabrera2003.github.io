@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { stubBotId } from './botid-stub';
 
 for (const path of ['/', '/es/']) {
   test(`${path} carga e hidrata sin violaciones de CSP ni de Trusted Types`, async ({ page }) => {
@@ -20,6 +21,9 @@ for (const path of ['/', '/es/']) {
     await page.route('**/api/ask', (route) =>
       route.fulfill({ json: { tipo: 'respuesta', respuesta: 'Dayan lidera IMMUNA.', citas: ['work.immuna'], restantes: 2 } }),
     );
+
+    // ./ask carga el script de BotID: pasa por la política "default" de Trusted Types.
+    await stubBotId(page);
 
     // Reloj simulado para poder adelantar el tiempo hasta el salvapantallas.
     await page.clock.install();

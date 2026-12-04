@@ -34,7 +34,9 @@ export type AskFailureKind =
   | 'cerrado'
   | 'mantenimiento'
   | 'sin-respuesta'
-  | 'error';
+  | 'error'
+  /** La verificación anti-bots no pasó. */
+  | 'bot';
 
 export interface AskFailure {
   tipo: AskFailureKind;
@@ -57,4 +59,5 @@ export const FAILURE_KINDS: readonly AskFailureKind[] = [
   'mantenimiento',
   'sin-respuesta',
   'error',
+  'bot',
 ];
