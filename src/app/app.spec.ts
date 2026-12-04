@@ -16,7 +16,7 @@ describe('Portafolio', () => {
     const harness = await RouterTestingHarness.create('/');
     const el = harness.routeNativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('Dayan Cabrera Corvo');
-    expect(el.querySelectorAll('[role="tab"]').length).toBe(5);
+    expect(el.querySelectorAll('.tabs [role="tab"]').length).toBe(5);
     expect(el.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe('dayan.ts');
     expect(TestBed.inject(Title).getTitle()).toContain('AI & Full-Stack Engineer');
   });
@@ -33,8 +33,8 @@ describe('Portafolio', () => {
   it('lleva todos los archivos en el HTML aunque solo uno esté visible', async () => {
     const harness = await RouterTestingHarness.create('/');
     const el = harness.routeNativeElement as HTMLElement;
-    expect(el.querySelectorAll('[role="tabpanel"]').length).toBe(5);
-    expect(el.querySelectorAll('[role="tabpanel"]:not([hidden])').length).toBe(1);
+    expect(el.querySelectorAll('#editor [role="tabpanel"]').length).toBe(5);
+    expect(el.querySelectorAll('#editor [role="tabpanel"]:not([hidden])').length).toBe(1);
     expect(el.textContent).toContain('export const IMMUNA: CaseStudy');
     expect(el.textContent).toContain('dayancorvo@gmail.com');
   });
@@ -52,5 +52,12 @@ describe('Portafolio', () => {
     harness.detectChanges();
     expect(el.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe('work.ts');
     expect(el.querySelector('#panel-work-ts')?.hasAttribute('hidden')).toBeFalse();
+  });
+
+  it('el panel inferior tiene las pestañas TERMINAL y PROBLEMS', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const el = harness.routeNativeElement as HTMLElement;
+    const tabs = [...el.querySelectorAll('.bottom__tabs [role="tab"]')].map((t) => t.textContent?.trim());
+    expect(tabs).toEqual(['TERMINAL', 'PROBLEMS 0']);
   });
 });

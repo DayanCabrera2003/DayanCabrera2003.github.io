@@ -6,12 +6,9 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-top: 1px solid var(--line);
   background: var(--bg);
 }
 
-.term__head { padding: 4px 14px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.1em; }
-.term__tab { color: var(--fg); box-shadow: inset 0 -1px 0 var(--red); }
 
 .term__body { flex: 1; min-height: 0; overflow: auto; padding: 8px 14px; }
 .term__line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }

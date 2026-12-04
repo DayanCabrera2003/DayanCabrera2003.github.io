@@ -8,7 +8,7 @@ import { LiveValuesService } from '../../live/live-values.service';
 import { ExplorerComponent } from '../explorer/explorer';
 import { StatusBarComponent } from '../status-bar/status-bar';
 import { TabBarComponent } from '../tab-bar/tab-bar';
-import { TerminalPanelComponent } from '../../terminal/terminal-panel/terminal-panel';
+import { BottomPanelComponent } from '../bottom-panel/bottom-panel';
 
 /**
  * Layout del IDE: pestañas arriba, explorador y editor al medio, terminal y barra de estado abajo.
@@ -18,7 +18,7 @@ import { TerminalPanelComponent } from '../../terminal/terminal-panel/terminal-p
 @Component({
   selector: 'app-ide-shell',
   standalone: true,
-  imports: [TabBarComponent, ExplorerComponent, CodeViewComponent, HoverCardComponent, StatusBarComponent, TerminalPanelComponent],
+  imports: [TabBarComponent, ExplorerComponent, CodeViewComponent, HoverCardComponent, StatusBarComponent, BottomPanelComponent],
   templateUrl: './ide-shell.html',
   styleUrl: './ide-shell.scss',
 })

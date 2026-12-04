@@ -1,0 +1,36 @@
+@let fx = i18n.content().effects;
+@let view = panel.view();
+<div class="bottom">
+  <div class="bottom__tabs" role="tablist" [attr.aria-label]="fx.problems.panelsLabel">
+    <button
+      #tab
+      type="button"
+      role="tab"
+      id="bottom-tab-terminal"
+      class="bottom__tab"
+      aria-controls="bottom-terminal"
+      [class.bottom__tab--on]="view === 'terminal'"
+      [attr.aria-selected]="view === 'terminal'"
+      [attr.tabindex]="view === 'terminal' ? 0 : -1"
+      (click)="panel.show('terminal')"
+      (keydown)="onKey($event)">{{ i18n.content().terminal.label }}</button>
+    <button
+      #tab
+      type="button"
+      role="tab"
+      id="bottom-tab-problems"
+      class="bottom__tab"
+      aria-controls="bottom-problems"
+      [class.bottom__tab--on]="view === 'problems'"
+      [attr.aria-selected]="view === 'problems'"
+      [attr.tabindex]="view === 'problems' ? 0 : -1"
+      (click)="panel.show('problems')"
+      (keydown)="onKey($event)">{{ fx.problems.label }} <span class="bottom__count">{{ lint.count() }}</span></button>
+  </div>
+  <div id="bottom-terminal" class="bottom__view" role="tabpanel" aria-labelledby="bottom-tab-terminal" [hidden]="view !== 'terminal'">
+    <app-terminal-panel />
+  </div>
+  <div id="bottom-problems" class="bottom__view" role="tabpanel" aria-labelledby="bottom-tab-problems" [hidden]="view !== 'problems'">
+    <app-problems-panel />
+  </div>
+</div>
