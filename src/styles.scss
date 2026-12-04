@@ -63,6 +63,10 @@ a { color: inherit; }
 
 button { font: inherit; color: inherit; }
 
+// El navegador le pone a <pre> y <code> su propia monoespaciada, que en algunos sistemas resuelve
+// a una fuente con anchos distintos y descuadra el arte ASCII (cara, cuervo, calavera).
+pre, code, kbd, samp { font-family: inherit; }
+
 :focus-visible {
   outline: 1px solid var(--red);
   outline-offset: 2px;
