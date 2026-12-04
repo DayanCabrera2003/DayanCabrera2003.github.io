@@ -103,6 +103,42 @@ export interface TerminalText {
   man: string[];
 }
 
+/**
+ * Textos de los efectos del IDE: cursor fantasma, linter, panel de problemas, sonido y paleta de
+ * comandos. Como los de la terminal, viven en su propio archivo por idioma.
+ */
+export interface EffectsText {
+  /** Nombre que lleva la bandera del cursor fantasma. */
+  ghost: string;
+  lint: {
+    /** Mensaje de no-excessive-caffeine; {n} es el valor actual de coffee_today. */
+    caffeine: string;
+    /** Mensaje de no-afterthought: el linter celebra que la seguridad va primero. */
+    afterthought: string;
+    warning: string;
+    info: string;
+  };
+  problems: {
+    label: string;
+    empty: string;
+    /** Nombre accesible del contador de la barra de estado; {n} es la cantidad. */
+    statusLabel: string;
+    panelsLabel: string;
+  };
+  sound: { on: string; off: string; label: string };
+  palette: {
+    label: string;
+    placeholder: string;
+    empty: string;
+    /** Texto del botón de la barra de estado que abre la paleta. */
+    shortcut: string;
+    openLabel: string;
+    switchLang: string;
+    downloadCv: string;
+    kinds: { file: string; symbol: string; command: string; lang: string; cv: string };
+  };
+}
+
 export interface SiteContent {
   /** Título y descripción de la página para buscadores y redes sociales. */
   seo: { title: string; description: string; ogLocale: string };
@@ -132,4 +168,5 @@ export interface SiteContent {
   };
   ide: IdeText;
   terminal: TerminalText;
+  effects: EffectsText;
 }
