@@ -2,14 +2,18 @@ import { Component, ElementRef, afterRenderEffect, computed, inject, input } fro
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { CodeFile, LiveKey, Token, fileSlug } from '../../code-model/tokens';
 import { SymbolInfo } from '../../code-model/workspace';
-import { COFFEE_START } from '../../live/coffee';
+import { EffectsService } from '../../effects/effects.service';
 import { LiveValuesService } from '../../live/live-values.service';
 import { EditorStateService } from '../editor-state.service';
+import { LintService } from '../lint/lint.service';
 
 // Ancho máximo de la tarjeta de hover (ver hover-card.scss), para no salirse del editor.
 const HOVER_WIDTH = 380;
 
-/** Pinta un archivo del editor: líneas numeradas, tokens, enlaces, valores vivos y hover. */
+/**
+ * Pinta un archivo del editor: líneas numeradas, tokens, enlaces, valores vivos y hover. Mientras
+ * se teclea, oculta con clases lo que aún no se escribió; el texto completo siempre está en el DOM.
+ */
 @Component({
   selector: 'app-code-view',
   standalone: true,
@@ -26,7 +30,11 @@ export class CodeViewComponent {
   private readonly live = inject(LiveValuesService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  protected readonly effects = inject(EffectsService);
+  protected readonly lint = inject(LintService);
+
   protected readonly slug = computed(() => fileSlug(this.file().id));
+  protected readonly reveal = computed(() => this.effects.revealFor(this.file().id));
 
   constructor() {
     // Después de ir a una definición: resalta la línea y la lleva a la vista. Corre después de
@@ -52,7 +60,8 @@ export class CodeViewComponent {
 
   protected liveText(key: LiveKey): string {
     if (key === 'localTime') return `'${this.live.time()}'`;
-    if (key === 'coffee') return String(COFFEE_START);
+    // Mientras el cursor fantasma borra, el valor queda vacío un instante antes del nuevo.
+    if (key === 'coffee') return this.effects.ghostErased() ? '' : String(this.effects.coffee());
     const status = this.i18n.content().ide.status;
     return `'${this.live.asleep() ? status.asleep : status.online}'`;
   }
@@ -70,6 +79,13 @@ export class CodeViewComponent {
 
   protected showNote(token: Token, event: Event): void {
     this.showHover(event, this.i18n.content().ide.motto.source, token.note ?? '');
+  }
+
+  /** Tarjeta del aviso del linter sobre coffee_today, con la regla como título. */
+  protected showLint(event: Event): void {
+    const d = this.lint.caffeine();
+    if (!d) return;
+    this.showHover(event, `${this.i18n.content().effects.lint.warning}  ${d.rule}`, d.message);
   }
 
   protected hideHover(): void {

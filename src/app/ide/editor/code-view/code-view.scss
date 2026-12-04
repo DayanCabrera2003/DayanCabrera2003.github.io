@@ -1,13 +1,62 @@
 @use '../../../core/constants/tokens' as *;
 
 .line {
+  // Ancho de la columna del número; lo usa también el cursor del tecleo para ubicarse.
+  --gutter: 3.4em;
+  position: relative;
   display: grid;
   // El número va en su columna; si la línea se parte en varias, el texto sigue alineado a la derecha del número.
-  grid-template-columns: 3.4em 1fr;
+  grid-template-columns: var(--gutter) 1fr;
   padding-right: 1rem;
   min-height: 1.65em;
 
-  @media (max-width: $bp-narrow) { grid-template-columns: 2.6em 1fr; padding-right: 0.5rem; }
+  @media (max-width: $bp-narrow) { --gutter: 2.6em; padding-right: 0.5rem; }
+}
+
+// Tecleo: las líneas que faltan se ocultan sin salir del DOM, y la actual se recorta a los
+// caracteres ya escritos (1ch es exactamente un carácter en una fuente monoespaciada). Si la
+// línea se parte en varias filas, todas se revelan a la vez; es un compromiso aceptable.
+.line--pending { visibility: hidden; }
+.line--typing .src { clip-path: inset(0 calc(100% - var(--typed) * 1ch) 0 0); }
+
+.line--typing::after {
+  content: '';
+  position: absolute;
+  top: 0.2em;
+  left: min(calc(var(--gutter) + var(--typed) * 1ch), calc(100% - 2px));
+  width: 2px;
+  height: 1.2em;
+  background: var(--red);
+}
+
+// Aviso del linter: subrayado ondulado rojo, como en cualquier editor.
+.tk--warn {
+  text-decoration: underline wavy var(--red);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+// Cursor fantasma: una barra roja con una bandera con el nombre, como en una sesión compartida.
+.ghost {
+  position: relative;
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 1px;
+  vertical-align: -3px;
+  background: var(--red);
+}
+
+.ghost__flag {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 0 4px;
+  background: var(--red);
+  color: var(--bg);
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
 }
 
 .line--flash { animation: flash 1.2s ease-out; }

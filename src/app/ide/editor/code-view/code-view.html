@@ -1,12 +1,21 @@
+@let r = reveal();
 <div
   class="code"
   role="tabpanel"
   [id]="'panel-' + slug()"
   [attr.aria-labelledby]="'tab-' + slug()"
   [class.code--wiping]="state.wiping()"
+  [attr.aria-busy]="r ? 'true' : null"
   [hidden]="!active()">
   @for (line of file().lines; track $index; let i = $index) {
-    <div class="line" [attr.data-line]="i" [style.--i]="i" (click)="markCursor(i)">
+    <div
+      class="line"
+      [class.line--pending]="r !== null && i > r.line"
+      [class.line--typing]="r !== null && i === r.line"
+      [style.--typed]="r !== null && i === r.line ? r.chars : null"
+      [attr.data-line]="i"
+      [style.--i]="i"
+      (click)="markCursor(i)">
       <span class="ln" aria-hidden="true">{{ i + 1 }}</span>
       <span class="src">@for (t of line; track $index) {@if (t.ref) {<button
             type="button"
@@ -20,7 +29,16 @@
             [class]="tokenClass(t) + ' tk--link'"
             [href]="t.href"
             target="_blank"
-            rel="noopener noreferrer">{{ t.text }}</a>} @else if (t.live) {<span
+            rel="noopener noreferrer">{{ t.text }}</a>} @else if (t.live === 'coffee') {<span
+            [class]="tokenClass(t)"
+            [class.tk--warn]="!!lint.caffeine()"
+            [attr.tabindex]="lint.caffeine() ? 0 : null"
+            [attr.aria-describedby]="lint.caffeine() ? 'ide-hover' : null"
+            (mouseenter)="showLint($event)"
+            (focus)="showLint($event)"
+            (mouseleave)="hideHover()"
+            (blur)="hideHover()">{{ liveText(t.live) }}</span>@if (effects.ghostPresent()) {<span class="ghost" aria-hidden="true"><span
+              class="ghost__flag">{{ i18n.content().effects.ghost }}</span></span>}} @else if (t.live) {<span
             [class]="tokenClass(t)">{{ liveText(t.live) }}</span>} @else if (t.note) {<span
             [class]="tokenClass(t) + ' tk--note'"
             tabindex="0"
