@@ -1,4 +1,5 @@
 @use './app/core/constants/tokens' as *;
+@use './app/ide/effects/glitch/glitch';
 
 // Fuente autoalojada (JetBrains Mono, OFL). font-display: block evita que el texto se pinte un
 // instante con otra fuente, lo que descuadraría el arte ASCII.
