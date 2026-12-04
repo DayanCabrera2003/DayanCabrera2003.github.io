@@ -2,6 +2,10 @@ const EXISTING_META_RE = /<meta\s+http-equiv=["']Content-Security-Policy["'][^>]
 const CHARSET_RE = /<meta\s+charset=[^>]*>/i;
 export const HEAD_RE = /<head\b[^>]*>/i;
 
+/**
+ * Escapa un valor para ponerlo entre comillas dobles en un atributo HTML.
+ * Recibe el texto sin escapar; devuelve el texto con & y " convertidos en entidades.
+ */
 const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 /**
