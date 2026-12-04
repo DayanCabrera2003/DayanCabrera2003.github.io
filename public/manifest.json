@@ -4,13 +4,14 @@
   "description": "Dayan Cabrera Corvo — AI & Full-Stack Engineer",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f5f0",
-  "theme_color": "#f7f5f0",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "lang": "en",
   "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 16x16",
+      "sizes": "48x48 32x32 16x16",
       "type": "image/x-icon"
     }
   ]
