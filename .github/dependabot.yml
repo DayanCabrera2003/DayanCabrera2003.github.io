@@ -1,0 +1,13 @@
+# Dependabot propone actualizaciones de dependencias de npm y de las acciones de GitHub
+# (que están fijadas por SHA y no se actualizarían solas). Semanal para no saturar de PRs.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
