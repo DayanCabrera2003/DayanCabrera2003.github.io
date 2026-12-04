@@ -1,0 +1,65 @@
+@use '../../../core/constants/tokens' as *;
+
+:host { display: block; height: 100dvh; }
+
+.ide {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  background: var(--bg);
+  color: var(--punct);
+}
+
+.ide__top { display: flex; min-width: 0; border-bottom: 1px solid var(--line); }
+
+.ide__menu {
+  display: none;
+  flex: none;
+  padding: 0 14px;
+  background: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.ide__main {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  min-height: 0;
+}
+
+.editor {
+  position: relative;
+  overflow: auto;
+  padding: 12px 0;
+  outline: none;
+}
+
+// En celular el explorador es un cajón que entra desde la izquierda. Cerrado queda con
+// visibility: hidden para que sus botones no reciban el foco del teclado.
+@media (max-width: $bp-narrow) {
+  .ide__menu { display: block; }
+  .ide__main { grid-template-columns: minmax(0, 1fr); }
+
+  .ide__explorer {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 10;
+    width: min(16rem, 80vw);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s, visibility 0s 0.2s;
+  }
+
+  .ide__explorer--open {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ide__explorer, .ide__explorer--open { transition: none; }
+}

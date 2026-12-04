@@ -1,0 +1,29 @@
+@let c = i18n.content();
+<h1 class="visually-hidden">Dayan Cabrera Corvo — {{ c.ide.profile.role }}</h1>
+<div class="ide" (keydown.escape)="menuOpen.set(false)">
+  <div class="ide__top">
+    <button
+      type="button"
+      class="ide__menu"
+      aria-controls="explorer"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? c.ide.menuClose : c.ide.menuOpen"
+      (click)="menuOpen.set(!menuOpen())">☰</button>
+    <app-tab-bar [files]="workspace().files" />
+  </div>
+  <div class="ide__main">
+    <app-explorer
+      id="explorer"
+      class="ide__explorer"
+      [class.ide__explorer--open]="menuOpen()"
+      [files]="workspace().files"
+      (picked)="menuOpen.set(false)" />
+    <main class="editor" id="editor" tabindex="-1">
+      @for (f of workspace().files; track f.id) {
+        <app-code-view [file]="f" [symbols]="workspace().symbols" [active]="state.active() === f.id" />
+      }
+      <app-hover-card />
+    </main>
+  </div>
+  <app-status-bar [language]="activeFile().language" />
+</div>
