@@ -10,7 +10,9 @@
 }
 
 
-.term__body { flex: 1; min-height: 0; overflow: auto; padding: 8px 14px; }
+// container-type: size permite medir el alto del cuerpo con cqh para ajustar la cara de ./whoami.
+// El alto ya lo fija el panel (flex: 1 con min-height: 0), no depende del contenido.
+.term__body { flex: 1; min-height: 0; overflow: auto; padding: 8px 14px; container-type: size; }
 .term__line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }
 
 .term__ps { color: var(--dim); margin-right: 8px; white-space: nowrap; b { color: var(--red); font-weight: 400; } }
@@ -59,7 +61,18 @@
   &:hover, &:focus-visible { color: var(--red); }
 }
 
-.term__who { display: flex; gap: 22px; align-items: flex-start; margin: 4px 0; flex-wrap: wrap; }
+// La cara (57 filas) a 6px es más alta que el panel en escritorio: se encoge para caber entera
+// en el alto del cuerpo, con un mínimo de 3px para que no quede ilegible en paneles muy bajos.
+// Si ni así cabe, los datos van alineados abajo, que es donde termina el desplazamiento.
+.term__who {
+  --face-size: max(3px, min(6px, calc((100cqh - 24px) / 57)));
+  display: flex;
+  gap: 22px;
+  align-items: flex-end;
+  margin: 4px 0;
+  flex-wrap: wrap;
+}
+@media (max-width: $bp-narrow) { .term__who { --face-size: max(3px, min(4px, calc((100cqh - 24px) / 57))); } }
 .term__info { margin: 0; div { display: flex; } dt { color: var(--dim); width: 92px; flex: none; } dd { margin: 0; } }
 
 .tone--plain { color: var(--string); }

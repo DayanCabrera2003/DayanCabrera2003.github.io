@@ -4,12 +4,14 @@
 // mantiene la cara con sus proporciones reales.
 .face {
   margin: 0;
-  font-size: 6px;
-  line-height: 6px;
+  // El contenedor puede fijar --face-size para ajustar la cara a su espacio; sin él, 6px.
+  --size: var(--face-size, 6px);
+  font-size: var(--size);
+  line-height: var(--size);
   letter-spacing: 0;
   color: var(--string);
 
-  @media (max-width: $bp-narrow) { font-size: 4px; line-height: 4px; }
+  @media (max-width: $bp-narrow) { --size: var(--face-size, 4px); }
 }
 
 .face__row--glitch { color: var(--red); }
