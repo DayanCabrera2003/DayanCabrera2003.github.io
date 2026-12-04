@@ -159,11 +159,6 @@ describe('./ask y ./status', () => {
     expect(calls).toContain('attack injection cuéntame un chiste');
   });
 
-  it('un rechazo anti-bots no trae calavera: puede ser un humano con un bloqueador', async () => {
-    const { calls } = await run('./ask hola', { answer: { tipo: 'bot' }, status: null });
-    expect(calls.some((c) => c.startsWith('attack'))).toBeFalse();
-  });
-
   it('./status muestra las preguntas disponibles hoy o el estado del servicio', async () => {
     expect((await run('./status', { answer: null, status: { estado: 'abierto', usadas: 8, tope: 15 } })).text()).toContain('7/15 preguntas disponibles hoy');
     expect((await run('./status', { answer: null, status: { estado: 'cerrado', usadas: 15, tope: 15 } })).text()).toContain('cerrado hasta mañana');

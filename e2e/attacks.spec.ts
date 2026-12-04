@@ -1,5 +1,4 @@
 import { Page, expect, test } from '@playwright/test';
-import { stubBotId } from './botid-stub';
 
 // Reacción a ataques: calavera, cuervos, URL, DevTools y consola. Ninguna prueba llama a /api de
 // verdad: el servidor de pruebas es estático y las respuestas se interceptan.
@@ -16,7 +15,6 @@ async function run(page: Page, command: string): Promise<void> {
 }
 
 test.beforeEach(async ({ page }) => {
-  await stubBotId(page);
   await page.route('**/api/live', (route) => route.fulfill({ json: { repo: 'portfolio', fecha: '2026-12-04T10:00:00Z' } }));
 });
 

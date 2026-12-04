@@ -128,6 +128,11 @@ Si todos los modelos fallan, la pregunta no se cuenta. Si Redis no responde, se 
 (falla cerrado). Los registros llevan tipo de resultado, modelo, latencia y 8 caracteres del hash
 de la IP; nunca la pregunta ni la IP.
 
+No hay verificación anti-bots en el navegador (se probó Vercel BotID y se descartó): su script
+ofuscado asigna `innerHTML` sin política y Trusted Types lo bloquea, lo que rompía `./ask`.
+Abrir una política `default` para él habría debilitado la CSP, así que la defensa contra abuso son
+los límites por IP y el tope global.
+
 `/api/live` devuelve el último push público (`{ repo, fecha }`, sin mensajes de commit) para
 `last_push` en `dayan.ts`, con 10 minutos de caché en la CDN. Si falla, el editor muestra `null`.
 
