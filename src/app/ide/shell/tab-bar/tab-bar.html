@@ -1,0 +1,16 @@
+<div class="tabs" role="tablist" [attr.aria-label]="i18n.content().ide.filesLabel">
+  @for (f of files(); track f.id; let i = $index) {
+    <button
+      #tab
+      type="button"
+      role="tab"
+      class="tab"
+      [class.tab--active]="state.active() === f.id"
+      [id]="'tab-' + slug(f.id)"
+      [attr.aria-selected]="state.active() === f.id"
+      [attr.aria-controls]="'panel-' + slug(f.id)"
+      [attr.tabindex]="state.active() === f.id ? 0 : -1"
+      (click)="state.open(f.id)"
+      (keydown)="onKey($event, i)">{{ f.id }}</button>
+  }
+</div>
