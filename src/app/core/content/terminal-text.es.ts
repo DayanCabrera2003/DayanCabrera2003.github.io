@@ -90,6 +90,7 @@ export const TERMINAL_ES: TerminalText = {
     maintenance: './ask en mantenimiento',
     asleep: 'los modelos están dormidos. escríbeme por correo, yo sí contesto. (esta pregunta no se contó)',
     network: 'no hay conexión con /api/ask. prueba de nuevo en un rato.',
+    bot: 'no pude comprobar que eres humano. recarga la página; si sigue igual, ./contact',
   },
   crow: {
     question: '¿quieres que te recuerde la próxima vez? (s/n)',

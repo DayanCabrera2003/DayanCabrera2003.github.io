@@ -35,6 +35,7 @@ const STATUS: Record<AskFailureKind, number> = {
   mantenimiento: 503,
   'sin-respuesta': 200,
   error: 502,
+  bot: 403,
 };
 
 function failure(tipo: AskFailureKind): Response {

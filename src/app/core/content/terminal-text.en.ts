@@ -90,6 +90,7 @@ export const TERMINAL_EN: TerminalText = {
     maintenance: './ask is under maintenance',
     asleep: 'the models are asleep. email me, I do answer. (this question was not counted)',
     network: 'cannot reach /api/ask. try again in a while.',
+    bot: 'could not verify you are human. reload the page; if it keeps happening, ./contact',
   },
   crow: {
     question: 'want me to remember you next time? (y/n)',
