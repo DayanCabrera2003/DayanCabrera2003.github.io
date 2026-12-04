@@ -10,7 +10,8 @@
   margin: 0;
   padding: 24px;
   border: 0;
-  background: rgb(0 0 0 / 94%);
+  // Casi opaco: con menos opacidad el código del editor se ve por detrás y el arte se lee mal.
+  background: rgb(0 0 0 / 98.5%);
   color: var(--fg);
   cursor: pointer;
 
