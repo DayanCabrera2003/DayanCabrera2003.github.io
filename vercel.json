@@ -7,8 +7,6 @@
     "api/ask.ts": { "maxDuration": 30 }
   },
   "routes": [
-    { "src": "^/(?!api/)((?:[^/]+/)*[^/.]+)$", "status": 308, "headers": { "Location": "/$1/" } },
-    { "src": "^/portfolio(?:/(.*))?$", "status": 308, "headers": { "Location": "/$1" } },
     {
       "src": "/(.*)",
       "continue": true,
@@ -21,6 +19,14 @@
         "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
       }
     },
+    {
+      "src": "^/(?:\\.env[^/]*|\\.git(?:/.*)?|\\.aws(?:/.*)?|\\.ssh(?:/.*)?|wp-admin(?:/.*)?|wp-login\\.php|wp-content(?:/.*)?|wp-includes(?:/.*)?|phpmyadmin(?:/.*)?|xmlrpc\\.php|admin(?:/.*)?|config\\.php|server-status)/?$",
+      "status": 404,
+      "dest": "/trap.html",
+      "headers": { "X-Robots-Tag": "noindex", "Cache-Control": "no-store" }
+    },
+    { "src": "^/(?!api/)((?:[^/]+/)*[^/.]+)$", "status": 308, "headers": { "Location": "/$1/" } },
+    { "src": "^/portfolio(?:/(.*))?$", "status": 308, "headers": { "Location": "/$1" } },
     { "src": "^/api/(ask|live)$", "dest": "/api/$1" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "status": 404, "dest": "/404.html" }
