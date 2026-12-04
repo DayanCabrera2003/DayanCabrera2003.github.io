@@ -36,7 +36,9 @@ async function htmlFiles(dir: string): Promise<string[]> {
  * y desplegar así dejaría el sitio sin CSP.
  */
 export async function applyCspToDir(dir: string): Promise<string[]> {
-  const pages: string[] = [];
+  // Primero se prepara el HTML nuevo de todas las páginas en memoria y solo después se escribe:
+  // si una página falla, dist no queda a medias, con unas páginas con CSP y otras sin ella.
+  const updated = new Map<string, string>();
   for (const file of await htmlFiles(dir)) {
     const html = await readFile(file, 'utf8');
     // Un hash no puede autorizar un manejador en línea (onload, onclick...): la política lo bloquearía
@@ -49,9 +51,9 @@ export async function applyCspToDir(dir: string): Promise<string[]> {
       );
     }
     const hashes = executableInlineScripts(html).map(cspHash);
-    await writeFile(file, injectCspMeta(html, buildPolicy(hashes)));
-    pages.push(file);
+    updated.set(file, injectCspMeta(html, buildPolicy(hashes)));
   }
-  if (pages.length === 0) throw new Error(`No hay ningún HTML con <head> en ${dir}.`);
-  return pages;
+  if (updated.size === 0) throw new Error(`No hay ningún HTML con <head> en ${dir}.`);
+  for (const [file, html] of updated) await writeFile(file, html);
+  return [...updated.keys()];
 }

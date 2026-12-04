@@ -56,6 +56,16 @@ describe('applyCspToDir', () => {
     await expect(applyCspToDir(dir)).rejects.toThrow(/es.index\.html.*onclick/);
   });
 
+  it('no modifica ningún archivo si una página posterior falla', async () => {
+    const original = await readFile(join(dir, 'index.html'), 'utf8');
+    await writeFile(
+      join(dir, 'es', 'index.html'),
+      '<head><meta charset="utf-8"></head><body><button onclick="x()">a</button></body>',
+    );
+    await expect(applyCspToDir(dir)).rejects.toThrow(/onclick/);
+    expect(await readFile(join(dir, 'index.html'), 'utf8')).toBe(original);
+  });
+
   it('falla si la carpeta no tiene ningún HTML', async () => {
     const empty = await mkdtemp(join(tmpdir(), 'csp-empty-'));
     try {
