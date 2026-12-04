@@ -1,5 +1,6 @@
 import { handleAsk } from '../server/ask/handle-ask';
 import { openRouterChat } from '../server/ask/openrouter';
+import { vercelBotCheck } from '../server/ask/vercel-bot-check';
 import { readConfig } from '../server/config';
 import { consoleLog } from '../server/log';
 import { upstashRedis } from '../server/redis/upstash';
@@ -13,7 +14,7 @@ const deps = {
   config,
   redis: config.redis ? upstashRedis(config.redis) : null,
   chat: config.openRouterKey ? openRouterChat(config.openRouterKey) : null,
-  isBot: null,
+  isBot: config.botId ? vercelBotCheck : null,
   now: () => new Date(),
   log: consoleLog,
 };
