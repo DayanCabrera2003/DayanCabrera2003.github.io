@@ -1,0 +1,85 @@
+@use '../../../core/constants/tokens' as *;
+
+:host { display: block; min-height: 0; }
+
+.term {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.term__head { padding: 4px 14px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.1em; }
+.term__tab { color: var(--fg); box-shadow: inset 0 -1px 0 var(--red); }
+
+.term__body { flex: 1; min-height: 0; overflow: auto; padding: 8px 14px; }
+.term__line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.65em; }
+
+.term__ps { color: var(--dim); margin-right: 8px; white-space: nowrap; b { color: var(--red); font-weight: 400; } }
+
+// El prompt es hermano del cuerpo y no parte de él: el cuerpo tiene overflow y recortaría la
+// lista de sugerencias que se abre hacia arriba.
+.term__prompt { position: relative; display: flex; flex: none; align-items: center; padding: 0 14px 8px; }
+
+.term__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--white);
+  font: inherit;
+  caret-color: var(--red);
+}
+
+.term__suggest {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  z-index: 5;
+  min-width: 300px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: var(--bg-raised);
+  border: 1px solid #222;
+
+  li { padding: 1px 12px; color: var(--punct); }
+  span { color: var(--dim); margin-left: 12px; }
+}
+
+.term__opt--on { background: #1a0509; color: var(--white) !important; }
+
+.term__goto {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted #555;
+  text-underline-offset: 3px;
+  white-space: pre;
+  &:hover, &:focus-visible { color: var(--red); }
+}
+
+.term__who { display: flex; gap: 22px; align-items: flex-start; margin: 4px 0; flex-wrap: wrap; }
+.term__info { margin: 0; div { display: flex; } dt { color: var(--dim); width: 92px; flex: none; } dd { margin: 0; } }
+
+.tone--plain { color: var(--string); }
+.tone--dim { color: var(--dim); }
+.tone--white { color: var(--white); }
+.tone--red { color: var(--red); }
+.tone--ok { color: var(--white); }
+
+a[class^='tone--'] { text-decoration: underline; text-decoration-color: #333; text-underline-offset: 3px; &:hover { color: var(--red); } }
+
+// En escritorio se escribe; los botones son para el celular.
+.term__chips { display: none; }
+
+@media (max-width: $bp-narrow) {
+  .term__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 10px 8px; border-top: 1px solid var(--line); }
+  .term__chip { padding: 5px 9px; background: none; border: 1px solid #2a2a2a; border-radius: 4px; color: var(--fg); }
+  .term__chip:first-child { border-color: var(--red); color: var(--red); }
+  .term__body { padding: 6px 10px; }
+  .term__prompt { padding: 0 10px 8px; }
+}
