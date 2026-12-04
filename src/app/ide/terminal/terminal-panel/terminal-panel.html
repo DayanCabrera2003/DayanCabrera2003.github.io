@@ -1,5 +1,5 @@
 @let t = i18n.content().terminal;
-<section class="term" [attr.aria-label]="t.label" (click)="focusInput()">
+<section class="term" [attr.aria-label]="t.label" [attr.aria-busy]="term.busy()" (click)="focusInput()">
   <header class="term__head"><span class="term__tab">{{ t.label }}</span></header>
   <div class="term__body" #body>
     <div class="term__out" aria-live="polite">
