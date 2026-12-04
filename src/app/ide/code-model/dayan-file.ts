@@ -1,4 +1,5 @@
 import { SiteContent } from '../../core/content/content.types';
+import { COFFEE_START } from '../live/coffee';
 import {
   CodeFile,
   CodeLine,
@@ -9,6 +10,7 @@ import {
   joinTokens,
   kw,
   name,
+  num,
   punct,
   ref,
   str,
@@ -47,6 +49,8 @@ export function dayanFile(c: SiteContent): CodeFile {
     field('now', [ref(now.symbol)], ide.profile.nowComment),
     field('before', [punct('['), ...joinTokens(before.map((k) => ref(k.symbol)), punct(', ')), punct(']')]),
     field('cares', [punct('['), ...joinTokens(ide.profile.cares.map(str), punct(', ')), punct(']')]),
+    // El cursor fantasma edita este valor en el navegador y el linter lo vigila.
+    field('coffee_today', [{ ...num(String(COFFEE_START)), live: 'coffee' }]),
     field('open_to', [str(ide.profile.openTo)]),
     [punct('} '), kw('as const'), punct(';')],
   );

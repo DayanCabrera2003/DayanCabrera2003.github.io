@@ -1,0 +1,24 @@
+:host { display: block; min-height: 0; }
+
+.problems { height: 100%; overflow: auto; padding: 6px 14px; }
+.problems__empty { color: var(--dim); margin-bottom: 4px; }
+.problems__list { margin: 0; padding: 0; list-style: none; }
+
+.problems__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  width: 100%;
+  padding: 2px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  color: var(--string);
+  cursor: pointer;
+
+  &:hover, &:focus-visible { background: var(--bg-raised); }
+}
+
+.problems__sev { color: var(--dim); }
+.problems__item--warn .problems__sev { color: var(--red); }
+.problems__where, .problems__rule { color: var(--dim); }

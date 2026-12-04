@@ -4,11 +4,18 @@ import { buildWorkspace } from '../../code-model/workspace';
 import { CodeViewComponent } from '../../editor/code-view/code-view';
 import { EditorStateService } from '../../editor/editor-state.service';
 import { HoverCardComponent } from '../../editor/hover-card/hover-card';
+import { EffectsService } from '../../effects/effects.service';
+import { FlashlightComponent } from '../../effects/flashlight/flashlight/flashlight';
+import { GlitchDirective } from '../../effects/glitch/glitch.directive';
+import { ScreensaverComponent } from '../../effects/screensaver/screensaver';
 import { LiveValuesService } from '../../live/live-values.service';
+import { CommandPaletteComponent } from '../../palette/command-palette/command-palette';
+import { PaletteShortcutDirective } from '../../palette/palette-shortcut.directive';
+import { PaletteService } from '../../palette/palette.service';
+import { BottomPanelComponent } from '../bottom-panel/bottom-panel';
 import { ExplorerComponent } from '../explorer/explorer';
 import { StatusBarComponent } from '../status-bar/status-bar';
 import { TabBarComponent } from '../tab-bar/tab-bar';
-import { TerminalPanelComponent } from '../../terminal/terminal-panel/terminal-panel';
 
 /**
  * Layout del IDE: pestañas arriba, explorador y editor al medio, terminal y barra de estado abajo.
@@ -18,13 +25,27 @@ import { TerminalPanelComponent } from '../../terminal/terminal-panel/terminal-p
 @Component({
   selector: 'app-ide-shell',
   standalone: true,
-  imports: [TabBarComponent, ExplorerComponent, CodeViewComponent, HoverCardComponent, StatusBarComponent, TerminalPanelComponent],
+  imports: [
+    TabBarComponent,
+    ExplorerComponent,
+    CodeViewComponent,
+    HoverCardComponent,
+    StatusBarComponent,
+    BottomPanelComponent,
+    FlashlightComponent,
+    GlitchDirective,
+    ScreensaverComponent,
+    CommandPaletteComponent,
+    PaletteShortcutDirective,
+  ],
   templateUrl: './ide-shell.html',
   styleUrl: './ide-shell.scss',
 })
 export class IdeShellComponent {
   protected readonly i18n = inject(I18nService);
   protected readonly state = inject(EditorStateService);
+  protected readonly effects = inject(EffectsService);
+  protected readonly palette = inject(PaletteService);
   private readonly live = inject(LiveValuesService);
 
   protected readonly workspace = computed(() => buildWorkspace(this.i18n.content()));
@@ -34,6 +55,11 @@ export class IdeShellComponent {
   protected readonly menuOpen = signal(false);
 
   constructor() {
-    afterNextRender(() => this.live.start());
+    // Reloj y efectos arrancan después de hidratar: el prerender no los ejecuta y así el HTML del
+    // servidor coincide con el primer render del navegador.
+    afterNextRender(() => {
+      this.live.start();
+      this.effects.start();
+    });
   }
 }

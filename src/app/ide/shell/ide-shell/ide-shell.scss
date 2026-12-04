@@ -27,13 +27,20 @@
   position: relative;
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
+  // La linterna y el editor comparten la celda: la linterna queda detrás y el editor encima.
+  grid-template-areas: 'explorer editor';
   min-height: 0;
 }
+
+.ide__explorer { grid-area: explorer; }
+.ide__flashlight { grid-area: editor; }
 
 .ide__term { height: 34vh; min-height: 180px; }
 
 .editor {
+  grid-area: editor;
   position: relative;
+  z-index: 1;
   overflow: auto;
   padding: 12px 0;
   outline: none;
@@ -44,9 +51,11 @@
 @media (max-width: $bp-narrow) {
   .ide__menu { display: block; }
   .ide__term { height: 42dvh; }
-  .ide__main { grid-template-columns: minmax(0, 1fr); }
+  .ide__main { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'editor'; }
 
   .ide__explorer {
+    // Fuera de la grilla: es un cajón absoluto, no ocupa celda.
+    grid-area: auto;
     position: absolute;
     inset: 0 auto 0 0;
     z-index: 10;

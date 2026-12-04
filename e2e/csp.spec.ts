@@ -14,6 +14,8 @@ for (const path of ['/', '/es/']) {
       if (message.type() === 'error') violations.push(message.text());
     });
 
+    // Reloj simulado para poder adelantar el tiempo hasta el salvapantallas.
+    await page.clock.install();
     await page.goto(path);
     await page.waitForLoadState('networkidle');
 
@@ -27,6 +29,16 @@ for (const path of ['/', '/es/']) {
     await page.locator('#term-input').fill('./whoami');
     await page.locator('#term-input').press('Enter');
     await expect(page.locator('.face')).toBeVisible();
+    // Los overlays de los efectos insertan sus estilos al aparecer: paleta, problemas y salvapantallas.
+    await page.keyboard.press('Control+k');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.locator('#bottom-tab-problems').click();
+    await expect(page.locator('#bottom-problems')).toBeVisible();
+    await page.clock.fastForward(31_000);
+    await expect(page.locator('.saver')).toBeVisible();
+    await page.mouse.move(20, 20);
+    await expect(page.locator('.saver')).toHaveCount(0);
     expect(violations).toEqual([]);
   });
 }

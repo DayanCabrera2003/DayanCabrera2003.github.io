@@ -57,15 +57,46 @@ están en `src/app/core/content/terminal-text.{es,en}.ts`.
 La cara de `./whoami` está en `src/app/ide/ascii/face.data.ts`: arte ASCII generado una vez desde
 `src/assets/dayan-240.webp` y validado renderizado con la fuente propia. El navegador solo la anima.
 
-Lo que el sitio guarda en el navegador (todo en `localStorage`, nada sale de él):
+Lo que el sitio guarda en `localStorage` (nada sale del navegador):
 
 | Clave | Qué | Cuándo |
 |---|---|---|
 | `portfolio.lang` | idioma elegido | al tocar ES o EN |
+| `portfolio.sound` | sonido activado o no | al tocar el botón de sonido |
 | `portfolio.nest` | comandos escondidos encontrados | al encontrar uno |
 | `portfolio.crow` | última visita, último archivo, intentos | solo si el visitante acepta |
 
 `./forget` borra el nido y la memoria del cuervo.
+
+En `sessionStorage` solo quedan marcas de la visita en curso, que se borran al cerrar la pestaña:
+`portfolio.typed` (ya se vio el tecleo) y `portfolio.crow.asked` (ya se hizo la pregunta del cuervo).
+
+### Efectos
+
+Los efectos viven en `src/app/ide/effects/` (el linter en `src/app/ide/editor/lint/` y la paleta
+en `src/app/ide/palette/`). Los componentes los piden y los leen en `EffectsService`, nunca en
+cada implementación, y nada arranca hasta después de hidratar: el HTML prerenderizado siempre
+trae el código completo y sin clases de efectos.
+
+| Efecto | Qué hace | Con movimiento reducido |
+|---|---|---|
+| Tecleo | El archivo se escribe solo: largo la primera vez en la sesión, rápido al cambiar de archivo o de idioma. Cualquier tecla o clic lo salta. Solo oculta con CSS; el texto nunca sale del DOM | No ocurre |
+| Glitch | Cortes, desplazamiento y separación rojo y blanco en cada transición, menos de 400 ms | No ocurre |
+| Linterna | Campo de caracteres tenues detrás del editor, visible alrededor del puntero | No ocurre |
+| Cursor fantasma | "dayan" edita `coffee_today` cada 6,5 s con `dayan.ts` abierto | No ocurre |
+| `corvus-lint` | Más de 4 cafés subraya el valor y suma en PROBLEMAS; celebra que la seguridad va primero | Igual |
+| Salvapantallas | Tras 30 s sin interacción la pantalla se disuelve y la cara flota; cualquier tecla lo cierra | No ocurre |
+| Sonido | Sintetizado con Web Audio, sin archivos. Apagado por defecto | Igual |
+| Paleta | Ctrl+K o Cmd+K (o el botón de la barra de estado): archivos, símbolos, comandos, idioma y CV | Igual |
+| Cuervo | Posado sobre la barra de estado; parpadea y mira a la terminal cuando se escribe | Cuadro fijo |
+
+Ningún efecto usa `innerHTML` ni estilos o scripts en línea nuevos: tocan el DOM con clases,
+variables CSS y `textContent`, así que la CSP no cambia. `e2e/csp.spec.ts` abre la paleta, los
+problemas y el salvapantallas para comprobarlo.
+
+El tecleo anota en `sessionStorage` (`portfolio.typed`) que ya se vio, para no repetirlo al
+recargar; se borra al cerrar la pestaña. El arte del cuervo (`crow-art.ts`) se validó renderizado
+con la fuente propia, igual que la cara.
 
 ## Despliegue
 

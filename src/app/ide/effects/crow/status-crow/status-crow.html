@@ -1,0 +1,6 @@
+<div class="crows" aria-hidden="true">
+  @for (bird of birds(); track bird) {
+    <pre class="crow" [class.crow--look]="crow.pose() === 'look'">@for (row of rows(); track $index) {<span class="crow__row">{{ row.before }}<span class="crow__eye" [class.crow__eye--alarm]="crow.alarm()">{{ row.eye }}</span>{{ row.after }}</span>
+}</pre>
+  }
+</div>

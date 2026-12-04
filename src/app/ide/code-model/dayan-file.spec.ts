@@ -40,4 +40,10 @@ describe('dayanFile', () => {
     const file = dayanFile(CONTENT_EN);
     expect(text(file.lines[file.defines['dayan']])).toBe('export const dayan = {');
   });
+
+  it('declara coffee_today como valor vivo con el valor del prerender', () => {
+    const file = dayanFile(CONTENT_ES);
+    const line = file.lines.find((l) => l.some((t) => t.live === 'coffee'))!;
+    expect(text(line)).toBe('  coffee_today: 3,');
+  });
 });

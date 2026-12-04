@@ -1,6 +1,8 @@
 @use '../../../core/constants/tokens' as *;
 
 .status {
+  // El cuervo se posa encima, ubicado respecto de la barra.
+  position: relative;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -12,6 +14,19 @@
 }
 
 .status__branch { color: var(--red); }
+
+.status__btn {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover { color: var(--fg); }
+}
+
+.status__problems--on { color: var(--red); }
+.status__sound[aria-pressed='true'] { color: var(--fg); }
 .status__spacer { flex: 1; }
 
 .status__lang {
@@ -25,5 +40,5 @@
 
 @media (max-width: $bp-narrow) {
   .status { gap: 12px; padding: 4px 10px; }
-  .status__wide { display: none; }
+  .status__wide, .status__problems { display: none; }
 }

@@ -58,6 +58,7 @@ export const TERMINAL_EN: TerminalText = {
   privacy: [
     'what this site stores in your browser:',
     '  language    only if you pick one',
+    '  sound       only if you turn it on',
     '  the nest    the easter eggs you find',
     '  memory      date, last file and attempts, only if you say yes',
     'nothing leaves your browser: no cookies, no analytics, no IP.',

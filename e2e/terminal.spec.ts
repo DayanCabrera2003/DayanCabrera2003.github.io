@@ -61,3 +61,23 @@ test.describe('en celular', () => {
     await expect(page.locator('.term__out')).toContainText('dayancorvo@gmail.com');
   });
 });
+
+test.describe('./whoami en escritorio', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test('la cara es más alta que el panel pero los datos y la cara casi entera quedan a la vista', async ({ page }) => {
+    await openHydrated(page);
+    await run(page, './whoami');
+    await expect(page.locator('.face .face__row')).toHaveCount(57);
+    await expect(page.locator('.term')).toHaveAttribute('aria-busy', 'false');
+    const view = (await page.locator('.term__body').boundingBox())!;
+    const info = (await page.locator('.term__info').boundingBox())!;
+    const face = (await page.locator('.term__who .face').boundingBox())!;
+    // Los datos completos dentro del área visible de la salida.
+    expect(info.y).toBeGreaterThanOrEqual(view.y - 1);
+    expect(info.y + info.height).toBeLessThanOrEqual(view.y + view.height + 1);
+    // Toda la cara o casi (95 %) visible.
+    const shown = Math.min(face.y + face.height, view.y + view.height) - Math.max(face.y, view.y);
+    expect(shown / face.height).toBeGreaterThanOrEqual(0.95);
+  });
+});

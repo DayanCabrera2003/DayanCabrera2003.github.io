@@ -1,0 +1,18 @@
+@let fx = i18n.content().effects;
+<div class="problems">
+  @if (lint.count() === 0) {
+    <p class="problems__empty">{{ fx.problems.empty }}</p>
+  }
+  <ul class="problems__list">
+    @for (d of lint.diagnostics(); track d.rule) {
+      <li>
+        <button type="button" class="problems__item" [class.problems__item--warn]="d.severity === 'warning'" (click)="open(d)">
+          <span class="problems__sev">{{ d.severity === 'warning' ? '▲ ' + fx.lint.warning : '✔ ' + fx.lint.info }}</span>
+          <span class="problems__where">{{ d.file }}:{{ d.line + 1 }}</span>
+          <span class="problems__rule">{{ d.rule }}</span>
+          <span class="problems__msg">{{ d.message }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>

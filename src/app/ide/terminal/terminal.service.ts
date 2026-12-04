@@ -14,6 +14,8 @@ import { TerminalActionsService } from './terminal-actions.service';
 
 // Líneas que se conservan: la salida no crece sin límite si alguien deja la pestaña abierta.
 const MAX_LINES = 300;
+// Comandos que esperan turno mientras otro corre; lo que pase de aquí se descarta.
+const MAX_QUEUED = 10;
 // Después de cuántos comandos el cuervo pregunta si puede recordar al visitante.
 const ASK_AFTER = 3;
 const FILE_IDS: FileId[] = ['dayan.ts', 'work.ts', 'experience.ts', 'principles.md', 'contact.json'];
@@ -36,11 +38,13 @@ export class TerminalService {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly lines = signal<TermLine[]>([]);
-  /** Mientras es true hay un comando en curso y no se acepta otro: evita salidas entrelazadas. */
+  /** Mientras es true hay un comando en curso; lo que se envíe entonces espera en la cola. */
   readonly busy = signal(false);
   /** Sin pausas entre líneas: con movimiento reducido y en las pruebas. */
   instant = !this.browser || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Entradas ya normalizadas que esperan a que termine el comando en curso.
+  private queue: string[] = [];
   private history: string[] = [];
   private cursor = 0;
   private commandsRun = 0;
@@ -72,12 +76,31 @@ export class TerminalService {
     } finally {
       this.busy.set(false);
     }
+    // Lo que se escribió durante el arranque espera a que termine para ejecutarse.
+    await this.drain();
   }
 
-  /** Ejecuta lo escrito. Todo lo que escribe el visitante se trata como texto, nunca como código. */
+  /**
+   * Ejecuta lo escrito. Todo lo que escribe el visitante se trata como texto, nunca como código.
+   * Si hay un comando en curso la entrada se encola (hasta MAX_QUEUED) y se ejecuta en orden al
+   * terminar: así nada se pierde en silencio y las salidas no se entrelazan.
+   */
   async submit(raw: string): Promise<void> {
-    if (this.busy()) return;
     const input = normalize(raw);
+    if (this.busy()) {
+      if (input && this.queue.length < MAX_QUEUED) this.queue.push(input);
+      return;
+    }
+    await this.execute(input);
+    await this.drain();
+  }
+
+  /** Vacía la cola en orden. Cada comando imprime su prompt al empezar, no al encolarse. */
+  private async drain(): Promise<void> {
+    while (!this.busy() && this.queue.length) await this.execute(this.queue.shift() as string);
+  }
+
+  private async execute(input: string): Promise<void> {
     this.push([{ kind: 'prompt', input }]);
     if (!input) return;
     this.history.push(input);

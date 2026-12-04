@@ -1,0 +1,50 @@
+// Sin padding en el diálogo: así cualquier clic dentro cae en el contenido y uno en el propio
+// diálogo solo puede venir del fondo.
+.palette {
+  width: min(600px, 92vw);
+  margin: 12vh auto auto;
+  padding: 0;
+  background: var(--bg-raised);
+  border: 1px solid #2a2a2a;
+  color: var(--fg);
+  box-shadow: 0 16px 48px #000;
+
+  &::backdrop { background: rgb(0 0 0 / 60%); }
+}
+
+.palette__input {
+  width: 100%;
+  padding: 10px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  outline: 0;
+  color: var(--white);
+  font: inherit;
+  caret-color: var(--red);
+
+  &::placeholder { color: var(--dim); }
+}
+
+.palette__list {
+  max-height: min(50vh, 360px);
+  margin: 0;
+  padding: 4px 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.palette__opt {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 14px;
+  color: var(--string);
+  cursor: pointer;
+
+  span { color: var(--dim); }
+}
+
+.palette__opt--on { background: #1a0509; color: var(--white); }
+.palette__opt[aria-disabled='true'] { opacity: 0.5; cursor: default; }
+.palette__empty { padding: 2px 14px; color: var(--dim); }

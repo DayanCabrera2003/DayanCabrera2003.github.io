@@ -95,14 +95,42 @@ describe('TerminalService', () => {
     expect(term.lines().slice(0, ids.length).map((l) => l.id)).toEqual(ids);
   });
 
-  it('ignora un comando nuevo mientras otro sigue corriendo', async () => {
+  const prompts = () => term.lines().flatMap((l) => (l.kind === 'prompt' ? [l.input] : []));
+
+  it('encola lo escrito mientras otro comando corre y lo ejecuta en orden, sin mezclarse', async () => {
     term.instant = false;
     const first = term.submit('./cv');
     expect(term.busy()).toBeTrue();
+    // El eco del prompt se imprime al ejecutarse, no al encolar.
     const before = term.lines().length;
     await term.submit('./help');
+    await term.submit('./work');
     expect(term.lines().length).toBe(before);
     await first;
+    expect(term.busy()).toBeFalse();
+    expect(prompts()).toEqual(['./cv', './help', './work']);
+    // La salida de cada comando queda completa antes del prompt del siguiente.
+    const all = text();
+    expect(all.indexOf('$ ./cv')).toBeLessThan(all.indexOf('$ ./help'));
+    expect(all.indexOf('$ ./help')).toBeLessThan(all.indexOf('$ ./work'));
+    expect(actions.download).toHaveBeenCalledTimes(1);
+  });
+
+  it('la cola está acotada y descarta lo que sobra; lo vacío no se encola', async () => {
+    term.instant = false;
+    const first = term.submit('./cv');
+    for (let i = 0; i < 12; i++) await term.submit(`./help ${i}`);
+    await term.submit('   ');
+    await first;
+    expect(prompts()).toEqual(['./cv', ...Array.from({ length: 10 }, (_, i) => `./help ${i}`)]);
+  });
+
+  it('lo escrito durante el arranque se ejecuta al terminar de arrancar', async () => {
+    const boot = term.boot();
+    await term.submit('./help');
+    expect(prompts()).toEqual([]);
+    await boot;
+    expect(prompts()).toEqual(['./help']);
     expect(term.busy()).toBeFalse();
   });
 
