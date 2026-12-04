@@ -3,7 +3,9 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { CodeFile, LiveKey, Token, fileSlug } from '../../code-model/tokens';
 import { SymbolInfo } from '../../code-model/workspace';
 import { EffectsService } from '../../effects/effects.service';
+import { LastPushService } from '../../live/last-push.service';
 import { LiveValuesService } from '../../live/live-values.service';
+import { relativeTime } from '../../live/relative-time';
 import { EditorStateService } from '../editor-state.service';
 import { LintService } from '../lint/lint.service';
 
@@ -28,6 +30,7 @@ export class CodeViewComponent {
   protected readonly state = inject(EditorStateService);
   protected readonly i18n = inject(I18nService);
   private readonly live = inject(LiveValuesService);
+  private readonly push = inject(LastPushService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   protected readonly effects = inject(EffectsService);
@@ -60,10 +63,23 @@ export class CodeViewComponent {
 
   protected liveText(key: LiveKey): string {
     if (key === 'localTime') return `'${this.live.time()}'`;
+    if (key === 'push') return this.pushText();
     // Mientras el cursor fantasma borra, el valor queda vacío un instante antes del nuevo.
     if (key === 'coffee') return this.effects.ghostErased() ? '' : String(this.effects.coffee());
     const status = this.i18n.content().ide.status;
     return `'${this.live.asleep() ? status.asleep : status.online}'`;
+  }
+
+  /**
+   * Texto de last_push: el neutro del prerender mientras no llega, null si /api/live falló, y si
+   * no "repo · hace 2 horas". Lee la hora viva para que el tiempo relativo avance solo.
+   */
+  private pushText(): string {
+    const push = this.push.value();
+    if (push === undefined) return "'…'";
+    if (push === null) return 'null';
+    this.live.time();
+    return `'${push.repo} · ${relativeTime(push.fecha, new Date(), this.i18n.lang())}'`;
   }
 
   protected goTo(symbol: string): void {

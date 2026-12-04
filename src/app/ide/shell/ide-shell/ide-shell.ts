@@ -8,6 +8,7 @@ import { EffectsService } from '../../effects/effects.service';
 import { FlashlightComponent } from '../../effects/flashlight/flashlight/flashlight';
 import { GlitchDirective } from '../../effects/glitch/glitch.directive';
 import { ScreensaverComponent } from '../../effects/screensaver/screensaver';
+import { LastPushService } from '../../live/last-push.service';
 import { LiveValuesService } from '../../live/live-values.service';
 import { CommandPaletteComponent } from '../../palette/command-palette/command-palette';
 import { PaletteShortcutDirective } from '../../palette/palette-shortcut.directive';
@@ -47,6 +48,7 @@ export class IdeShellComponent {
   protected readonly effects = inject(EffectsService);
   protected readonly palette = inject(PaletteService);
   private readonly live = inject(LiveValuesService);
+  private readonly push = inject(LastPushService);
 
   protected readonly workspace = computed(() => buildWorkspace(this.i18n.content()));
   protected readonly activeFile = computed(
@@ -55,11 +57,12 @@ export class IdeShellComponent {
   protected readonly menuOpen = signal(false);
 
   constructor() {
-    // Reloj y efectos arrancan después de hidratar: el prerender no los ejecuta y así el HTML del
-    // servidor coincide con el primer render del navegador.
+    // Reloj, efectos y último push arrancan después de hidratar: el prerender no los ejecuta y así
+    // el HTML del servidor coincide con el primer render del navegador.
     afterNextRender(() => {
       this.live.start();
       this.effects.start();
+      void this.push.load();
     });
   }
 }
