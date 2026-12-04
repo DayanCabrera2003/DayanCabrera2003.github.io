@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, NgZone, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FileId } from '../../code-model/tokens';
 import { MotionService } from '../motion.service';
@@ -18,6 +18,7 @@ const SKIP_EVENTS = ['keydown', 'pointerdown', 'wheel', 'touchstart'] as const;
 export class AutotypeService {
   private readonly doc = inject(DOCUMENT);
   private readonly motion = inject(MotionService);
+  private readonly zone = inject(NgZone);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   private readonly typingFile = signal<FileId | null>(null);
@@ -69,7 +70,12 @@ export class AutotypeService {
       this.reveal.set(revealAt(lengths, typed));
       this.frame = requestAnimationFrame(step);
     };
-    this.frame = requestAnimationFrame(step);
+    // Fuera de la zona: un requestAnimationFrame pendiente mantiene inestable la aplicación y la
+    // hidratación retiene los clics que llegan durante el tecleo para reproducirlos al final,
+    // con lo que se ejecutarían dos veces. Las señales siguen actualizando la vista.
+    this.zone.runOutsideAngular(() => {
+      this.frame = requestAnimationFrame(step);
+    });
   }
 
   /** Muestra el archivo entero y suelta los oyentes. También es lo que hace saltar el tecleo. */

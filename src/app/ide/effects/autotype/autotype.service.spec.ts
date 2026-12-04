@@ -1,3 +1,4 @@
+import { NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { MotionService } from '../motion.service';
 import { AutotypeService, TYPED_KEY } from './autotype.service';
@@ -20,6 +21,18 @@ describe('AutotypeService', () => {
     expect(typing.revealFor('dayan.ts')).toEqual({ line: 0, chars: 0 });
     expect(typing.revealFor('work.ts')).toBeNull();
     expect(typing.active()).toBeTrue();
+  });
+
+  it('el bucle de cuadros corre fuera de la zona de Angular', () => {
+    // Un requestAnimationFrame dentro de la zona la deja inestable mientras dura el tecleo y la
+    // hidratación retrasa la reproducción de los clics hasta que termina (se ejecutarían dos veces).
+    let inZone: boolean | undefined;
+    spyOn(window, 'requestAnimationFrame').and.callFake(() => {
+      inZone = NgZone.isInAngularZone();
+      return 1;
+    });
+    TestBed.inject(NgZone).run(() => typing.type('dayan.ts', [10, 10], 5000));
+    expect(inZone).toBeFalse();
   });
 
   it('cualquier tecla lo salta y muestra el archivo entero', () => {
