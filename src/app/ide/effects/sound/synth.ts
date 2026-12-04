@@ -1,6 +1,8 @@
 // Sonidos sintetizados con Web Audio: sin archivos que descargar ni licencias que revisar. Cada
 // función recibe el contexto y el instante de inicio, y conecta sus nodos al destino. Reciben un
 // BaseAudioContext para poder probarlas con un OfflineAudioContext, que renderiza sin parlantes.
+// Los volúmenes están pensados para parlantes de laptop: con valores más bajos los clics de 15 ms
+// no se distinguían del silencio.
 
 /** Un pitido corto con caída exponencial. */
 export function beep(
@@ -24,7 +26,7 @@ export function beep(
 
 /** Tecla: un clic seco y agudo, con algo de variación para que no suene a metrónomo. */
 export function keyClick(ctx: BaseAudioContext, t0: number, rand: () => number = Math.random): void {
-  beep(ctx, t0, 1800 + rand() * 600, 0.015, 'square', 0.02);
+  beep(ctx, t0, 1800 + rand() * 600, 0.03, 'square', 0.08);
 }
 
 /** Ruido blanco de una duración dada, como buffer reutilizable por los demás sonidos. */
@@ -51,15 +53,15 @@ function hum(ctx: BaseAudioContext, t0: number, seconds: number, freq: number, v
 
 /** Glitch: un chasquido de ruido y dos pitidos desafinados, menos de un quinto de segundo. */
 export function glitchSound(ctx: BaseAudioContext, t0: number, rand: () => number = Math.random): void {
-  hum(ctx, t0, 0.12, 900, 0.08, rand);
-  beep(ctx, t0, 220 + rand() * 80, 0.08, 'sawtooth', 0.03);
-  beep(ctx, t0 + 0.06, 1400 + rand() * 400, 0.05, 'square', 0.02);
+  hum(ctx, t0, 0.12, 900, 0.2, rand);
+  beep(ctx, t0, 220 + rand() * 80, 0.08, 'sawtooth', 0.08);
+  beep(ctx, t0 + 0.06, 1400 + rand() * 400, 0.05, 'square', 0.06);
 }
 
 /** Pitidos al azar de "pantalla de hackeo" sobre un zumbido filtrado. */
 export function hackSound(ctx: BaseAudioContext, t0: number, seconds: number, rand: () => number = Math.random): void {
-  for (let t = 0; t < seconds; t += 0.045 + rand() * 0.05) beep(ctx, t0 + t, 700 + rand() * 1800, 0.03, 'square', 0.025);
-  hum(ctx, t0, seconds, 180, 0.12, rand);
+  for (let t = 0; t < seconds; t += 0.045 + rand() * 0.05) beep(ctx, t0 + t, 700 + rand() * 1800, 0.03, 'square', 0.06);
+  hum(ctx, t0, seconds, 180, 0.25, rand);
 }
 
 /** Risa: cada "ja" es un pulso de sierra que cae de tono, con un vibrato rápido. */
@@ -78,7 +80,7 @@ export function laughSound(ctx: BaseAudioContext, t0: number, count: number): vo
     depth.gain.value = 18;
     lfo.connect(depth).connect(osc.frequency);
     gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.22, start + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.15);
     osc.connect(gain).connect(ctx.destination);
     osc.start(start);

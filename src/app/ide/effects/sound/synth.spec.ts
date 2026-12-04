@@ -11,7 +11,8 @@ async function peak(play: (ctx: OfflineAudioContext) => void, seconds = 0.5): Pr
 describe('sonidos sintetizados', () => {
   it('la tecla suena y es suave', async () => {
     const p = await peak((ctx) => keyClick(ctx, 0));
-    expect(p).toBeGreaterThan(0);
+    // Audible en parlantes de laptop sin llegar a molestar.
+    expect(p).toBeGreaterThan(0.05);
     expect(p).toBeLessThan(0.1);
   });
 
