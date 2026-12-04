@@ -1,5 +1,4 @@
 import { Page, expect, test } from '@playwright/test';
-import { stubBotId } from './botid-stub';
 
 // El servidor de pruebas es estático y no tiene /api: cada prueba intercepta la ruta con
 // page.route y responde lo que necesita. Así ninguna prueba llama a OpenRouter, a Upstash ni a
@@ -15,8 +14,6 @@ async function run(page: Page, command: string): Promise<void> {
   await page.locator('#term-input').fill(command);
   await page.locator('#term-input').press('Enter');
 }
-
-test.beforeEach(({ page }) => stubBotId(page));
 
 const ANSWER = {
   tipo: 'respuesta',
@@ -89,29 +86,6 @@ test('límite, mantenimiento y red caída tienen su mensaje', async ({ page }) =
   await expect(page.locator('.term__out')).toContainText('./ask en mantenimiento');
   await run(page, './ask tres');
   await expect(page.locator('.term__out')).toContainText('no hay conexión con /api/ask');
-});
-
-test('./ask lleva la cabecera de BotID; ./status no la necesita', async ({ page }) => {
-  const headers: Record<string, string | undefined> = {};
-  await page.route('**/api/ask', async (route) => {
-    headers[route.request().method()] = route.request().headers()['x-is-human'];
-    await route.fulfill(route.request().method() === 'POST' ? { json: ANSWER } : { json: { estado: 'abierto', usadas: 0, tope: 15 } });
-  });
-  await openHydrated(page);
-  await run(page, './ask what did he build?');
-  await expect(page.locator('.term__out')).toContainText('1/1 citations verified');
-  await run(page, './status');
-  await expect(page.locator('.term__out')).toContainText('15/15');
-  expect(JSON.parse(headers['POST']!)).toMatchObject({ v: 'e2e' });
-  expect(headers['GET']).toBeUndefined();
-});
-
-test('si BotID no deja pasar, el mensaje lo dice sin calavera', async ({ page }) => {
-  await page.route('**/api/ask', (route) => route.fulfill({ status: 403, json: { tipo: 'bot' } }));
-  await openHydrated(page, '/es/');
-  await run(page, './ask hola');
-  await expect(page.locator('.term__out')).toContainText('no pude comprobar que eres humano');
-  await expect(page.locator('.skull')).toHaveCount(0);
 });
 
 test('./status muestra las preguntas disponibles hoy', async ({ page }) => {

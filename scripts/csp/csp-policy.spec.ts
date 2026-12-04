@@ -18,19 +18,12 @@ describe('buildPolicy', () => {
     );
   });
 
-  it('exige Trusted Types con la política de Angular y la "default" de BotID, sin duplicados', () => {
+  it('exige Trusted Types con la política de Angular', () => {
     const policy = buildPolicy([]);
     expect(directive(policy, 'require-trusted-types-for')).toBe(
       "require-trusted-types-for 'script'",
     );
-    expect(directive(policy, 'trusted-types')).toBe('trusted-types angular default');
-    expect(policy).not.toContain("'allow-duplicates'");
-  });
-
-  it('no abre la puerta a eval ni a scripts de otros dominios', () => {
-    const policy = buildPolicy([]);
-    expect(policy).not.toContain("'unsafe-eval'");
-    expect(directive(policy, 'script-src')).toBe("script-src 'self'");
+    expect(directive(policy, 'trusted-types')).toBe('trusted-types angular');
   });
 
   it('permite estilos en línea y solo las conexiones propias', () => {

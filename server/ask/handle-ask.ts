@@ -35,7 +35,6 @@ const STATUS: Record<AskFailureKind, number> = {
   mantenimiento: 503,
   'sin-respuesta': 200,
   error: 502,
-  bot: 403,
 };
 
 function failure(tipo: AskFailureKind): Response {
@@ -48,8 +47,8 @@ function failure(tipo: AskFailureKind): Response {
  * petición y las dependencias; devuelve la respuesta.
  *
  * El orden de las comprobaciones es el del diseño de seguridad y corta en el primer fallo:
- * interruptor, transporte (método, tipo, tamaño, origen), esquema, anti-bots, límites de la IP,
- * patrones de ataque, tope global, modelo y verificación. Lo barato y lo que no gasta cuota va primero.
+ * interruptor, transporte (método, tipo, tamaño, origen), esquema, límites de la IP, patrones de
+ * inyección, tope global, modelo y verificación. Lo barato y lo que no gasta cuota va primero.
  */
 export async function handleAsk(request: Request, deps: AskDeps): Promise<Response> {
   if (request.method === 'GET') return askStatus(deps);
@@ -65,20 +64,6 @@ export async function handleAsk(request: Request, deps: AskDeps): Promise<Respon
   if (body === null) return skull(413);
   const ask = parseAskRequest(body);
   if (!ask) return skull(400);
-
-  // 4. Anti-bots (Vercel BotID). Sin calavera: puede ser un humano con un bloqueador de scripts.
-  // Si la verificación misma falla, se cierra como con Redis caído.
-  if (deps.isBot) {
-    try {
-      if (await deps.isBot()) {
-        log({ ruta: 'ask', resultado: 'bot' });
-        return failure('bot');
-      }
-    } catch (error) {
-      log({ ruta: 'ask', resultado: 'mantenimiento', detalle: `botid ${(error as Error).name}` });
-      return failure('mantenimiento');
-    }
-  }
 
   const limiter = new RateLimiter(redis, config.keyPrefix, asuncionDay(deps.now()));
   let ip = '';

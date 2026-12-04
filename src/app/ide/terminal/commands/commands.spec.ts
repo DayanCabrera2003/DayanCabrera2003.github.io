@@ -145,7 +145,6 @@ describe('./ask y ./status', () => {
       [{ tipo: 'cerrado' }, './ask cerrado hasta mañana'],
       [{ tipo: 'mantenimiento' }, './ask en mantenimiento'],
       [{ tipo: 'error' }, 'los modelos están dormidos'],
-      [{ tipo: 'bot' }, 'no pude comprobar que eres humano'],
       [null, 'no hay conexión con /api/ask'],
     ];
     for (const [result, expected] of cases) {
