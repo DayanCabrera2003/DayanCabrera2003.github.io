@@ -4,4 +4,4 @@
  * pueden importarla (index.html, sitemap.xml, robots.txt, legacy-redirect) los vigila
  * scripts/site-url.spec.ts, que falla si alguno usa otro dominio.
  */
-export const SITE_URL = 'https://dayancabrera2003.github.io';
+export const SITE_URL = 'https://dayancabrera.vercel.app';
