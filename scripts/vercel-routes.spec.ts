@@ -130,6 +130,14 @@ describe('reglas de vercel.json', () => {
     expect(resolve('/envio/')).toMatchObject({ status: 404, file: '/404.html' });
   });
 
+  it('curl en la portada recibe la tarjeta de texto; un navegador, la página', () => {
+    expect(resolve('/', { 'user-agent': 'curl/8.9.1' })).toMatchObject({ status: 200, file: '/curl.txt' });
+    expect(resolve('/', { 'user-agent': 'Wget/1.24.5' })).toMatchObject({ file: '/curl.txt' });
+    expect(resolve('/', { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) curl/8' })).toMatchObject({ file: '/index.html' });
+    expect(resolve('/')).toMatchObject({ file: '/index.html' });
+    expect(resolve('/es/', { 'user-agent': 'curl/8.9.1' })).toMatchObject({ file: '/es/index.html' });
+  });
+
   it('agrega las cabeceras de seguridad a las páginas, a los 404 y a las redirecciones', () => {
     for (const path of ['/', '/no-existe/', '/es']) {
       const { headers } = resolve(path);
