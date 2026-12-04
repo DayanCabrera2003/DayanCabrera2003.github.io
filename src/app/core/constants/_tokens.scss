@@ -7,11 +7,3 @@ $font-mono: 'PortMono', ui-monospace, monospace;
 
 // Debajo de este ancho el explorador pasa a ser un cajón y el código usa una letra más chica.
 $bp-narrow: 720px;
-
-// Tokens del diseño anterior: los usan las secciones viejas hasta que se borren.
-$font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-$font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-$measure: 38rem;
-$page: 60rem;
-$gutter-col: 13rem;
-$bp-wide: 880px;
