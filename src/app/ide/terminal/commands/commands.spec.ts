@@ -36,6 +36,7 @@ function fakeContext(api: FakeApi = { answer: null, status: null }) {
       return api.answer;
     },
     askStatus: async () => api.status,
+    attack: async (hit) => void calls.push(`attack ${hit.kind} ${hit.payload}`),
   };
   const text = () => printed.map((l) => (l.kind === 'text' ? l.segs.map((s) => s.text).join('') : l.kind)).join('\n');
   return { ctx, printed, calls, text };

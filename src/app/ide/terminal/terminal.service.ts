@@ -1,8 +1,10 @@
 import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { detectAttack } from '../../core/security/attack-patterns';
 import { FileId } from '../code-model/tokens';
 import { EditorStateService } from '../editor/editor-state.service';
+import { EffectsService } from '../effects/effects.service';
 import { LiveValuesService } from '../live/live-values.service';
 import { AskClientService } from './ask/ask-client.service';
 import { CommandContext } from './command';
@@ -37,6 +39,7 @@ export class TerminalService {
   private readonly crow = inject(CrowMemoryService);
   private readonly actions = inject(TerminalActionsService);
   private readonly askClient = inject(AskClientService);
+  private readonly effects = inject(EffectsService);
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly lines = signal<TermLine[]>([]);
@@ -122,8 +125,15 @@ export class TerminalService {
         // No es una respuesta: no se guarda nada y la entrada sigue su camino como comando.
       }
 
-      const match = findCommand(input, COMMANDS);
-      if (!match) {
+      // Antes que la tabla de comandos: un payload nunca se ejecuta ni se manda a /api/ask. La
+      // calavera es solo un efecto; un falso positivo cuesta reescribir la línea, nada más.
+      const attack = detectAttack(input);
+      const match = attack ? null : findCommand(input, COMMANDS);
+      if (attack) {
+        await this.effects.attack(attack);
+        const a = this.i18n.content().attack;
+        await this.print([say(fill(a.after, { kind: a.names[attack.kind] }), 'red')]);
+      } else if (!match) {
         await this.print([line(seg(`${t.notFound} `, 'red'), seg(input), seg(` ${t.tryHelp}`, 'dim'))]);
       } else {
         if (match.command.shiny) this.nest.collect(match.command.shiny);
@@ -139,6 +149,14 @@ export class TerminalService {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /**
+   * Imprime un aviso que no responde a ningún comando (por ejemplo, al pulsar F12). Va directo a
+   * la salida aunque haya un comando en curso: es una línea suelta y no espera turno.
+   */
+  notice(lines: TermLineInput[]): void {
+    this.push(lines);
   }
 
   /** Clic en un segmento con destino en el editor. */
@@ -178,6 +196,7 @@ export class TerminalService {
       fileIds: () => FILE_IDS,
       ask: (question) => this.askClient.ask({ pregunta: question, idioma: this.i18n.lang() }),
       askStatus: () => this.askClient.status(),
+      attack: (hit) => this.effects.attack(hit),
     };
   }
 
