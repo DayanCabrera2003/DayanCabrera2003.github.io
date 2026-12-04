@@ -22,6 +22,31 @@ npm run e2e          # Playwright sobre el build: carga sin violaciones de CSP
 
 `npm run typecheck:scripts` revisa los tipos del código que no compila Angular.
 
+## Diseño
+
+El sitio es un editor de código: el perfil está declarado como código en cinco archivos
+(`dayan.ts`, `work.ts`, `experience.ts`, `principles.md`, `contact.json`). Ninguno se escribe a
+mano: los genera `src/app/ide/code-model/` desde `src/app/core/content/content.{es,en}.ts`, que
+sigue siendo el único lugar donde vive el contenido. Todos los archivos van en el HTML
+prerenderizado (los que no están abiertos, con `hidden`), así el sitio se lee completo sin
+JavaScript y Google lo indexa entero.
+
+### Fuente
+
+`public/fonts/` lleva JetBrains Mono recortada a los caracteres del sitio y sin ligaduras (una
+ligadura en `->` o `==` descuadra el arte ASCII). Se generó una vez con fonttools:
+
+    pyftsubset JetBrainsMonoNerdFontMono-Regular.ttf --unicodes="U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2190-2193,U+2212,U+2264-2265,U+2500-259F,U+25B2,U+25B6,U+25CF,U+2630,U+266A,U+2713-2714,U+2717" \
+      --layout-features='' --flavor=woff2 --output-file=public/fonts/port-mono-regular.woff2
+
+Lo mismo con `Bold`. Al cambiar la lista de caracteres se regeneran los dos pesos y se revisa
+el arte ASCII renderizado.
+
+### Favicon
+
+`public/favicon.svg` es un cuervo de 16×16 en pixel art (apellido Corvo: cuervo). El `.ico` se
+genera desde el SVG con `rsvg-convert` (16, 32 y 48 px) y ImageMagick.
+
 ## Despliegue
 
 Vercel construye y publica cada push a `main` según `vercel.json`. El CI de GitHub
@@ -41,7 +66,8 @@ Vercel construye y publica cada push a `main` según `vercel.json`. El CI de Git
 - **Trusted Types** con la política `angular`.
 - **`base-uri 'self'`** y no `'none'`: el HTML usa `<base href="/">` con rutas relativas, y sin
   ese `<base>` la versión `/es/` no encontraría sus scripts ni sus imágenes.
-- **Google Fonts** está permitido en la CSP solo mientras el diseño use Inter y Source Serif 4.
+- **Fuentes solo del propio dominio** (`font-src 'self'`): la fuente es JetBrains Mono (OFL),
+  autoalojada en `public/fonts/` con el nombre de familia `PortMono`.
 - Cabeceras: HSTS, `nosniff`, `X-Frame-Options`, `Referrer-Policy` y `Permissions-Policy`.
 
 ### Dependencias fijadas con `overrides`

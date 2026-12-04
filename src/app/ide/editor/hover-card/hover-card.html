@@ -1,0 +1,16 @@
+@let h = state.hover();
+<div
+  id="ide-hover"
+  class="hover"
+  role="tooltip"
+  [hidden]="!h"
+  [style.top.px]="h?.top ?? 0"
+  [style.left.px]="h?.left ?? 0">
+  @if (h) {
+    <p class="hover__title">{{ h.title }}</p>
+    <p class="hover__body">{{ h.body }}</p>
+    @if (h.hint) {
+      <p class="hover__hint">{{ h.hint }}</p>
+    }
+  }
+</div>

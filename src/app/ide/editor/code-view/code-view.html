@@ -1,0 +1,33 @@
+<div
+  class="code"
+  role="tabpanel"
+  [id]="'panel-' + slug()"
+  [attr.aria-labelledby]="'tab-' + slug()"
+  [hidden]="!active()">
+  @for (line of file().lines; track $index; let i = $index) {
+    <div class="line" [attr.data-line]="i" (mouseenter)="markCursor(i)">
+      <span class="ln" aria-hidden="true">{{ i + 1 }}</span>
+      <span class="src">@for (t of line; track $index) {@if (t.ref) {<button
+            type="button"
+            class="tk tk--ref"
+            aria-describedby="ide-hover"
+            (click)="goTo(t.ref)"
+            (mouseenter)="showSymbol(t.ref, $event)"
+            (focus)="showSymbol(t.ref, $event)"
+            (mouseleave)="hideHover()"
+            (blur)="hideHover()">{{ t.text }}</button>} @else if (t.href) {<a
+            [class]="tokenClass(t) + ' tk--link'"
+            [href]="t.href"
+            target="_blank"
+            rel="noopener noreferrer">{{ t.text }}</a>} @else if (t.live) {<span
+            [class]="tokenClass(t)">{{ liveText(t.live) }}</span>} @else if (t.note) {<span
+            [class]="tokenClass(t) + ' tk--note'"
+            tabindex="0"
+            aria-describedby="ide-hover"
+            (mouseenter)="showNote(t, $event)"
+            (focus)="showNote(t, $event)"
+            (mouseleave)="hideHover()"
+            (blur)="hideHover()">{{ t.text }}</span>} @else {<span [class]="tokenClass(t)">{{ t.text }}</span>}}</span>
+    </div>
+  }
+</div>

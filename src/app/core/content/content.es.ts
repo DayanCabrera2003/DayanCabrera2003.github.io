@@ -28,6 +28,8 @@ export const CONTENT_ES: SiteContent = {
     cases: [
       {
         id: 'immuna',
+        symbol: 'IMMUNA',
+        summary: 'IA para auditoría interna de bancos y empresas en Chile. Desarrollador principal: OCR, pgvector, agentes de solo lectura y un verificador que contrasta cada respuesta con sus fuentes.',
         meta: 'ASAI · Chile · 2026 – actualidad',
         title: 'IMMUNA, una plataforma de IA para auditoría interna',
         fact: '1.050 ítems, 0 fallos',
@@ -48,6 +50,8 @@ export const CONTENT_ES: SiteContent = {
       },
       {
         id: 'sobit',
+        symbol: 'Sobit',
+        summary: 'Plataforma de reclutamiento en España bajo el RGPD. Lideré el desarrollo: CV ciegos, búsqueda por significado, y Gemini y Claude respaldándose entre sí.',
         meta: 'Evercreate, para Sobit Technologies · España · 2026',
         title: 'Sobit Talent Engine, una plataforma de reclutamiento',
         fact: '10 funciones con LLM en producción',
@@ -67,6 +71,8 @@ export const CONTENT_ES: SiteContent = {
       },
       {
         id: 'okaction',
+        symbol: 'OkAction',
+        summary: 'Entrenador de expresión oral: audio por WebSocket a Gemini Live y una respuesta cada 5 segundos mientras la persona todavía habla.',
         meta: 'OK Action · 2025 – 2026',
         title: 'Un entrenador para hablar con claridad en español',
         fact: 'Respuesta cada 5 segundos',
@@ -136,6 +142,7 @@ export const CONTENT_ES: SiteContent = {
   contact: {
     title: 'Contacto',
     text: 'El correo es la mejor forma de contactarme.',
+    email: 'dayancorvo@gmail.com',
     location: 'Asunción, Paraguay · UTC−3',
     links: [
       { label: 'CV en español (PDF)', href: 'assets/Dayan_Cabrera_Corvo_CV_ES.pdf' },
@@ -144,5 +151,29 @@ export const CONTENT_ES: SiteContent = {
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dayan-cabrera-corvo' },
       { label: 'Telegram', href: 'https://t.me/un_buscador' },
     ],
+  },
+  ide: {
+    motto: {
+      latin: 'Non est ad astra mollis e terris via',
+      author: 'Séneca',
+      source: 'Séneca, Hercules furens',
+      translation: 'No hay camino fácil de la tierra a las estrellas.',
+    },
+    securityComment: 'seguridad, tests y arquitectura limpia: declarados antes de la línea 3, no al final.',
+    profile: {
+      role: 'Ingeniero de IA y full-stack',
+      location: 'Asunción, PY',
+      cares: ['permisos', 'tests', 'cuando el modelo se equivoca'],
+      openTo: 'remoto · Europa + América',
+      nowComment: 'auditoría interna · bancos · Chile',
+      liveComment: 'en vivo',
+    },
+    status: { online: 'online', asleep: 'durmiendo (probablemente)' },
+    explorer: 'EXPLORADOR',
+    filesLabel: 'Archivos',
+    menuOpen: 'Abrir el explorador',
+    menuClose: 'Cerrar el explorador',
+    hoverHint: 'clic: ir a la definición',
+    langLabel: 'Idioma',
   },
 };

@@ -28,6 +28,8 @@ export const CONTENT_EN: SiteContent = {
     cases: [
       {
         id: 'immuna',
+        symbol: 'IMMUNA',
+        summary: 'AI for internal audit at banks and companies in Chile. Lead developer: OCR, pgvector, read-only agents and a verifier that checks every answer against its sources.',
         meta: 'ASAI · Chile · 2026 – present',
         title: 'IMMUNA, an AI platform for internal audit',
         fact: '1,050 items, 0 failures',
@@ -48,6 +50,8 @@ export const CONTENT_EN: SiteContent = {
       },
       {
         id: 'sobit',
+        symbol: 'Sobit',
+        summary: 'Recruitment platform in Spain under the GDPR. I led development: blind CVs, search by meaning, and Gemini and Claude backing each other up.',
         meta: 'Evercreate, for Sobit Technologies · Spain · 2026',
         title: 'Sobit Talent Engine, a recruitment platform',
         fact: '10 LLM features in production',
@@ -65,6 +69,8 @@ export const CONTENT_EN: SiteContent = {
       },
       {
         id: 'okaction',
+        symbol: 'OkAction',
+        summary: 'Spoken-communication coach: audio over WebSocket to Gemini Live, with feedback every 5 seconds while the person is still talking.',
         meta: 'OK Action · 2025 – 2026',
         title: 'A coach for speaking clearly in Spanish',
         fact: 'Feedback every 5 seconds',
@@ -134,6 +140,7 @@ export const CONTENT_EN: SiteContent = {
   contact: {
     title: 'Contact',
     text: 'Email is the best way to reach me.',
+    email: 'dayancorvo@gmail.com',
     location: 'Asunción, Paraguay · UTC−3',
     links: [
       { label: 'CV in English (PDF)', href: 'assets/Dayan_Cabrera_Corvo_CV.pdf' },
@@ -142,5 +149,29 @@ export const CONTENT_EN: SiteContent = {
       { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dayan-cabrera-corvo' },
       { label: 'Telegram', href: 'https://t.me/un_buscador' },
     ],
+  },
+  ide: {
+    motto: {
+      latin: 'Non est ad astra mollis e terris via',
+      author: 'Seneca',
+      source: 'Seneca, Hercules furens',
+      translation: 'There is no easy way from the earth to the stars.',
+    },
+    securityComment: 'security, tests, clean architecture — declared before line 3, not an afterthought.',
+    profile: {
+      role: 'AI & Full-Stack Engineer',
+      location: 'Asunción, PY',
+      cares: ['permissions', 'tests', 'what happens when the model is wrong'],
+      openTo: 'remote · Europe + Americas',
+      nowComment: 'internal audit · banks · Chile',
+      liveComment: 'live',
+    },
+    status: { online: 'online', asleep: 'asleep (probably)' },
+    explorer: 'EXPLORER',
+    filesLabel: 'Files',
+    menuOpen: 'Open the explorer',
+    menuClose: 'Close the explorer',
+    hoverHint: 'click: go to definition',
+    langLabel: 'Language',
   },
 };

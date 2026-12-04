@@ -1,14 +1,9 @@
-// Tokens de diseño compartidos por los componentes.
-// Los colores viven como variables CSS en styles.scss (no como variables SCSS)
-// para que el modo oscuro cambie con prefers-color-scheme sin duplicar estilos.
+// Tokens de diseño compartidos por los componentes. Los colores viven como variables CSS en
+// styles.scss para poder leerlos también desde el código si algún efecto los necesita.
 
-$font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-$font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+// Solo la fuente propia: las de sistema quedan como último recurso por si el archivo no carga,
+// pero el arte ASCII se valida únicamente con PortMono.
+$font-mono: 'PortMono', ui-monospace, monospace;
 
-// Ancho de lectura cómodo para párrafos (~70 caracteres).
-$measure: 38rem;
-// Ancho total de la página: columna de etiquetas + columna de texto.
-$page: 60rem;
-$gutter-col: 13rem;
-
-$bp-wide: 880px;
+// Debajo de este ancho el explorador pasa a ser un cajón y el código usa una letra más chica.
+$bp-narrow: 720px;

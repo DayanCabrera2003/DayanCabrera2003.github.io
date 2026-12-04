@@ -12,27 +12,39 @@ describe('Portafolio', () => {
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
   });
 
-  it('pinta la portada en inglés con el nombre en el h1', async () => {
+  it('pinta el IDE en inglés con el nombre en el h1 y cinco pestañas', async () => {
     const harness = await RouterTestingHarness.create('/');
     const el = harness.routeNativeElement as HTMLElement;
     expect(el.querySelector('h1')?.textContent).toContain('Dayan Cabrera Corvo');
-    expect(el.querySelector('.intro__headline')?.textContent).toContain('I build AI systems');
+    expect(el.querySelectorAll('[role="tab"]').length).toBe(5);
+    expect(el.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe('dayan.ts');
     expect(TestBed.inject(Title).getTitle()).toContain('AI & Full-Stack Engineer');
   });
 
-  it('sirve la versión en español en /es con su propio título y canónica', async () => {
+  it('sirve /es con el contenido en español y su canónica', async () => {
     const harness = await RouterTestingHarness.create('/es');
     const el = harness.routeNativeElement as HTMLElement;
-    expect(el.querySelector('.intro__headline')?.textContent).toContain('Construyo sistemas de IA');
-    expect(el.querySelector('#work .section__label')?.textContent).toContain('Trabajo seleccionado');
+    expect(el.textContent).toContain('Construyo sistemas de IA');
+    expect(el.textContent).toContain('Non est ad astra mollis e terris via');
     expect(TestBed.inject(Title).getTitle()).toContain('Ingeniero de IA');
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(LANG_URL.es);
   });
 
-  it('muestra los tres casos y la experiencia', async () => {
+  it('lleva todos los archivos en el HTML aunque solo uno esté visible', async () => {
     const harness = await RouterTestingHarness.create('/');
     const el = harness.routeNativeElement as HTMLElement;
-    expect(el.querySelectorAll('.case').length).toBe(3);
-    expect(el.querySelectorAll('#experience .row').length).toBe(5);
+    expect(el.querySelectorAll('[role="tabpanel"]').length).toBe(5);
+    expect(el.querySelectorAll('[role="tabpanel"]:not([hidden])').length).toBe(1);
+    expect(el.textContent).toContain('export const IMMUNA: CaseStudy');
+    expect(el.textContent).toContain('dayancorvo@gmail.com');
+  });
+
+  it('ir a la definición desde dayan.ts abre work.ts', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const el = harness.routeNativeElement as HTMLElement;
+    el.querySelector<HTMLButtonElement>('#panel-dayan-ts button.tk--ref')!.click();
+    harness.detectChanges();
+    expect(el.querySelector('[role="tab"][aria-selected="true"]')?.textContent).toBe('work.ts');
+    expect(el.querySelector('#panel-work-ts')?.hasAttribute('hidden')).toBeFalse();
   });
 });

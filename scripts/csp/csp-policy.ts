@@ -1,8 +1,3 @@
-// El diseño actual usa Inter y Source Serif 4 desde Google Fonts. Se permiten esos dos orígenes
-// mientras sea así; al autoalojar las fuentes se borran y la política queda solo en 'self'.
-const FONT_STYLESHEET_ORIGINS = ['https://fonts.googleapis.com'];
-const FONT_FILE_ORIGINS = ['https://fonts.gstatic.com'];
-
 /**
  * Política CSP que va en la <meta> de cada HTML prerenderizado.
  * Recibe los hashes de los scripts en línea de ese archivo; devuelve el texto de la política.
@@ -18,8 +13,8 @@ export function buildPolicy(scriptHashes: readonly string[]): string {
   const directives: Array<[string, string[]]> = [
     ['default-src', ["'self'"]],
     ['script-src', ["'self'", ...new Set(scriptHashes)]],
-    ['style-src', ["'self'", "'unsafe-inline'", ...FONT_STYLESHEET_ORIGINS]],
-    ['font-src', ["'self'", ...FONT_FILE_ORIGINS]],
+    ['style-src', ["'self'", "'unsafe-inline'"]],
+    ['font-src', ["'self'"]],
     ['img-src', ["'self'", 'data:']],
     ['connect-src', ["'self'"]],
     ['base-uri', ["'self'"]],

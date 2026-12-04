@@ -1,0 +1,64 @@
+@use '../../../core/constants/tokens' as *;
+
+.line {
+  display: grid;
+  // El número va en su columna; si la línea se parte en varias, el texto sigue alineado a la derecha del número.
+  grid-template-columns: 3.4em 1fr;
+  padding-right: 1rem;
+  min-height: 1.65em;
+
+  @media (max-width: $bp-narrow) { grid-template-columns: 2.6em 1fr; padding-right: 0.5rem; }
+}
+
+.line--flash { animation: flash 1.2s ease-out; }
+
+@keyframes flash {
+  from { background: #2a0a10; }
+  to { background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line--flash { animation: none; background: #1a070b; }
+}
+
+.ln {
+  color: var(--ln);
+  text-align: right;
+  padding-right: 1.2em;
+  user-select: none;
+}
+
+.src {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.tk--keyword { color: var(--white); font-weight: 700; }
+.tk--name { color: var(--white); }
+.tk--string { color: var(--string); }
+.tk--comment { color: var(--comment); }
+.tk--number { color: var(--white); }
+.tk--punct { color: var(--punct); }
+.tk--accent { color: var(--red); }
+
+.tk--ref {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--white);
+  text-decoration: underline dotted #555;
+  text-underline-offset: 3px;
+
+  &:hover, &:focus-visible { color: var(--red); text-decoration-color: var(--red); }
+}
+
+.tk--link {
+  text-decoration: underline;
+  text-decoration-color: #333;
+  text-underline-offset: 3px;
+
+  &:hover, &:focus-visible { color: var(--red); text-decoration-color: var(--red); }
+}
+
+.tk--note { cursor: help; }

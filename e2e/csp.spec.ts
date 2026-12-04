@@ -19,6 +19,9 @@ for (const path of ['/', '/es/']) {
 
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveCount(1);
     await expect(page.locator('h1')).toContainText('Dayan Cabrera Corvo');
+    // La tarjeta de hover inserta estilos en línea al aparecer: también tiene que pasar la CSP.
+    await page.locator('button.tk--ref').first().hover();
+    await expect(page.locator('#ide-hover')).toBeVisible();
     expect(violations).toEqual([]);
   });
 }

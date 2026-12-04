@@ -1,0 +1,20 @@
+<footer class="status">
+  <span class="status__branch">● main</span>
+  <span>Ln {{ state.cursor().line }}, Col {{ state.cursor().col }}</span>
+  <span class="status__spacer"></span>
+  <span>Asunción {{ clock() }}</span>
+  <!-- Enlaces reales a cada versión: los buscadores los siguen y descubren las dos páginas. -->
+  <nav class="status__lang" [attr.aria-label]="i18n.content().ide.langLabel">
+    @for (l of langs; track l) {
+      <a
+        [routerLink]="langPath[l]"
+        [attr.hreflang]="l"
+        [attr.lang]="l"
+        [class.status__lang--on]="i18n.lang() === l"
+        [attr.aria-current]="i18n.lang() === l ? 'page' : null"
+        (click)="i18n.remember(l)">{{ l | uppercase }}</a>
+    }
+  </nav>
+  <span class="status__wide">{{ language() }}</span>
+  <span class="status__wide">UTF-8</span>
+</footer>
