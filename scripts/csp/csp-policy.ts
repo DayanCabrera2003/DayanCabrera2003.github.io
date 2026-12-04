@@ -20,8 +20,7 @@ export function buildPolicy(scriptHashes: readonly string[]): string {
     ['base-uri', ["'self'"]],
     ['object-src', ["'none'"]],
     ['require-trusted-types-for', ["'script'"]],
-    // "default" solo existe para el script de BotID: ver src/app/core/startup/trusted-types.ts.
-    ['trusted-types', ['angular', 'default']],
+    ['trusted-types', ['angular']],
   ];
   return directives.map(([name, sources]) => `${name} ${sources.join(' ')}`).join('; ');
 }

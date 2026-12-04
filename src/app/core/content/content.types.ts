@@ -123,8 +123,6 @@ export interface TerminalText {
     maintenance: string;
     asleep: string;
     network: string;
-    /** La verificación anti-bots no pasó: puede ser un humano con un bloqueador, así que sin calavera. */
-    bot: string;
   };
   crow: { question: string; accepted: string; declined: string; welcomeBack: string; attempts: string };
   hidden: {
