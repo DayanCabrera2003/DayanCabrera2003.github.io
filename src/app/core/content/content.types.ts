@@ -12,6 +12,10 @@ export interface Link {
 
 export interface CaseStudy {
   id: string;
+  /** Nombre del caso como identificador en el código del editor (IMMUNA, Sobit, OkAction). */
+  symbol: string;
+  /** Una o dos frases para la tarjeta que aparece al pasar el mouse sobre el símbolo. */
+  summary: string;
   meta: string;
   title: string;
   /** Dato principal del caso: lo que se pretende que el lector recuerde. */
@@ -31,6 +35,29 @@ export interface ExperienceRow {
   period: string;
   place: string;
   role: string;
+}
+
+/** Textos propios del editor. Las claves del código (name, role...) no se traducen; los valores sí. */
+export interface IdeText {
+  /** Frase personal. Va en latín en ambos idiomas; la traducción aparece al pasar el mouse. */
+  motto: { latin: string; author: string; source: string; translation: string };
+  /** Segunda línea de dayan.ts: la seguridad se declara antes que todo lo demás. */
+  securityComment: string;
+  profile: {
+    role: string;
+    location: string;
+    cares: string[];
+    openTo: string;
+    nowComment: string;
+    liveComment: string;
+  };
+  status: { online: string; asleep: string };
+  explorer: string;
+  filesLabel: string;
+  menuOpen: string;
+  menuClose: string;
+  hoverHint: string;
+  langLabel: string;
 }
 
 export interface SiteContent {
@@ -56,7 +83,9 @@ export interface SiteContent {
   contact: {
     title: string;
     text: string;
+    email: string;
     location: string;
     links: Link[];
   };
+  ide: IdeText;
 }
