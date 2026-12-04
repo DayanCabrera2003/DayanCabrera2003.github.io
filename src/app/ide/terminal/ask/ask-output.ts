@@ -30,8 +30,6 @@ function failureLines(kind: AskFailureKind, t: AskText): TermLineInput[] {
       return [say(t.maintenance, 'dim')];
     case 'error':
       return [say(t.asleep, 'white')];
-    case 'bot':
-      return [say(t.bot, 'white')];
   }
 }
 

@@ -28,8 +28,6 @@ export interface ServerConfig {
    */
   keyPrefix: string;
   githubToken: string | null;
-  /** Verificación anti-bots de /api/ask (BotID). Apagarla es la salida de emergencia si falla. */
-  botId: boolean;
 }
 
 type Env = Record<string, string | undefined>;
@@ -60,7 +58,5 @@ export function readConfig(env: Env = process.env): ServerConfig {
     redis: url && token ? { url, token } : null,
     keyPrefix: present(env['VERCEL_ENV']) ?? 'development',
     githubToken: present(env['GITHUB_TOKEN']),
-    // Igual que ASK_ENABLED: solo "false" explícito la apaga.
-    botId: present(env['ASK_BOTID'])?.toLowerCase() !== 'false',
   };
 }
