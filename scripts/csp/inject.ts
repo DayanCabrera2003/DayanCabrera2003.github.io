@@ -1,6 +1,6 @@
 const EXISTING_META_RE = /<meta\s+http-equiv=["']Content-Security-Policy["'][^>]*>/i;
 const CHARSET_RE = /<meta\s+charset=[^>]*>/i;
-export const HEAD_RE = /<head\b[^>]*>/i;
+const HEAD_RE = /<head\b[^>]*>/i;
 
 /**
  * Escapa un valor para ponerlo entre comillas dobles en un atributo HTML.

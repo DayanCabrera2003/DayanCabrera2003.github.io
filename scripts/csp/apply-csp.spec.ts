@@ -14,7 +14,7 @@ describe('applyCspToDir', () => {
     await writeFile(join(dir, 'index.html'), '<head><meta charset="utf-8"><script>en()</script></head>');
     await writeFile(join(dir, 'es', 'index.html'), '<head><meta charset="utf-8"><script>es()</script></head>');
     await writeFile(join(dir, 'main.js'), 'no se toca');
-    await writeFile(join(dir, 'google123.html'), 'google-site-verification: google123.html');
+    await writeFile(join(dir, 'google0123abcd.html'), 'google-site-verification: google0123abcd.html');
   });
 
   afterEach(() => rm(dir, { recursive: true, force: true }));
@@ -37,10 +37,15 @@ describe('applyCspToDir', () => {
 
   it('deja intactos los HTML sin <head>, como el archivo de verificación de Google', async () => {
     const files = await applyCspToDir(dir);
-    expect(files).not.toContain(join(dir, 'google123.html'));
-    expect(await readFile(join(dir, 'google123.html'), 'utf8')).toBe(
-      'google-site-verification: google123.html',
+    expect(files).not.toContain(join(dir, 'google0123abcd.html'));
+    expect(await readFile(join(dir, 'google0123abcd.html'), 'utf8')).toBe(
+      'google-site-verification: google0123abcd.html',
     );
+  });
+
+  it('falla si un HTML que no es de verificación de Google no tiene <head>', async () => {
+    await writeFile(join(dir, 'roto.html'), '<p>sin head</p>');
+    await expect(applyCspToDir(dir)).rejects.toThrow(/head/);
   });
 
   it('falla si la carpeta no tiene ningún HTML', async () => {
