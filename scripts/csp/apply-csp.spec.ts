@@ -1,0 +1,51 @@
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { applyCspToDir } from './apply-csp';
+import { cspHash } from './hash';
+
+describe('applyCspToDir', () => {
+  let dir: string;
+
+  beforeEach(async () => {
+    dir = await mkdtemp(join(tmpdir(), 'csp-'));
+    await mkdir(join(dir, 'es'));
+    await writeFile(join(dir, 'index.html'), '<head><meta charset="utf-8"><script>en()</script></head>');
+    await writeFile(join(dir, 'es', 'index.html'), '<head><meta charset="utf-8"><script>es()</script></head>');
+    await writeFile(join(dir, 'main.js'), 'no se toca');
+    await writeFile(join(dir, 'google123.html'), 'google-site-verification: google123.html');
+  });
+
+  afterEach(() => rm(dir, { recursive: true, force: true }));
+
+  it('aplica a cada HTML, en subcarpetas incluidas, el hash de sus propios scripts', async () => {
+    const files = await applyCspToDir(dir);
+    expect(files.sort()).toEqual([join(dir, 'es', 'index.html'), join(dir, 'index.html')].sort());
+
+    const en = await readFile(join(dir, 'index.html'), 'utf8');
+    const es = await readFile(join(dir, 'es', 'index.html'), 'utf8');
+    expect(en).toContain(cspHash('en()'));
+    expect(en).not.toContain(cspHash('es()'));
+    expect(es).toContain(cspHash('es()'));
+  });
+
+  it('no modifica archivos que no son HTML', async () => {
+    await applyCspToDir(dir);
+    expect(await readFile(join(dir, 'main.js'), 'utf8')).toBe('no se toca');
+  });
+
+  it('deja intactos los HTML sin <head>, como el archivo de verificación de Google', async () => {
+    const files = await applyCspToDir(dir);
+    expect(files).not.toContain(join(dir, 'google123.html'));
+    expect(await readFile(join(dir, 'google123.html'), 'utf8')).toBe(
+      'google-site-verification: google123.html',
+    );
+  });
+
+  it('falla si la carpeta no tiene ningún HTML', async () => {
+    const empty = await mkdtemp(join(tmpdir(), 'csp-empty-'));
+    await expect(applyCspToDir(empty)).rejects.toThrow(/ningún HTML/);
+    await rm(empty, { recursive: true, force: true });
+  });
+});
