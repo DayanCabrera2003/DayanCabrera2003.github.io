@@ -3,6 +3,9 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist/portfolio/browser",
+  "functions": {
+    "api/ask.ts": { "maxDuration": 30 }
+  },
   "routes": [
     { "src": "^/(?!api/)((?:[^/]+/)*[^/.]+)$", "status": 308, "headers": { "Location": "/$1/" } },
     { "src": "^/portfolio(?:/(.*))?$", "status": 308, "headers": { "Location": "/$1" } },
