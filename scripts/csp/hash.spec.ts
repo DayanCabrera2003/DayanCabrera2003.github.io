@@ -9,4 +9,9 @@ describe('cspHash', () => {
   it('distingue espacios: el navegador hashea el contenido exacto', () => {
     expect(cspHash('alert(1)')).not.toBe(cspHash(' alert(1)'));
   });
+
+  it('normaliza los saltos de línea CRLF y CR a LF antes de hashear', () => {
+    expect(cspHash('a\r\nb')).toBe(cspHash('a\nb'));
+    expect(cspHash('a\rb')).toBe(cspHash('a\nb'));
+  });
 });
