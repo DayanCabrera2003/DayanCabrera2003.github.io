@@ -8,16 +8,17 @@ import { LiveValuesService } from '../../live/live-values.service';
 import { ExplorerComponent } from '../explorer/explorer';
 import { StatusBarComponent } from '../status-bar/status-bar';
 import { TabBarComponent } from '../tab-bar/tab-bar';
+import { TerminalPanelComponent } from '../../terminal/terminal-panel/terminal-panel';
 
 /**
- * Layout del IDE: pestañas arriba, explorador y editor al medio, barra de estado abajo.
+ * Layout del IDE: pestañas arriba, explorador y editor al medio, terminal y barra de estado abajo.
  * Todos los archivos se pintan siempre (los inactivos con hidden): así el HTML prerenderizado
  * lleva el contenido completo del sitio para quien no ejecuta JavaScript y para los buscadores.
  */
 @Component({
   selector: 'app-ide-shell',
   standalone: true,
-  imports: [TabBarComponent, ExplorerComponent, CodeViewComponent, HoverCardComponent, StatusBarComponent],
+  imports: [TabBarComponent, ExplorerComponent, CodeViewComponent, HoverCardComponent, StatusBarComponent, TerminalPanelComponent],
   templateUrl: './ide-shell.html',
   styleUrl: './ide-shell.scss',
 })

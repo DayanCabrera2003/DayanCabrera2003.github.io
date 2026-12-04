@@ -39,6 +39,12 @@ describe('Portafolio', () => {
     expect(el.textContent).toContain('dayancorvo@gmail.com');
   });
 
+  it('muestra la terminal con su entrada', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const el = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('#term-input')).not.toBeNull();
+  });
+
   it('ir a la definición desde dayan.ts abre work.ts', async () => {
     const harness = await RouterTestingHarness.create('/');
     const el = harness.routeNativeElement as HTMLElement;

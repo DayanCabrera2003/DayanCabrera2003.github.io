@@ -60,6 +60,49 @@ export interface IdeText {
   langLabel: string;
 }
 
+/**
+ * Textos de la terminal. Van en su propio archivo por idioma porque son muchos, pero son parte
+ * del contenido tipado igual que el resto: ningún texto visible se escribe en un componente.
+ */
+export interface TerminalText {
+  label: string;
+  prompt: string;
+  inputLabel: string;
+  chipsLabel: string;
+  boot: string[];
+  invite: string;
+  notFound: string;
+  tryHelp: string;
+  /** Descripción de cada comando público, por nombre exacto. */
+  descriptions: Record<string, string>;
+  helpHidden: string;
+  whoami: { loading: string; rows: Array<[string, string]> };
+  workTip: string;
+  cv: { href: string; downloading: string; done: string };
+  status: { dayan: string; online: string; asleep: string; ask: string; askSoon: string; site: string; siteValue: string };
+  privacy: string[];
+  forget: string;
+  ask: { usage: string; soon: string };
+  crow: { question: string; accepted: string; declined: string; welcomeBack: string; attempts: string };
+  hidden: {
+    sudoPassword: string;
+    sudoGranted: string;
+    mailSubject: string;
+    rmRf: string;
+    rmRfEnd: string;
+    passwd: string[];
+    ssh: string;
+    nmap: string[];
+    curl: string;
+    forkBomb: string;
+    sudoSu: string;
+    chmod: string;
+    nestEmpty: string;
+    nestProgress: string;
+  };
+  man: string[];
+}
+
 export interface SiteContent {
   /** Título y descripción de la página para buscadores y redes sociales. */
   seo: { title: string; description: string; ogLocale: string };
@@ -88,4 +131,5 @@ export interface SiteContent {
     links: Link[];
   };
   ide: IdeText;
+  terminal: TerminalText;
 }

@@ -47,6 +47,26 @@ el arte ASCII renderizado.
 `public/favicon.svg` es un cuervo de 16×16 en pixel art (apellido Corvo: cuervo). El `.ico` se
 genera desde el SVG con `rsvg-convert` (16, 32 y 48 px) y ImageMagick.
 
+### Terminal
+
+Abajo del editor hay una terminal con una tabla cerrada de comandos (`src/app/ide/terminal/commands/`,
+un archivo por comando, listados en `registry.ts`). Nada de lo escrito se evalúa: la entrada se
+corta a 300 caracteres, se compara con nombres fijos y se muestra siempre como texto. Los textos
+están en `src/app/core/content/terminal-text.{es,en}.ts`.
+
+La cara de `./whoami` está en `src/app/ide/ascii/face.data.ts`: arte ASCII generado una vez desde
+`src/assets/dayan-240.webp` y validado renderizado con la fuente propia. El navegador solo la anima.
+
+Lo que el sitio guarda en el navegador (todo en `localStorage`, nada sale de él):
+
+| Clave | Qué | Cuándo |
+|---|---|---|
+| `portfolio.lang` | idioma elegido | al tocar ES o EN |
+| `portfolio.nest` | comandos escondidos encontrados | al encontrar uno |
+| `portfolio.crow` | última visita, último archivo, intentos | solo si el visitante acepta |
+
+`./forget` borra el nido y la memoria del cuervo.
+
 ## Despliegue
 
 Vercel construye y publica cada push a `main` según `vercel.json`. El CI de GitHub

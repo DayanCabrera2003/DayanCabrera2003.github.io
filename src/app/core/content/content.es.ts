@@ -1,4 +1,5 @@
 import { SiteContent } from './content.types';
+import { TERMINAL_ES } from './terminal-text.es';
 
 export const CONTENT_ES: SiteContent = {
   seo: {
@@ -176,4 +177,6 @@ export const CONTENT_ES: SiteContent = {
     hoverHint: 'clic: ir a la definición',
     langLabel: 'Idioma',
   },
+
+  terminal: TERMINAL_ES,
 };

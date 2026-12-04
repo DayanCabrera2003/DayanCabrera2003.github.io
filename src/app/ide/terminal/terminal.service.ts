@@ -1,0 +1,181 @@
+import { Injectable, PLATFORM_ID, effect, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { I18nService } from '../../core/i18n/i18n.service';
+import { FileId } from '../code-model/tokens';
+import { EditorStateService } from '../editor/editor-state.service';
+import { LiveValuesService } from '../live/live-values.service';
+import { CommandContext } from './command';
+import { COMMANDS, SHINIES } from './commands/registry';
+import { CrowMemoryService } from './crow-memory.service';
+import { NestService } from './nest.service';
+import { findCommand, normalize } from './parser';
+import { Seg, TermLine, TermLineInput, fill, line, say, seg } from './term-line';
+import { TerminalActionsService } from './terminal-actions.service';
+
+// Líneas que se conservan: la salida no crece sin límite si alguien deja la pestaña abierta.
+const MAX_LINES = 300;
+// Después de cuántos comandos el cuervo pregunta si puede recordar al visitante.
+const ASK_AFTER = 3;
+const FILE_IDS: FileId[] = ['dayan.ts', 'work.ts', 'experience.ts', 'principles.md', 'contact.json'];
+// Solo estas respuestas cuentan como consentimiento o rechazo; cualquier otra cosa se trata como comando.
+const CONSENT_ANSWER = /^(s|si|sí|y|yes|n|no)$/i;
+const CONSENT_YES = /^(s|si|sí|y|yes)$/i;
+
+/**
+ * Estado y ejecución de la terminal: líneas, historial, arranque y el contexto que reciben los
+ * comandos. Es un servicio raíz para que la salida sobreviva al cambio de idioma.
+ */
+@Injectable({ providedIn: 'root' })
+export class TerminalService {
+  private readonly i18n = inject(I18nService);
+  private readonly editor = inject(EditorStateService);
+  private readonly live = inject(LiveValuesService);
+  private readonly nest = inject(NestService);
+  private readonly crow = inject(CrowMemoryService);
+  private readonly actions = inject(TerminalActionsService);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+
+  readonly lines = signal<TermLine[]>([]);
+  /** Mientras es true hay un comando en curso y no se acepta otro: evita salidas entrelazadas. */
+  readonly busy = signal(false);
+  /** Sin pausas entre líneas: con movimiento reducido y en las pruebas. */
+  instant = !this.browser || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  private history: string[] = [];
+  private cursor = 0;
+  private commandsRun = 0;
+  private awaitingConsent = false;
+  private booted = false;
+  // Contador de identidad de líneas; no se reinicia con clear para que un id nunca se repita.
+  private nextId = 0;
+
+  constructor() {
+    // Con consentimiento, la memoria del cuervo sigue el último archivo abierto.
+    effect(() => this.crow.track(this.editor.active()));
+  }
+
+  /** Líneas de arranque, la bienvenida del cuervo si recuerda al visitante, y la invitación. */
+  async boot(): Promise<void> {
+    if (this.booted) return;
+    this.booted = true;
+    this.busy.set(true);
+    try {
+      const t = this.i18n.content().terminal;
+      await this.print(t.boot.map((b, i) => (i === 0 ? say(b, 'dim') : line(seg('[ ok ]', 'ok'), seg(b.slice(6), 'dim')))), 260);
+      const previous = this.crow.previous;
+      if (previous) {
+        const date = new Intl.DateTimeFormat(this.i18n.lang(), { day: 'numeric', month: 'short' }).format(new Date(previous.lastVisit));
+        await this.print([say(fill(t.crow.welcomeBack, { date, file: previous.lastFile }), 'dim')]);
+        if (previous.attempts > 0) await this.print([say(fill(t.crow.attempts, { n: previous.attempts }), 'red')]);
+      }
+      await this.print([say(t.invite, 'white'), say(`// ${this.i18n.content().ide.motto.latin}.`, 'dim')], 200);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Ejecuta lo escrito. Todo lo que escribe el visitante se trata como texto, nunca como código. */
+  async submit(raw: string): Promise<void> {
+    if (this.busy()) return;
+    const input = normalize(raw);
+    this.push([{ kind: 'prompt', input }]);
+    if (!input) return;
+    this.history.push(input);
+    this.cursor = this.history.length;
+    const t = this.i18n.content().terminal;
+
+    this.busy.set(true);
+    try {
+      if (this.awaitingConsent) {
+        this.awaitingConsent = false;
+        if (CONSENT_ANSWER.test(input)) {
+          const yes = CONSENT_YES.test(input);
+          if (yes) this.crow.accept(this.editor.active());
+          await this.print([say(yes ? t.crow.accepted : t.crow.declined, yes ? 'ok' : 'dim')]);
+          return;
+        }
+        // No es una respuesta: no se guarda nada y la entrada sigue su camino como comando.
+      }
+
+      const match = findCommand(input, COMMANDS);
+      if (!match) {
+        await this.print([line(seg(`${t.notFound} `, 'red'), seg(input), seg(` ${t.tryHelp}`, 'dim'))]);
+      } else {
+        if (match.command.shiny) this.nest.collect(match.command.shiny);
+        await match.command.run(this.context(), match.args);
+      }
+
+      this.commandsRun++;
+      if (this.commandsRun >= ASK_AFTER && this.crow.shouldAsk()) {
+        this.crow.markAsked();
+        this.awaitingConsent = true;
+        await this.print([say(t.crow.question, 'white')]);
+      }
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Clic en un segmento con destino en el editor. */
+  follow(s: Seg): void {
+    if (s.goto) this.editor.goTo(s.goto.file, s.goto.line);
+  }
+
+  historyBack(): string {
+    if (this.cursor > 0) this.cursor--;
+    return this.history[this.cursor] ?? '';
+  }
+
+  historyForward(): string {
+    if (this.cursor < this.history.length) this.cursor++;
+    return this.history[this.cursor] ?? '';
+  }
+
+  private context(): CommandContext {
+    return {
+      content: this.i18n.content(),
+      lang: this.i18n.lang(),
+      print: (lines, delayMs) => this.print(lines, delayMs),
+      replaceLast: (l) => this.lines.update((all) => [...all.slice(0, -1), this.withId(l)]),
+      wait: (ms) => this.wait(ms),
+      clear: () => this.lines.set([]),
+      goTo: (file, l) => this.editor.goTo(file, l),
+      download: (href) => this.actions.download(href),
+      openMail: (email, subject) => this.actions.openMail(email, subject),
+      wipeEditor: () => this.wipeEditor(),
+      forget: () => {
+        this.nest.clear();
+        this.crow.forget();
+      },
+      nest: () => ({ found: this.nest.found(), total: SHINIES.length }),
+      liveTime: () => this.live.time(),
+      asleep: () => this.live.asleep(),
+      fileIds: () => FILE_IDS,
+    };
+  }
+
+  private async print(lines: TermLineInput[], delayMs = 0): Promise<void> {
+    for (const l of lines) {
+      this.push([l]);
+      if (delayMs) await this.wait(delayMs);
+    }
+  }
+
+  private push(lines: TermLineInput[]): void {
+    this.lines.update((all) => [...all, ...lines.map((l) => this.withId(l))].slice(-MAX_LINES));
+  }
+
+  private withId(l: TermLineInput): TermLine {
+    return { ...l, id: this.nextId++ };
+  }
+
+  private wait(ms: number): Promise<void> {
+    return this.instant ? Promise.resolve() : new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  private async wipeEditor(): Promise<void> {
+    this.editor.wiping.set(true);
+    await this.wait(1800);
+    this.editor.wiping.set(false);
+  }
+}
