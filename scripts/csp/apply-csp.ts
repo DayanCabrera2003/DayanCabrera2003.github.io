@@ -9,6 +9,10 @@ import { injectCspMeta } from './inject';
 // modificarlos haría fallar la verificación del sitio.
 const GOOGLE_VERIFICATION_RE = /^google[0-9a-f]+\.html$/;
 
+/**
+ * Lista los archivos HTML de una carpeta y sus subcarpetas, sin los de verificación de Google.
+ * Recibe la ruta de la carpeta; devuelve las rutas completas de los archivos encontrados.
+ */
 async function htmlFiles(dir: string): Promise<string[]> {
   const entries = await readdir(dir, { withFileTypes: true, recursive: true });
   return entries
