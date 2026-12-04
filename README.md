@@ -56,7 +56,14 @@ así que el motivo de cada entrada de `overrides` en `package.json` está aquí:
 ### Enlaces viejos
 
 - `vercel.json` redirige `/portfolio/*` a la misma ruta sin el prefijo (308): hay CVs enviados
-  con esos enlaces. `trailingSlash: true` mantiene las URLs con barra final que ya conoce Google.
+  con esos enlaces. Las rutas sin extensión reciben la barra final (`/es` a `/es/`), que es la
+  forma que ya conoce Google.
+- `vercel.json` usa `routes` y no `redirects`/`headers`/`trailingSlash`: aunque diga
+  `"framework": null`, el builder de Vercel detecta Angular y agrega al final un fallback
+  `/(.*) -> /index.html`. Con ese fallback cualquier URL inexistente devolvía la portada con 200
+  (un 404 falso para Google) y `/portfolio/` y `/portfolio/es/` nunca llegaban a redirigir.
+  Solo con `routes` se puede poner antes un 404 explícito. `scripts/vercel-routes.spec.ts`
+  simula las reglas para vigilarlo.
 - `dayancabrera2003.github.io` publica solo `legacy-redirect/index.html` (como portada y como
   404), que manda cada ruta a la misma ruta del dominio nuevo. Se publica a mano con el workflow
   `pages-redirect.yml`.
