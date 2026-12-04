@@ -22,6 +22,11 @@ for (const path of ['/', '/es/']) {
     // La tarjeta de hover inserta estilos en línea al aparecer: también tiene que pasar la CSP.
     await page.locator('button.tk--ref').first().hover();
     await expect(page.locator('#ide-hover')).toBeVisible();
+    // La cara animada de ./whoami también tiene que pasar la CSP.
+    await expect(page.locator('.term')).toHaveAttribute('aria-busy', 'false');
+    await page.locator('#term-input').fill('./whoami');
+    await page.locator('#term-input').press('Enter');
+    await expect(page.locator('.face')).toBeVisible();
     expect(violations).toEqual([]);
   });
 }
