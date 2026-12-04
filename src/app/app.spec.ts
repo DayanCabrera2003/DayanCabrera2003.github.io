@@ -60,4 +60,13 @@ describe('Portafolio', () => {
     const tabs = [...el.querySelectorAll('.bottom__tabs [role="tab"]')].map((t) => t.textContent?.trim());
     expect(tabs).toEqual(['TERMINAL', 'PROBLEMS 0']);
   });
+
+  it('la barra de estado lleva el sonido apagado, el acceso a la paleta y el cuervo', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const el = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('.status__sound')?.getAttribute('aria-pressed')).toBe('false');
+    expect(el.querySelector('.status__sound')?.textContent).toContain('sound: off');
+    expect(el.querySelector('.status__palette')?.textContent).toBe('Ctrl+K');
+    expect(el.querySelector('app-status-crow .crow')).not.toBeNull();
+  });
 });

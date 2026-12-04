@@ -1,6 +1,13 @@
+@let fx = i18n.content().effects;
 <footer class="status">
   <span class="status__branch">● main</span>
-  <span>Ln {{ state.cursor().line }}, Col {{ state.cursor().col }}</span>
+  <span class="status__wide">Ln {{ state.cursor().line }}, Col {{ state.cursor().col }}</span>
+  <button
+    type="button"
+    class="status__btn status__problems"
+    [class.status__problems--on]="lint.count() > 0"
+    [attr.aria-label]="problemsLabel()"
+    (click)="panel.show('problems')">▲ {{ lint.count() }}</button>
   <span class="status__spacer"></span>
   <span>Asunción {{ clock() }}</span>
   <!-- Enlaces reales a cada versión: los buscadores los siguen y descubren las dos páginas. -->
@@ -15,6 +22,19 @@
         (click)="i18n.remember(l)">{{ l | uppercase }}</a>
     }
   </nav>
+  <button
+    type="button"
+    class="status__btn status__sound"
+    [attr.aria-pressed]="effects.soundOn()"
+    [attr.aria-label]="fx.sound.label"
+    (click)="effects.toggleSound()">{{ effects.soundOn() ? fx.sound.on : fx.sound.off }}</button>
+  <button
+    type="button"
+    class="status__btn status__palette"
+    aria-haspopup="dialog"
+    [attr.aria-label]="fx.palette.openLabel"
+    (click)="palette.open()">{{ fx.palette.shortcut }}</button>
   <span class="status__wide">{{ language() }}</span>
   <span class="status__wide">UTF-8</span>
+  <app-status-crow />
 </footer>
