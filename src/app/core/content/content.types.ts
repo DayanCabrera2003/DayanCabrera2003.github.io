@@ -54,6 +54,8 @@ export interface IdeText {
     openTo: string;
     nowComment: string;
     liveComment: string;
+    /** Comentario de last_push, el último push público que trae /api/live. */
+    pushComment: string;
   };
   status: { online: string; asleep: string };
   explorer: string;

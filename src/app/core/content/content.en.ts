@@ -172,6 +172,7 @@ export const CONTENT_EN: SiteContent = {
       openTo: 'remote · Europe + Americas',
       nowComment: 'internal audit · banks · Chile',
       liveComment: 'live',
+      pushComment: 'last public push',
     },
     status: { online: 'online', asleep: 'asleep (probably)' },
     explorer: 'EXPLORER',

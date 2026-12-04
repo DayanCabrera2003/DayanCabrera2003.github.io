@@ -46,4 +46,10 @@ describe('dayanFile', () => {
     const line = file.lines.find((l) => l.some((t) => t.live === 'coffee'))!;
     expect(text(line)).toBe('  coffee_today: 3,');
   });
+
+  it('declara last_push como valor vivo con un valor neutro y su comentario', () => {
+    const file = dayanFile(CONTENT_ES);
+    const line = file.lines.find((l) => l.some((t) => t.live === 'push'))!;
+    expect(text(line)).toBe("  last_push: '…',  // último push público");
+  });
 });

@@ -4,8 +4,11 @@
  */
 export type TokenKind = 'keyword' | 'name' | 'string' | 'comment' | 'number' | 'punct' | 'accent';
 
-/** Valores que se calculan en el navegador después de hidratar. coffee lo edita el cursor fantasma. */
-export type LiveKey = 'localTime' | 'status' | 'coffee';
+/**
+ * Valores que se calculan en el navegador después de hidratar. coffee lo edita el cursor
+ * fantasma; push es el último push público que trae /api/live.
+ */
+export type LiveKey = 'localTime' | 'status' | 'coffee' | 'push';
 
 export interface Token {
   kind: TokenKind;

@@ -174,6 +174,7 @@ export const CONTENT_ES: SiteContent = {
       openTo: 'remoto · Europa + América',
       nowComment: 'auditoría interna · bancos · Chile',
       liveComment: 'en vivo',
+      pushComment: 'último push público',
     },
     status: { online: 'online', asleep: 'durmiendo (probablemente)' },
     explorer: 'EXPLORADOR',

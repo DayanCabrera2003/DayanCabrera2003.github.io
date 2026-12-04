@@ -52,6 +52,8 @@ export function dayanFile(c: SiteContent): CodeFile {
     // El cursor fantasma edita este valor en el navegador y el linter lo vigila.
     field('coffee_today', [{ ...num(String(COFFEE_START)), live: 'coffee' }]),
     field('open_to', [str(ide.profile.openTo)]),
+    // Valor neutro hasta que llega /api/live; si falla, el editor muestra null.
+    field('last_push', [{ kind: 'string', text: "'…'", live: 'push' }], ide.profile.pushComment),
     [punct('} '), kw('as const'), punct(';')],
   );
 
