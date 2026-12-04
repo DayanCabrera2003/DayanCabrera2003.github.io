@@ -71,7 +71,8 @@
 }
 
 .ln {
-  color: var(--ln);
+  // Con el gris más oscuro (--ln) los números de línea no llegan al contraste AA sobre el fondo negro.
+  color: var(--dim);
   text-align: right;
   padding-right: 1.2em;
   user-select: none;
