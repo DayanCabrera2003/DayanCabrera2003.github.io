@@ -175,11 +175,25 @@ export class TerminalService {
   }
 
   private context(): CommandContext {
+    // Id de la última línea que imprimió este comando. replaceLast la busca por id y no por
+    // posición: si llega un aviso suelto en medio de una barra de progreso, la barra no lo pisa.
+    let lastOwn: number | null = null;
     return {
       content: this.i18n.content(),
       lang: this.i18n.lang(),
-      print: (lines, delayMs) => this.print(lines, delayMs),
-      replaceLast: (l) => this.lines.update((all) => [...all.slice(0, -1), this.withId(l)]),
+      print: async (lines, delayMs) => {
+        await this.print(lines, delayMs, (id) => (lastOwn = id));
+      },
+      replaceLast: (l) => {
+        const next = this.withId(l);
+        const previous = lastOwn;
+        lastOwn = next.id;
+        this.lines.update((all) => {
+          const at = previous === null ? -1 : all.findIndex((x) => x.id === previous);
+          // Si la línea ya salió del búfer, se agrega: reemplazar la última sería pisar otra.
+          return at === -1 ? [...all, next].slice(-MAX_LINES) : all.map((x, i) => (i === at ? next : x));
+        });
+      },
       wait: (ms) => this.wait(ms),
       clear: () => this.lines.set([]),
       goTo: (file, l) => this.editor.goTo(file, l),
@@ -200,15 +214,19 @@ export class TerminalService {
     };
   }
 
-  private async print(lines: TermLineInput[], delayMs = 0): Promise<void> {
+  private async print(lines: TermLineInput[], delayMs = 0, onPrinted?: (id: number) => void): Promise<void> {
     for (const l of lines) {
-      this.push([l]);
+      const [printed] = this.push([l]);
+      onPrinted?.(printed.id);
       if (delayMs) await this.wait(delayMs);
     }
   }
 
-  private push(lines: TermLineInput[]): void {
-    this.lines.update((all) => [...all, ...lines.map((l) => this.withId(l))].slice(-MAX_LINES));
+  /** Agrega líneas a la salida y devuelve las que quedaron con su id. */
+  private push(lines: TermLineInput[]): TermLine[] {
+    const added = lines.map((l) => this.withId(l));
+    this.lines.update((all) => [...all, ...added].slice(-MAX_LINES));
+    return added;
   }
 
   private withId(l: TermLineInput): TermLine {
