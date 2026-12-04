@@ -54,11 +54,6 @@ export class TerminalPanelComponent {
   }
 
   protected async onKey(event: KeyboardEvent): Promise<void> {
-    // Con un comando en curso Enter no hace nada y se conserva lo escrito.
-    if (event.key === 'Enter' && this.term.busy()) {
-      event.preventDefault();
-      return;
-    }
     const list = this.suggestions();
     const el = this.input().nativeElement;
     if (list.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
