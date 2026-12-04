@@ -62,3 +62,17 @@
 }
 
 .tk--note { cursor: help; }
+
+// rm -rf /: las líneas se borran de arriba abajo y vuelven cuando la terminal confiesa la broma.
+.code--wiping .line {
+  animation: wipe 0.2s forwards;
+  animation-delay: calc(var(--i) * 30ms);
+}
+
+@keyframes wipe {
+  to { opacity: 0; transform: translateX(-12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code--wiping .line { animation: none; opacity: 0.15; }
+}

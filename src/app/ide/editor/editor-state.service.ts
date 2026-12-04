@@ -22,6 +22,8 @@ export class EditorStateService {
   /** Posición que muestra la barra de estado, en base 1 como en cualquier editor. */
   readonly cursor = signal({ line: 1, col: 1 });
   readonly hover = signal<HoverInfo | null>(null);
+  /** Mientras es true, el editor muestra sus líneas desapareciendo (respuesta a rm -rf /). */
+  readonly wiping = signal(false);
   private seq = 0;
 
   open(file: FileId): void {

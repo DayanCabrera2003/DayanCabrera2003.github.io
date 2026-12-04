@@ -3,9 +3,10 @@
   role="tabpanel"
   [id]="'panel-' + slug()"
   [attr.aria-labelledby]="'tab-' + slug()"
+  [class.code--wiping]="state.wiping()"
   [hidden]="!active()">
   @for (line of file().lines; track $index; let i = $index) {
-    <div class="line" [attr.data-line]="i" (click)="markCursor(i)">
+    <div class="line" [attr.data-line]="i" [style.--i]="i" (click)="markCursor(i)">
       <span class="ln" aria-hidden="true">{{ i + 1 }}</span>
       <span class="src">@for (t of line; track $index) {@if (t.ref) {<button
             type="button"

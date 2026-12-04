@@ -52,6 +52,15 @@ describe('CodeViewComponent', () => {
     expect(state.hover()?.title).toBe('const IMMUNA: CaseStudy');
   });
 
+  it('marca el editor mientras se borra de broma y numera las líneas para escalonar la animación', () => {
+    const state = TestBed.inject(EditorStateService);
+    state.wiping.set(true);
+    fixture.detectChanges();
+    expect(el().querySelector('.code')?.classList.contains('code--wiping')).toBeTrue();
+    expect((el().querySelectorAll<HTMLElement>('.line')[4]).style.getPropertyValue('--i')).toBe('4');
+    state.wiping.set(false);
+  });
+
   it('se oculta cuando el archivo no está activo', () => {
     fixture.componentRef.setInput('active', false);
     fixture.detectChanges();
