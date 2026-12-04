@@ -1,0 +1,16 @@
+@use '../../../core/constants/tokens' as *;
+
+// line-height igual al tamaño de letra: con la proporción 600/1000 de la fuente es lo que
+// mantiene la cara con sus proporciones reales.
+.face {
+  margin: 0;
+  font-size: 6px;
+  line-height: 6px;
+  letter-spacing: 0;
+  color: var(--string);
+
+  @media (max-width: $bp-narrow) { font-size: 4px; line-height: 4px; }
+}
+
+.face__row--glitch { color: var(--red); }
+.face__row--scan { color: var(--white); }
