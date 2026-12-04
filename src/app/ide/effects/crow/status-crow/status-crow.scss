@@ -1,3 +1,5 @@
+@use '../../../../core/constants/tokens' as *;
+
 // Posado: el borde inferior del cuervo apoya en el borde superior de la barra de estado. La
 // barra tiene position: relative. Sin eventos de puntero para no tapar la terminal de abajo.
 :host {
@@ -20,3 +22,9 @@
 
 .crow__eye { color: var(--white); }
 .crow__eye--alarm { color: var(--red); }
+
+// En celular la fila de botones de la terminal ocupa todo el ancho justo encima de la barra:
+// el cuervo quedaría posado sobre ./help, así que ahí no aparece.
+@media (max-width: $bp-narrow) {
+  :host { display: none; }
+}
