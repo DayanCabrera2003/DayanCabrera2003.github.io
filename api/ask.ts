@@ -13,6 +13,7 @@ const deps = {
   config,
   redis: config.redis ? upstashRedis(config.redis) : null,
   chat: config.openRouterKey ? openRouterChat(config.openRouterKey) : null,
+  isBot: null,
   now: () => new Date(),
   log: consoleLog,
 };

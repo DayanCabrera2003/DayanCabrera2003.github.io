@@ -45,6 +45,7 @@ describe('handleAsk', () => {
       config: { ...readConfig({}), openRouterKey: 'clave', keyPrefix: 'test' },
       redis,
       chat,
+      isBot: null,
       now: () => new Date('2026-12-04T15:00:00Z'),
       log: (e) => logs.push(e),
     };
@@ -190,6 +191,42 @@ describe('handleAsk', () => {
       modelReply = async () => JSON.stringify({ respuesta: '', citas: [], injection: true });
       expect(await body(await handleAsk(ask('una pregunta rara'), deps))).toEqual({ tipo: 'injection' });
       expect(used()).toBe(1);
+    });
+  });
+
+  describe('anti-bots', () => {
+    it('un bot recibe "bot" sin gastar la pregunta de la IP ni llamar al modelo', async () => {
+      deps.isBot = async () => true;
+      const response = await handleAsk(ask('¿Qué hizo en IMMUNA?'), deps);
+      expect(response.status).toBe(403);
+      expect(await body(response)).toEqual({ tipo: 'bot' });
+      expect(calls).toBe(0);
+      expect([...redis.data.keys()].some((k) => k.includes(':ip:'))).toBe(false);
+      expect(logs).toEqual([{ ruta: 'ask', resultado: 'bot' }]);
+    });
+
+    it('un humano pasa y recibe su respuesta', async () => {
+      deps.isBot = async () => false;
+      expect((await body(await handleAsk(ask('¿Qué hizo en IMMUNA?'), deps))).tipo).toBe('respuesta');
+    });
+
+    it('si la verificación falla, cierra: mantenimiento', async () => {
+      deps.isBot = async () => {
+        throw new Error('sin OIDC');
+      };
+      expect(await body(await handleAsk(ask('¿Qué hizo en IMMUNA?'), deps))).toEqual({ tipo: 'mantenimiento' });
+      expect(calls).toBe(0);
+    });
+
+    it('lo que no sale de la terminal recibe la calavera antes de gastar una verificación', async () => {
+      let checks = 0;
+      deps.isBot = async () => {
+        checks++;
+        return false;
+      };
+      const response = await handleAsk(ask('hola', { headers: { origin: 'https://evil.example' } }), deps);
+      expect(response.headers.get('content-type')).toContain('text/plain');
+      expect(checks).toBe(0);
     });
   });
 
