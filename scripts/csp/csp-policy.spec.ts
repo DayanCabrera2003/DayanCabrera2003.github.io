@@ -30,4 +30,10 @@ describe('buildPolicy', () => {
     expect(directive(policy, 'connect-src')).toBe("connect-src 'self'");
     expect(directive(policy, 'default-src')).toBe("default-src 'self'");
   });
+
+  it('restringe base-uri y bloquea object-src', () => {
+    const policy = buildPolicy([]);
+    expect(directive(policy, 'base-uri')).toBe("base-uri 'self'");
+    expect(directive(policy, 'object-src')).toBe("object-src 'none'");
+  });
 });
