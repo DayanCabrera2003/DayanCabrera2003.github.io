@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && tsx scripts/csp-hashes.ts dist/portfolio/browser",
+    "build": "ng build && tsx scripts/csp-hashes.ts dist/portfolio/browser && tsx scripts/curl-card.ts dist/portfolio/browser",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
