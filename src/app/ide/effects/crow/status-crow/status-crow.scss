@@ -1,0 +1,22 @@
+// Posado: el borde inferior del cuervo apoya en el borde superior de la barra de estado. La
+// barra tiene position: relative. Sin eventos de puntero para no tapar la terminal de abajo.
+:host {
+  position: absolute;
+  right: 14px;
+  bottom: 100%;
+  pointer-events: none;
+}
+
+.crows { display: flex; gap: 2px; }
+
+// Letra diminuta con line-height igual al tamaño: tres filas ocupan 18 px, como pide el diseño.
+.crow {
+  margin: 0;
+  font-size: 6px;
+  line-height: 6px;
+  letter-spacing: 0;
+  color: var(--punct);
+}
+
+.crow__eye { color: var(--white); }
+.crow__eye--alarm { color: var(--red); }
