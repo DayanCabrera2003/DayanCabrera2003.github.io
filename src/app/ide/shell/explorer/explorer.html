@@ -1,0 +1,15 @@
+<nav class="explorer" [attr.aria-label]="i18n.content().ide.explorer">
+  <p class="explorer__title" aria-hidden="true">{{ i18n.content().ide.explorer }}</p>
+  <ul class="explorer__list">
+    @for (f of files(); track f.id) {
+      <li>
+        <button
+          type="button"
+          class="explorer__file"
+          [class.explorer__file--active]="state.active() === f.id"
+          [attr.aria-current]="state.active() === f.id ? 'true' : null"
+          (click)="pick(f.id)">{{ f.id }}</button>
+      </li>
+    }
+  </ul>
+</nav>
