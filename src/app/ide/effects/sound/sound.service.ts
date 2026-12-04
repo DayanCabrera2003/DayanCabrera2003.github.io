@@ -1,0 +1,75 @@
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { glitchSound, hackSound, keyClick, laughSound } from './synth';
+
+export const SOUND_KEY = 'portfolio.sound';
+
+export type SoundName = 'key' | 'glitch' | 'hack' | 'laugh';
+
+// Duraciones fijas de los sonidos largos, pensadas para la reacción a ataques.
+const HACK_SECONDS = 5.5;
+const LAUGH_COUNT = 14;
+
+/**
+ * Sonido del sitio. Apagado por defecto: solo suena si el visitante lo activa, y esa elección se
+ * guarda en localStorage como cualquier preferencia explícita (igual que el idioma).
+ */
+@Injectable({ providedIn: 'root' })
+export class SoundService {
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly enabled = signal(false);
+  private ctx: AudioContext | null = null;
+
+  /**
+   * Lee la preferencia guardada. Se llama después de hidratar y no en el constructor: el
+   * prerender pinta el botón apagado y así la hidratación no encuentra diferencias.
+   */
+  restore(): void {
+    if (!this.browser) return;
+    try {
+      this.enabled.set(localStorage.getItem(SOUND_KEY) === 'on');
+    } catch {
+      // Sin almacenamiento el sonido queda apagado, que es el valor por defecto.
+    }
+  }
+
+  /** Cambia la preferencia. Se llama desde un clic, que es lo que permite crear el AudioContext. */
+  toggle(): void {
+    const on = !this.enabled();
+    this.enabled.set(on);
+    if (!this.browser) return;
+    try {
+      localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
+    } catch {
+      // Con el almacenamiento bloqueado la elección vale solo para esta visita.
+    }
+    if (on) this.context();
+  }
+
+  play(name: SoundName): void {
+    if (!this.enabled()) return;
+    const ctx = this.context();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    if (name === 'key') keyClick(ctx, now);
+    else if (name === 'glitch') glitchSound(ctx, now);
+    else if (name === 'hack') hackSound(ctx, now, HACK_SECONDS);
+    else laughSound(ctx, now, LAUGH_COUNT);
+  }
+
+  /**
+   * El contexto se crea la primera vez que hace falta. Si el navegador lo dejó suspendido (se creó
+   * sin un gesto del visitante), se reanuda: play se llama desde teclas y clics, que sí cuentan.
+   */
+  private context(): AudioContext | null {
+    if (!this.browser || typeof AudioContext === 'undefined') return null;
+    try {
+      this.ctx ??= new AudioContext();
+      if (this.ctx.state === 'suspended') void this.ctx.resume();
+      return this.ctx;
+    } catch (error) {
+      console.warn('No se pudo iniciar el audio; el sitio sigue sin sonido.', error);
+      return null;
+    }
+  }
+}
